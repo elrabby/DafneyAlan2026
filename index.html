@@ -1,0 +1,4178 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Libro de Boda · El Astro</title>
+  <link rel="preconnect" href="https://drive.google.com" crossorigin>
+  <link rel="preconnect" href="https://drive.usercontent.google.com" crossorigin>
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var nav = navigator || {};
+        var conn = nav.connection || nav.mozConnection || nav.webkitConnection || {};
+        var lowMem = typeof nav.deviceMemory === 'number' && nav.deviceMemory <= 4;
+        var lowCpu = typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 4;
+        var saveData = Boolean(conn.saveData) || (typeof conn.effectiveType === 'string' && /(2g|3g)/i.test(conn.effectiveType));
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var forced = localStorage.getItem('astro_low_tier');
+        var isLowTier = forced !== null ? forced === '1' : (lowMem || lowCpu || saveData || reduceMotion);
+        window.__ASTRO_LOW_TIER__ = isLowTier;
+        if (isLowTier) document.documentElement.classList.add('low-tier');
+      } catch (e) {
+        window.__ASTRO_LOW_TIER__ = false;
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            brutal: ['"Syne"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"Courier Prime"', 'monospace'],
+            hand: ['"Caveat"', 'cursive']
+          },
+          colors: {
+            paper: {
+              light: '#D4C9B8',
+              card: '#C8BCA9',
+              dark: '#0A0A0B',
+              darkCard: '#131315'
+            },
+            ink: {
+              light: '#1E1A16',
+              muted: '#595146',
+              dark: '#F2F1EE',
+              darkMuted: '#8E8E93'
+            },
+            gold: {
+              DEFAULT: '#9E7B41',
+              light: '#D1B37E',
+              deep: '#6E5122'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+      touch-action: manipulation;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      max-width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-text-size-adjust: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    .studio-desk {
+      position: relative;
+      background-color: #26322A;
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='veilGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' seed='53'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23veilGrain)' opacity='0.18'/%3E%3C/svg%3E"),
+        radial-gradient(ellipse at 35% 18%, rgba(66, 86, 72, 0.56) 0%, rgba(35, 46, 38, 0.88) 58%, rgba(19, 26, 21, 0.99) 100%),
+        repeating-linear-gradient(24deg, rgba(225, 236, 228, 0.025) 0px, rgba(225, 236, 228, 0.025) 1px, transparent 1px, transparent 7px),
+        repeating-linear-gradient(-66deg, rgba(12, 18, 14, 0.14) 0px, rgba(12, 18, 14, 0.14) 1px, transparent 1px, transparent 11px);
+      background-size: 240px 240px, 100% 100%, 100% 100%, 100% 100%;
+      transition: background-color 0.6s ease;
+    }
+
+    @keyframes bridalVeilDrift {
+      0%, 100% {
+        transform: translate3d(-2%, -1.5%, 0) scale(1.04) rotate(-0.8deg);
+        opacity: 0.72;
+      }
+      50% {
+        transform: translate3d(2.5%, 1.8%, 0) scale(1.08) rotate(1.1deg);
+        opacity: 0.92;
+      }
+    }
+
+    .bridal-veil-layer {
+      position: fixed;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      pointer-events: none;
+      z-index: 5;
+      background-image:
+        radial-gradient(ellipse at 28% 24%, rgba(236, 242, 236, 0.09) 0%, transparent 52%),
+        radial-gradient(ellipse at 74% 68%, rgba(214, 226, 217, 0.07) 0%, transparent 58%),
+        repeating-radial-gradient(circle at 45% 30%, rgba(242, 247, 243, 0.03) 0px, rgba(242, 247, 243, 0.03) 2px, transparent 2px, transparent 18px);
+      mix-blend-mode: soft-light;
+      animation: bridalVeilDrift 14s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .dark .bridal-veil-layer,
+    body.cinema-mode-active .bridal-veil-layer {
+      opacity: 0.35;
+    }
+
+    html.low-tier .bridal-veil-layer {
+      animation: none !important;
+      transform: none !important;
+      opacity: 0.45 !important;
+    }
+
+    .dark .studio-desk {
+      background-color: #09090B;
+      background-image:
+        radial-gradient(ellipse at 30% 16%, rgba(26, 26, 30, 0.92) 0%, rgba(9, 9, 11, 0.99) 72%, #050506 100%),
+        radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+      background-size: 100% 100%, 18px 18px;
+    }
+
+    @keyframes crestGlowShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes headerWordReveal {
+      0% { opacity: 0; letter-spacing: 0.14em; transform: translateY(5px); filter: blur(4px); }
+      100% { opacity: 1; letter-spacing: 0.03em; transform: translateY(0); filter: blur(0px); }
+    }
+    @keyframes headerAmpHalo {
+      0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(158, 123, 65, 0.16); }
+      50% { transform: scale(1.06) rotate(4deg); box-shadow: 0 0 12px 1px rgba(158, 123, 65, 0.24); }
+    }
+    @keyframes ruleExpand {
+      0%, 100% { transform: scaleX(0.82); opacity: 0.5; }
+      50% { transform: scaleX(1.12); opacity: 0.92; }
+    }
+    @keyframes starPulseRotate {
+      0%, 100% { transform: rotate(-8deg) scale(0.88); opacity: 0.68; }
+      50% { transform: rotate(12deg) scale(1.14); opacity: 1; }
+    }
+    .couple-header-art {
+      animation: headerWordReveal 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .header-rule-line {
+      animation: ruleExpand 5.2s ease-in-out infinite;
+    }
+    .couple-name-word {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: linear-gradient(115deg, #161816 10%, #6A4E20 36%, #1B1F1C 50%, #866328 74%, #161816 92%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: crestGlowShift 6.5s ease-in-out infinite;
+    }
+    .dark .couple-name-word,
+    body.cinema-mode-active .couple-name-word {
+      background: linear-gradient(115deg, #F4F3F0 10%, #E5C68B 36%, #FFFFFF 50%, #C6A05B 74%, #F4F3F0 92%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .couple-amp-glyph {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 600;
+      font-size: 0.64em;
+      color: #6E5222;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.45em;
+      height: 1.45em;
+      margin: 0 0.14em;
+      border-radius: 9999px;
+      border: 1px solid rgba(110, 82, 34, 0.35);
+      background: rgba(255, 252, 245, 0.28);
+      vertical-align: middle;
+      transform: translateY(-2px);
+      animation: headerAmpHalo 4.8s ease-in-out infinite;
+    }
+    .dark .couple-amp-glyph,
+    body.cinema-mode-active .couple-amp-glyph {
+      color: #DFC086;
+      border-color: rgba(223, 192, 134, 0.35);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .header-star-ornament {
+      animation: starPulseRotate 4.4s ease-in-out infinite;
+    }
+
+    .frosted-glass-pill {
+      background-color: rgba(232, 224, 210, 0.58);
+      border: 1px solid rgba(58, 48, 35, 0.16);
+      box-shadow: 0 6px 20px rgba(32, 24, 15, 0.09), inset 0 1px 0 rgba(255, 252, 246, 0.55);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+    }
+    .dark .frosted-glass-pill {
+      background-color: rgba(18, 18, 20, 0.72);
+      border: 1px solid rgba(212, 182, 132, 0.18);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .frosted-dark-cinema-pill {
+      background: linear-gradient(135deg, rgba(16, 16, 18, 0.84) 0%, rgba(10, 10, 12, 0.9) 100%);
+      border: 1px solid rgba(209, 179, 126, 0.28);
+      box-shadow: 0 10px 28px rgba(20, 15, 10, 0.24), inset 0 1px 0 rgba(255, 248, 232, 0.12);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+    }
+
+    .frosted-dock-surface {
+      background-color: rgba(235, 227, 214, 0.68);
+      border: 1px solid rgba(58, 48, 35, 0.18);
+      box-shadow: 0 14px 36px rgba(26, 20, 12, 0.18), inset 0 1px 0 rgba(255, 252, 246, 0.65);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+    }
+    .dark .frosted-dock-surface {
+      background-color: rgba(15, 15, 17, 0.78);
+      border: 1px solid rgba(212, 182, 132, 0.2);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    #book-hint-pill {
+      max-height: 44px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0px);
+      overflow: hidden;
+      transition:
+        max-height 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.5s ease,
+        margin 0.6s ease,
+        padding 0.6s ease;
+    }
+    #book-hint-pill.hint-collapsed {
+      max-height: 0px !important;
+      opacity: 0 !important;
+      transform: translateY(-8px) scale(0.96);
+      filter: blur(6px);
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      border-width: 0 !important;
+      pointer-events: none;
+    }
+
+    body.cinema-mode-active {
+      background-color: #080707 !important;
+      background-image: radial-gradient(circle at 50% 24%, #171411 0%, #070606 78%) !important;
+      color: #EFEAE0 !important;
+    }
+    body.cinema-mode-active #bottom-dock {
+      background-color: rgba(20, 18, 16, 0.78) !important;
+      border-color: rgba(209, 179, 126, 0.25) !important;
+      color: #EFEAE0 !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88) !important;
+    }
+    body.cinema-mode-active #bottom-dock .nav-tab:not(.tab-active) {
+      color: rgba(239, 234, 224, 0.58) !important;
+      opacity: 1 !important;
+    }
+    body.cinema-mode-active #bottom-dock .nav-tab.tab-active {
+      background-color: rgba(209, 179, 126, 0.2) !important;
+      color: #DFC28C !important;
+    }
+    body.cinema-mode-active #top-bar button {
+      background-color: rgba(28, 25, 22, 0.72) !important;
+      border-color: rgba(209, 179, 126, 0.24) !important;
+      color: #EFEAE0 !important;
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.032;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .dark .grain-overlay, body.cinema-mode-active .grain-overlay {
+      opacity: 0.045;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes introLineDraw {
+      0% { transform: scaleX(0); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+    @keyframes introTextRise {
+      0% { opacity: 0; transform: translateY(10px); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+    }
+    @keyframes introStarBreath {
+      0%, 100% { transform: scale(0.95) rotate(-4deg); opacity: 0.85; }
+      50% { transform: scale(1.04) rotate(2deg); opacity: 1; }
+    }
+    .intro-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at 50% 42%, rgba(214, 203, 186, 0.84) 0%, rgba(188, 176, 157, 0.92) 100%);
+      backdrop-filter: blur(28px) saturate(125%);
+      -webkit-backdrop-filter: blur(28px) saturate(125%);
+      color: #1E1A16;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 0.85s ease;
+    }
+    .dark .intro-veil {
+      background: radial-gradient(circle at 50% 42%, rgba(24, 21, 18, 0.86) 0%, rgba(11, 10, 9, 0.94) 100%);
+      color: #EFEAE0;
+    }
+    .intro-veil.veil-open {
+      opacity: 0;
+      transform: scale(1.045);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      pointer-events: none;
+    }
+    .intro-card-frame {
+      animation: introTextRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .intro-hairline {
+      transform-origin: center;
+      animation: introLineDraw 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+    .intro-star-pulse {
+      animation: introStarBreath 2.4s ease-in-out infinite;
+    }
+
+    @keyframes deskBookSettle {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 34px, 40px) rotateX(18deg) rotateY(-12deg) scale(0.91);
+        filter: blur(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) rotateX(8deg) rotateY(-5deg) scale(1);
+        filter: blur(0px);
+      }
+    }
+    @keyframes printLandLeftTop {
+      0% { opacity: 0; transform: translate3d(-28px, -18px, 30px) rotate(-18deg) scale(1.08); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-8deg) scale(1); }
+    }
+    @keyframes printLandLeftBottom {
+      0% { opacity: 0; transform: translate3d(-24px, 24px, 30px) rotate(16deg) scale(1.08); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(6deg) scale(1); }
+    }
+    @keyframes printLandRightTop {
+      0% { opacity: 0; transform: translate3d(28px, -14px, 30px) rotate(18deg) scale(1.08); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(7deg) scale(1); }
+    }
+
+    @keyframes coverPhotoFloat {
+      0%, 100% {
+        transform: translate3d(0, 0px, 8px) rotate(-0.6deg);
+        box-shadow: 0 10px 20px -6px rgba(24, 18, 11, 0.28), 0 2px 5px rgba(0, 0, 0, 0.12);
+      }
+      50% {
+        transform: translate3d(0, -5px, 14px) rotate(0.7deg);
+        box-shadow: 0 16px 28px -6px rgba(24, 18, 11, 0.36), 0 4px 8px rgba(0, 0, 0, 0.14);
+      }
+    }
+    .cover-photo-floating {
+      animation: coverPhotoFloat 5.6s ease-in-out infinite;
+      will-change: transform, box-shadow;
+    }
+
+    @keyframes bookLivingBreathe {
+      0%, 100% {
+        transform: rotateX(8deg) rotateY(-5deg) scale(1);
+      }
+      50% {
+        transform: rotateX(6.5deg) rotateY(-3.5deg) scale(1.016);
+      }
+    }
+
+    .desk-ready .book-entrance-wrap {
+      animation: deskBookSettle 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+    .desk-ready .print-enter-1 {
+      animation: printLandLeftTop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+    }
+    .desk-ready .print-enter-2 {
+      animation: printLandLeftBottom 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    }
+    .desk-ready .print-enter-3 {
+      animation: printLandRightTop 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.33s both;
+    }
+
+    .scene-view {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(100%, 0, 0);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease;
+      will-change: transform, opacity;
+    }
+    .scene-view.scene-left {
+      transform: translate3d(-100%, 0, 0);
+      opacity: 0;
+    }
+    .scene-view.scene-right {
+      transform: translate3d(100%, 0, 0);
+      opacity: 0;
+    }
+    .scene-view.scene-active {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .book-stage {
+      perspective: 1850px;
+    }
+    .parallax-desk-rig {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .book-object {
+      transform-style: preserve-3d;
+      transform: rotateX(8deg) rotateY(-5deg) scale(1);
+      animation: bookLivingBreathe 6.8s ease-in-out 1.1s infinite;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.85s ease;
+      box-shadow:
+        -12px 26px 44px -8px rgba(24, 18, 11, 0.38),
+        -4px 10px 18px -4px rgba(24, 18, 11, 0.22),
+        3px 3px 0px #EAE3D5,
+        4px 4px 0px #C8BFA8,
+        6px 6px 0px #E4DDD0,
+        7px 7px 0px #BEB49E,
+        9px 9px 0px #DDD5C6,
+        10px 10px 0px #B2A791,
+        12px 13px 0px #8A7F6E;
+    }
+    .book-object:hover:not(.book-open) {
+      animation-play-state: paused;
+      transform: rotateX(5deg) rotateY(-3deg) translateY(-4px) scale(1.022);
+      box-shadow:
+        -16px 34px 56px -8px rgba(24, 18, 11, 0.44),
+        -4px 14px 22px -4px rgba(24, 18, 11, 0.24),
+        3px 3px 0px #EAE3D5,
+        4px 4px 0px #C8BFA8,
+        6px 6px 0px #E4DDD0,
+        7px 7px 0px #BEB49E,
+        9px 9px 0px #DDD5C6,
+        10px 10px 0px #B2A791,
+        12px 13px 0px #8A7F6E;
+    }
+    .book-object.book-open {
+      animation: none !important;
+      transform: rotateX(0deg) rotateY(0deg) scale(1.02) translateY(-2px) !important;
+      box-shadow:
+        0 34px 66px -12px rgba(20, 16, 11, 0.42),
+        3px 4px 0px #EAE3D5,
+        7px 8px 0px #DFD7C8;
+    }
+    .dark .book-object {
+      box-shadow:
+        -12px 34px 62px -10px rgba(0, 0, 0, 0.92),
+        3px 3px 0px #2C2823,
+        4px 4px 0px #1B1815,
+        6px 6px 0px #25221E,
+        7px 7px 0px #151310,
+        9px 9px 0px #201D19,
+        11px 12px 0px #0B0A09;
+    }
+
+    .book-3d-spine {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      left: -13px;
+      width: 14px;
+      background: linear-gradient(90deg, #9A8F7E 0%, #BEB3A1 45%, #CFC5B4 85%, #8F8473 100%);
+      border-radius: 5px 0 0 5px;
+      transform-origin: right center;
+      transform: rotateY(-76deg);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -2px 4px rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+    .dark .book-3d-spine {
+      background: linear-gradient(90deg, #09090A 0%, #17171A 50%, #202024 85%, #070708 100%);
+    }
+
+    .book-cover-flap {
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.2s cubic-bezier(0.22, 0.9, 0.28, 1), box-shadow 1.2s ease;
+      backface-visibility: hidden;
+    }
+    .book-open .book-cover-flap {
+      transform: rotateY(-174deg);
+      box-shadow: -28px 30px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .linen-cover-surface {
+      background-color: #ECE5D8;
+      background-image:
+        radial-gradient(circle at 24% 18%, rgba(255, 253, 248, 0.75) 0%, transparent 62%),
+        linear-gradient(155deg, rgba(255, 253, 249, 0.45) 0%, rgba(168, 152, 128, 0.28) 100%),
+        repeating-linear-gradient(0deg, rgba(92, 78, 58, 0.045) 0px, rgba(92, 78, 58, 0.045) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(92, 78, 58, 0.045) 0px, rgba(92, 78, 58, 0.045) 1px, transparent 1px, transparent 3px);
+      box-shadow:
+        inset 1.5px 1.5px 0 rgba(255, 254, 250, 0.85),
+        inset -1.5px -1.5px 3px rgba(54, 44, 30, 0.22);
+    }
+    .dark .linen-cover-surface {
+      background-color: #141416;
+      background-image:
+        radial-gradient(circle at 24% 18%, rgba(255, 250, 240, 0.08) 0%, transparent 62%),
+        linear-gradient(155deg, rgba(209, 179, 126, 0.06) 0%, rgba(0, 0, 0, 0.5) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.75' numOctaves='2' seed='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.22'/%3E%3C/svg%3E");
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.08),
+        inset -1px -1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .deboss-title {
+      color: #221E19;
+      text-shadow: 0 1px 0 rgba(255, 252, 244, 0.65), 0 -1px 1px rgba(0, 0, 0, 0.18);
+    }
+    .dark .deboss-title {
+      color: #EDE6D8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+
+    .open-book-gutter {
+      background:
+        linear-gradient(90deg, rgba(25,20,15,0.16) 0%, rgba(25,20,15,0.04) 4%, transparent 14%, transparent 94%, rgba(25,20,15,0.06) 100%),
+        #F5F0E6;
+    }
+    .dark .open-book-gutter {
+      background:
+        linear-gradient(90deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.14) 5%, transparent 14%, transparent 94%, rgba(0,0,0,0.28) 100%),
+        #1B1916;
+    }
+
+    .table-print {
+      background: #F9F6EE;
+      padding: 4px 4px 10px 4px;
+      border-radius: 2px;
+      box-shadow: -4px 12px 22px -4px rgba(24, 19, 13, 0.32), 0 1px 3px rgba(0,0,0,0.1);
+      border: 1px solid rgba(45, 36, 24, 0.14);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+    .table-print:hover {
+      transform: scale(1.08) rotate(0deg) translateY(-3px) !important;
+      box-shadow: -5px 18px 30px -4px rgba(24, 19, 13, 0.42);
+      z-index: 35;
+    }
+    .table-print:active {
+      transform: scale(1.02) rotate(0deg) !important;
+    }
+
+    .torn-star-scrap {
+      background-color: #F7F2E6;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.12'/%3E%3C/svg%3E");
+      clip-path: polygon(4% 8%, 22% 2%, 45% 7%, 72% 1%, 96% 6%, 98% 28%, 94% 55%, 99% 82%, 93% 96%, 68% 92%, 42% 98%, 18% 93%, 2% 97%, 6% 70%, 1% 42%);
+      box-shadow: 0 5px 12px rgba(24, 19, 13, 0.22);
+    }
+
+    @keyframes paperShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .photo-loading {
+      background: linear-gradient(90deg, #D8D0C3 25%, #E7E1D6 50%, #D8D0C3 75%);
+      background-size: 200% 100%;
+      animation: paperShimmer 1.4s infinite linear;
+    }
+    .dark .photo-loading {
+      background: linear-gradient(90deg, #1E1C19 25%, #2B2824 50%, #1E1C19 75%);
+      background-size: 200% 100%;
+    }
+
+    .post-it {
+      background: linear-gradient(168deg, #FBF0B2 0%, #EFE082 100%);
+      box-shadow: 0 14px 26px -8px rgba(25, 20, 12, 0.28), 0 2px 5px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      position: relative;
+    }
+    .post-it::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 72px;
+      height: 18px;
+      background: rgba(255, 252, 240, 0.65);
+      border-left: 1px dashed rgba(0,0,0,0.12);
+      border-right: 1px dashed rgba(0,0,0,0.12);
+    }
+
+    .filmstrip-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    @keyframes marqueeLTR {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0%, 0, 0); }
+    }
+    @keyframes marqueeRTL {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .animate-ltr { animation: marqueeLTR 38s linear infinite; }
+    .animate-rtl { animation: marqueeRTL 42s linear infinite; }
+    .sprocket-bar {
+      height: 8px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 6px,
+        rgba(246, 242, 234, 0.78) 6px,
+        rgba(246, 242, 234, 0.78) 14px,
+        transparent 14px,
+        transparent 22px
+      );
+    }
+
+    .instant-frame {
+      background: #FBF9F3;
+      padding: 4px 4px 6px 4px;
+      border-radius: 3px;
+      box-shadow: 0 6px 14px rgba(25, 20, 15, 0.14), 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
+      position: relative;
+      min-height: 0;
+    }
+    @keyframes bookInviteGlow {
+      0%, 100% {
+        filter: drop-shadow(0 0 6px rgba(198, 164, 104, 0.22));
+      }
+      50% {
+        filter: drop-shadow(0 0 18px rgba(214, 178, 110, 0.65));
+      }
+    }
+    #book-container:not(.book-open) {
+      -webkit-animation: bookLivingBreathe 6.8s ease-in-out 1.1s infinite, bookInviteGlow 3s ease-in-out 1.2s infinite;
+      animation: bookLivingBreathe 6.8s ease-in-out 1.1s infinite, bookInviteGlow 3s ease-in-out 1.2s infinite;
+    }
+    #cinema-player-box.cinema-pseudo-fs {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      z-index: 9999 !important;
+      border-radius: 0 !important;
+      border: none !important;
+    }
+    .collage-tab-active {
+      background: #1C1915;
+      color: #F4EFE6;
+    }
+    .dark .collage-tab-active {
+      background: #C6A468;
+      color: #121110;
+    }
+    .instant-frame::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 7px;
+      background: rgba(235, 224, 198, 0.85);
+      border: 1px solid rgba(160, 140, 105, 0.22);
+    }
+    .dark .instant-frame { background: #EAE4D7; }
+
+    .frame-deckle {
+      background: #FAF6EE;
+      padding: 8px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+      border: 2px dashed rgba(130, 115, 92, 0.45);
+    }
+    .frame-goldline {
+      background: #141312;
+      padding: 5px;
+      border: 1.5px solid #C6A468;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28);
+    }
+    .frame-brutalist {
+      background: #FFFFFF;
+      padding: 4px;
+      border: 2.5px solid #121212;
+      box-shadow: 5px 5px 0px #121212;
+    }
+    .frame-washi {
+      background: #FCFBF7;
+      padding: 6px;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+    }
+
+    .collage-paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.09'/%3E%3C/svg%3E");
+    }
+
+    .projector-beam {
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 240, 205, 0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cinema-curtain-left {
+      background: linear-gradient(90deg, rgba(38, 12, 14, 0.48) 0%, transparent 100%);
+    }
+    .cinema-curtain-right {
+      background: linear-gradient(270deg, rgba(38, 12, 14, 0.48) 0%, transparent 100%);
+    }
+
+    #lightbox-stage, #collage-stage {
+      touch-action: none !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #ios-photo-grid > div {
+      content-visibility: auto;
+      contain-intrinsic-size: 110px 110px;
+    }
+    #collage-picker-grid > div {
+      aspect-ratio: 1 / 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .sticker-selected {
+      outline: 2px solid #C6A468;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    #view-darkroom:not(.scene-active) .filmstrip-track {
+      animation-play-state: paused !important;
+    }
+
+    html.low-tier .grain-overlay {
+      display: none !important;
+    }
+    html.low-tier .frosted-glass-pill,
+    html.low-tier .frosted-dock-surface,
+    html.low-tier .intro-veil {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.low-tier .frosted-glass-pill {
+      background-color: rgba(232, 224, 210, 0.92) !important;
+    }
+    html.low-tier.dark .frosted-glass-pill {
+      background-color: rgba(18, 18, 20, 0.94) !important;
+    }
+    html.low-tier .frosted-dock-surface {
+      background-color: rgba(235, 227, 214, 0.95) !important;
+    }
+    html.low-tier.dark .frosted-dock-surface {
+      background-color: rgba(15, 15, 17, 0.96) !important;
+    }
+    html.low-tier .frosted-dark-cinema-pill {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(24, 20, 17, 0.94) !important;
+    }
+    html.low-tier .linen-cover-surface {
+      background-image:
+        linear-gradient(155deg, rgba(255, 253, 249, 0.45) 0%, rgba(168, 152, 128, 0.28) 100%),
+        repeating-linear-gradient(0deg, rgba(92, 78, 58, 0.04) 0px, rgba(92, 78, 58, 0.04) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(92, 78, 58, 0.04) 0px, rgba(92, 78, 58, 0.04) 1px, transparent 1px, transparent 3px) !important;
+    }
+    html.low-tier.dark .linen-cover-surface {
+      background-image: linear-gradient(155deg, rgba(209, 179, 126, 0.08) 0%, rgba(0, 0, 0, 0.52) 100%) !important;
+    }
+    html.low-tier .torn-star-scrap,
+    html.low-tier .collage-paper-grain {
+      background-image: none !important;
+    }
+    html.low-tier .book-object {
+      animation: none !important;
+      box-shadow:
+        -6px 14px 24px -6px rgba(24, 18, 11, 0.32),
+        3px 3px 0px #EAE3D5,
+        6px 6px 0px #BEB49E,
+        9px 9px 0px #8A7F6E !important;
+    }
+    html.low-tier .cover-photo-floating {
+      animation: none !important;
+      box-shadow: 0 8px 16px -4px rgba(24, 18, 11, 0.26) !important;
+    }
+    html.low-tier .filmstrip-track {
+      animation-duration: 65s !important;
+    }
+    html.low-tier .scene-view {
+      transition: opacity 0.24s ease, transform 0.28s ease !important;
+    }
+    @keyframes bridalVeilSheerDrift {
+      0%, 100% {
+        transform: translate3d(2.2%, -1.2%, 0) scale(1.05) rotate(1.1deg);
+        opacity: 0.48;
+      }
+      50% {
+        transform: translate3d(-2.4%, 1.6%, 0) scale(1.09) rotate(-1.2deg);
+        opacity: 0.76;
+      }
+    }
+    .bridal-veil-sheer {
+      position: fixed;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      pointer-events: none;
+      z-index: 6;
+      background-image:
+        radial-gradient(ellipse at 68% 26%, rgba(235, 244, 237, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(112deg, rgba(240, 247, 242, 0.022) 0px, rgba(240, 247, 242, 0.022) 1px, transparent 1px, transparent 16px);
+      mix-blend-mode: overlay;
+      animation: bridalVeilSheerDrift 18s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes deskPrintFloatA {
+      0%, 100% { transform: translate3d(0px, 0px, 0px) rotate(-8deg); }
+      50% { transform: translate3d(2px, -5px, 6px) rotate(-6.2deg); }
+    }
+    @keyframes deskPrintFloatB {
+      0%, 100% { transform: translate3d(0px, 0px, 0px) rotate(6deg); }
+      50% { transform: translate3d(-2px, -4px, 6px) rotate(7.8deg); }
+    }
+    @keyframes deskPrintFloatC {
+      0%, 100% { transform: translate3d(0px, 0px, 0px) rotate(7deg); }
+      50% { transform: translate3d(-2px, -6px, 6px) rotate(5.2deg); }
+    }
+
+    .desk-ready .print-enter-1 {
+      animation:
+        printLandLeftTop 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both,
+        deskPrintFloatA 6.4s ease-in-out 1.15s infinite;
+    }
+    .desk-ready .print-enter-2 {
+      animation:
+        printLandLeftBottom 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both,
+        deskPrintFloatB 7.1s ease-in-out 1.25s infinite;
+    }
+    .desk-ready .print-enter-3 {
+      animation:
+        printLandRightTop 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both,
+        deskPrintFloatC 6.8s ease-in-out 1.2s infinite;
+    }
+
+    @keyframes coverSheenSweep {
+      0%, 72% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      84% { opacity: 0.32; }
+      100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+    }
+    .book-cover-sheen {
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 253, 248, 0.32) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: 15;
+      animation: coverSheenSweep 9.5s ease-in-out 1.5s infinite;
+      will-change: transform, opacity;
+    }
+
+    html.low-tier .bridal-veil-sheer,
+    html.low-tier .book-cover-sheen {
+      display: none !important;
+    }
+    html.low-tier .desk-ready .print-enter-1 {
+      animation: printLandLeftTop 0.65s ease-out 0.1s both !important;
+    }
+    html.low-tier .desk-ready .print-enter-2 {
+      animation: printLandLeftBottom 0.65s ease-out 0.16s both !important;
+    }
+    html.low-tier .desk-ready .print-enter-3 {
+      animation: printLandRightTop 0.65s ease-out 0.13s both !important;
+    }
+
+    .cover-slide-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.035);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 3.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .cover-slide-layer.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+    .cover-slide-layer.is-under {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 1;
+    }
+    html.low-tier .cover-slide-layer {
+      transition: opacity 0.45s ease !important;
+      transform: none !important;
+    }
+  </style>
+</head>
+
+<body class="studio-desk text-ink-light dark:text-ink-dark font-sans">
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="bridal-veil-layer" aria-hidden="true"></div>
+  <div class="bridal-veil-sheer" aria-hidden="true"></div>
+
+  <div id="intro-curtain" class="intro-veil">
+    <div class="intro-card-frame flex flex-col items-center text-center px-6">
+      <div class="w-12 h-12 rounded-full border border-gold/45 bg-white/25 dark:bg-black/25 backdrop-blur-md flex items-center justify-center shadow-sm mb-3 intro-star-pulse">
+        <svg class="w-6 h-6 text-gold-deep dark:text-gold-light" aria-hidden="true"><use href="#astro-star"/></svg>
+      </div>
+      <span class="text-[9px] uppercase tracking-[0.42em] opacity-70 font-semibold">Archivo Vivo · Vol. I</span>
+      <div class="w-24 h-[1px] bg-gold/45 my-2.5 intro-hairline"></div>
+      <span id="intro-couple-name" class="font-display italic text-3xl tracking-wide">Dafne y Alan</span>
+      <span class="font-serif italic text-xs opacity-65 mt-1">Preparando mesa de estudio...</span>
+    </div>
+  </div>
+
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="astro-star" viewBox="0 0 100 100">
+        <path d="M48.8 10.5
+                 C51.2 21.5, 55.6 31.2, 58.6 36.2
+                 C60.0 38.4, 62.2 38.2, 65.0 36.8
+                 L79.8 30.1
+                 L71.2 43.2
+                 C69.0 46.5, 69.2 48.6, 71.8 51.0
+                 L83.0 60.4
+                 L68.4 60.6
+                 C65.2 60.6, 63.6 62.2, 63.1 65.5
+                 L61.1 86.7
+                 L51.8 69.2
+                 C50.2 66.2, 48.0 66.0, 44.8 68.0
+                 L16.1 86.5
+                 L36.8 59.8
+                 C39.2 56.8, 39.0 54.4, 35.4 52.4
+                 L2.5 35.1
+                 L41.2 40.3
+                 C44.8 40.8, 46.4 39.2, 46.8 35.4
+                 Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="ico-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="6" r="3"/>
+        <circle cx="6" cy="18" r="3"/>
+        <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+        <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+        <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+      </symbol>
+      <symbol id="ico-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+        <polyline points="16 6 12 2 8 6"/>
+        <line x1="12" y1="2" x2="12" y2="15"/>
+      </symbol>
+      <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        <path d="M9 7h6M9 11h4"/>
+      </symbol>
+      <symbol id="ico-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="3"/>
+        <path d="M7 4v16M17 4v16M2 9h5M17 9h5M2 15h5M17 15h5"/>
+      </symbol>
+      <symbol id="ico-cinema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="7" cy="7" r="3"/>
+        <circle cx="16" cy="7" r="3"/>
+        <rect x="3" y="12" width="14" height="8" rx="2"/>
+        <path d="M17 14l4-2v8l-4-2"/>
+      </symbol>
+      <symbol id="ico-collage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="8" height="10" rx="2"/>
+        <rect x="13" y="3" width="8" height="6" rx="2"/>
+        <rect x="13" y="11" width="8" height="10" rx="2"/>
+        <rect x="3" y="15" width="8" height="6" rx="2"/>
+      </symbol>
+      <symbol id="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      </symbol>
+      <symbol id="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </symbol>
+      <symbol id="ico-heart" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="relative w-full h-full flex flex-col justify-between overflow-hidden">
+
+    <header id="top-bar" class="relative z-30 flex items-center justify-between px-3 sm:px-4 md:px-8 pt-[calc(var(--safe-top)+8px)] pb-1 transition-colors duration-500 shrink-0">
+      <button onclick="openHelpModal()" class="frosted-glass-pill flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-medium tracking-wider uppercase active:scale-95 transition">
+        <svg class="w-3.5 h-3.5 text-gold" aria-hidden="true"><use href="#astro-star"/></svg>
+        <span>Guía</span>
+      </button>
+
+      <div id="header-center-badge" class="couple-header-art relative flex flex-col items-center justify-center text-center pointer-events-none px-1.5">
+        <div class="flex items-center gap-1.5 opacity-80">
+          <span class="header-rule-line origin-right w-5 sm:w-8 h-[1px] bg-gradient-to-r from-transparent to-gold-deep dark:to-gold-light"></span>
+          <span class="font-['Cinzel'] text-[7px] sm:text-[7.5px] uppercase tracking-[0.34em] font-semibold">Edición Privada</span>
+          <span class="header-rule-line origin-left w-5 sm:w-8 h-[1px] bg-gradient-to-l from-transparent to-gold-deep dark:to-gold-light"></span>
+        </div>
+        <div class="relative flex items-center justify-center gap-1.5 sm:gap-2 mt-0.5">
+          <svg class="w-3 h-3 text-gold-deep dark:text-gold-light header-star-ornament shrink-0" aria-hidden="true"><use href="#astro-star"/></svg>
+          <span id="header-album-name" class="couple-name-word text-[1.35rem] sm:text-[1.85rem] leading-none py-0.5">Dafne <span class="couple-amp-glyph">&amp;</span> Alan</span>
+          <svg class="w-3 h-3 text-gold-deep dark:text-gold-light header-star-ornament shrink-0" style="animation-delay: 2.1s;" aria-hidden="true"><use href="#astro-star"/></svg>
+        </div>
+        <div class="flex items-center gap-1.5 mt-0.5 opacity-70">
+          <span class="w-8 sm:w-10 h-[1px] bg-gradient-to-r from-transparent via-gold-deep to-transparent dark:via-gold-light"></span>
+          <span class="w-1 h-1 rounded-full bg-gold-deep dark:bg-gold-light"></span>
+          <span class="w-8 sm:w-10 h-[1px] bg-gradient-to-r from-transparent via-gold-deep to-transparent dark:via-gold-light"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button id="sound-toggle-btn" onclick="toggleSound()" aria-label="Sonido" class="frosted-glass-pill w-8 h-8 rounded-full flex items-center justify-center active:scale-90 transition">
+          <span id="sound-icon" class="flex items-center justify-center"><svg class="w-3.5 h-3.5"><use href="#ico-sound"/></svg></span>
+        </button>
+        <button id="theme-toggle-btn" onclick="toggleTheme()" aria-label="Tema" class="frosted-glass-pill w-8 h-8 rounded-full flex items-center justify-center active:scale-90 transition">
+          <span id="theme-icon" class="flex items-center justify-center"><svg class="w-3.5 h-3.5"><use href="#ico-moon"/></svg></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="relative flex-1 w-full overflow-hidden">
+
+      <!-- ESCENA 1: MESA DE ESTUDIO + LIBRO FÍSICO 3D -->
+      <section id="view-book" data-scene-idx="0" class="scene-view scene-active flex flex-col items-center justify-between px-3 sm:px-4 pb-[calc(var(--safe-bottom)+72px)] pt-0.5 overflow-hidden">
+
+        <div id="book-hint-pill" class="frosted-glass-pill w-full max-w-[460px] flex items-center justify-between gap-2 px-3 py-1.5 rounded-full text-[11px] font-serif shrink-0">
+          <div onclick="openBookCover()" class="flex items-center gap-1.5 min-w-0 cursor-pointer flex-1">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse shrink-0"></span>
+            <span id="book-hint-text" class="truncate italic opacity-90">1/4 · Toca el libro para abrirlo o usa el menú inferior.</span>
+          </div>
+          <button type="button" onclick="openHelpModal()" class="shrink-0 px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-sans text-[10px] font-bold tracking-wide hover:bg-gold/30 transition">
+            Guía
+          </button>
+        </div>
+
+        <div id="desk-parallax-zone" class="relative flex-1 min-h-0 w-full max-w-[600px] md:max-w-[720px] flex items-center justify-center my-1 px-0.5 py-1 book-stage">
+
+          <div id="parallax-desk-rig" class="parallax-desk-rig relative w-full h-full flex items-center justify-center">
+
+            <div class="absolute -left-1 sm:left-1 inset-y-2 flex flex-col justify-between items-start z-30 pointer-events-none">
+              <button onclick="openMomentGalleryFromDesk('iglesia')" title="Ver Iglesia" class="table-print print-enter-1 pointer-events-auto w-[44px] sm:w-[68px] md:w-[82px] aspect-[4/5] rotate-[-9deg] cursor-pointer overflow-hidden">
+                <img id="desk-img-iglesia" src="" alt="" fetchpriority="high" decoding="async" class="hero-img-reveal w-full h-[80%] object-cover photo-loading" />
+                <span class="block text-[7px] sm:text-[8.5px] font-hand text-stone-700 text-left pt-0.5 truncate">Iglesia</span>
+              </button>
+
+              <button onclick="openMomentGalleryFromDesk('mirador')" title="Ver Mirador y Jalatlaco" class="table-print print-enter-2 pointer-events-auto w-[46px] sm:w-[70px] md:w-[84px] aspect-[4/5] rotate-[6deg] cursor-pointer overflow-hidden">
+                <img id="desk-img-mirador" src="" alt="" fetchpriority="high" decoding="async" class="hero-img-reveal w-full h-[80%] object-cover photo-loading" />
+                <span class="block text-[7px] sm:text-[8.5px] font-hand text-stone-700 text-left pt-0.5 truncate">Jalatlaco</span>
+              </button>
+            </div>
+
+            <div class="absolute -right-1 sm:right-1 top-3 bottom-10 flex flex-col justify-between items-end z-30 pointer-events-none">
+              <button onclick="openMomentGalleryFromDesk('fiesta')" title="Ver Fiesta" class="table-print print-enter-3 pointer-events-auto w-[44px] sm:w-[68px] md:w-[82px] aspect-[4/5] rotate-[8deg] cursor-pointer overflow-hidden">
+                <img id="desk-img-fiesta" src="" alt="" fetchpriority="high" decoding="async" class="hero-img-reveal w-full h-[80%] object-cover photo-loading" />
+                <span class="block text-[7px] sm:text-[8.5px] font-hand text-stone-700 text-left pt-0.5 truncate">Fiesta</span>
+              </button>
+
+              <button onclick="handleScissorsTap()" title="Cortar y armar póster en Estudio Collage" class="frosted-glass-pill pointer-events-auto w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-stone-800 dark:text-gold-light rotate-[-22deg] hover:rotate-0 active:scale-90 transition cursor-pointer">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5"><use href="#ico-scissors"/></svg>
+              </button>
+            </div>
+
+            <div id="book-container" class="book-object book-entrance-wrap relative w-[84%] sm:w-[74%] md:w-[62%] h-[93%] max-h-[min(485px,65dvh)] rounded-r-2xl rounded-l-[5px] z-20">
+
+              <div class="book-3d-spine" aria-hidden="true"></div>
+
+              <div class="absolute -bottom-4 right-9 w-3 h-5 bg-[#8E4A36] shadow-md z-10 pointer-events-none" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);"></div>
+
+              <div id="book-inner" class="absolute inset-0 rounded-r-2xl rounded-l-[4px] open-book-gutter border border-black/15 dark:border-white/10 flex flex-col justify-between overflow-hidden">
+
+                <div class="flex items-center justify-between px-3.5 py-2 border-b border-black/10 dark:border-white/10">
+                  <button onclick="closeBookCover()" class="font-serif italic text-xs opacity-75 hover:opacity-100 flex items-center gap-1">
+                    <span>← Cubierta</span>
+                  </button>
+                  <span id="book-page-indicator" class="font-serif italic text-xs text-gold-deep dark:text-gold-light tracking-wider">Pliego I</span>
+                  <button onclick="openFavoritesModal()" class="text-[11px] font-serif italic px-2.5 py-0.5 rounded-full bg-gold/15 text-gold-deep dark:text-gold-light flex items-center gap-1">
+                    <svg class="w-2.5 h-2.5 text-rose-700 dark:text-rose-400"><use href="#ico-heart"/></svg>
+                    <span id="book-fav-count">0</span>
+                  </button>
+                </div>
+
+                <div id="book-page-viewport" class="relative flex-1 w-full overflow-hidden p-3 flex flex-col justify-center"></div>
+
+                <div id="book-footer-controls" class="px-3 py-2 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
+                  <button id="btn-prev-page" onclick="turnBookPage(-1)" class="px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 font-serif italic text-xs disabled:opacity-25 active:scale-95 transition whitespace-nowrap">
+                    ‹ Ant.
+                  </button>
+
+                  <button onclick="openFavoritesModal()" class="py-1.5 px-3 rounded-full bg-ink-light text-paper-light dark:bg-gold dark:text-black text-[10px] uppercase tracking-[0.14em] font-semibold text-center active:scale-95 transition truncate">
+                    Enviar lista a Rabby
+                  </button>
+
+                  <button id="btn-next-page" onclick="turnBookPage(1)" class="px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/10 font-serif italic text-xs disabled:opacity-25 active:scale-95 transition whitespace-nowrap">
+                    Sig. ›
+                  </button>
+                </div>
+              </div>
+
+              <div id="book-cover" onclick="openBookCover()" class="book-cover-flap absolute inset-0 rounded-r-2xl rounded-l-[5px] linen-cover-surface border border-gold/45 dark:border-gold/35 ring-1 ring-gold/30 flex flex-col justify-between p-3.5 sm:p-5 pl-7 sm:pl-9 cursor-pointer z-20 overflow-hidden">
+                <div class="book-cover-sheen" aria-hidden="true"></div>
+
+                <div class="absolute inset-y-0 left-0 w-5 sm:w-6 bg-gradient-to-r from-black/28 via-black/8 to-transparent border-r border-black/20 dark:border-white/10 pointer-events-none"></div>
+                <div class="absolute inset-y-0 left-5 sm:left-6 w-[2px] bg-black/12 shadow-[1px_0_0_rgba(255,255,255,0.45)] pointer-events-none"></div>
+                <div class="absolute inset-y-5 left-2.5 sm:left-3 w-[1px] border-l border-dashed border-stone-700/55 dark:border-stone-400/35 pointer-events-none"></div>
+                <div class="absolute top-14 left-0.5 w-4 sm:w-5 h-[2px] bg-black/20 shadow-[0_1px_0_rgba(255,255,255,0.4)] pointer-events-none"></div>
+                <div class="absolute bottom-14 left-0.5 w-4 sm:w-5 h-[2px] bg-black/20 shadow-[0_1px_0_rgba(255,255,255,0.4)] pointer-events-none"></div>
+
+                <div class="relative z-10 flex items-center justify-between border-b border-black/15 dark:border-white/15 pb-2">
+                  <div class="flex flex-col">
+                    <span class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.24em] opacity-85 font-bold">7 de Noviembre</span>
+                    <span class="font-serif italic text-[12px] sm:text-[12.5px] opacity-85 leading-tight">Oaxaca de Juárez</span>
+                  </div>
+
+                  <button type="button" onclick="event.stopPropagation(); handleStarScrapTap();" title="Sello El Astro" class="torn-star-scrap px-2.5 py-1 flex items-center justify-center text-gold-deep rotate-[3deg] hover:rotate-0 active:scale-90 transition cursor-pointer">
+                    <svg class="w-4 h-4"><use href="#astro-star"/></svg>
+                  </button>
+                </div>
+
+                <div class="relative z-10 flex-1 min-h-0 flex flex-col justify-between my-1.5 gap-1.5">
+
+                  <div class="text-center pt-3 sm:pt-1.5 px-0.5">
+                    <h1 id="book-cover-title" class="font-display italic font-bold text-[2.55rem] sm:text-[3.15rem] tracking-[-0.02em] deboss-title leading-[0.94]">
+                      Dafne y Alan
+                    </h1>
+                    <div class="flex items-center justify-center gap-2 mt-2">
+                      <span class="w-5 sm:w-7 h-[1px] bg-gold-deep/75 dark:bg-gold-light/75"></span>
+                      <p class="font-serif italic text-[12px] sm:text-[13.5px] font-medium opacity-90 tracking-[0.02em] truncate">Memoria Fotográfica &amp; Cine</p>
+                      <span class="w-5 sm:w-7 h-[1px] bg-gold-deep/75 dark:bg-gold-light/75"></span>
+                    </div>
+                  </div>
+
+                  <div class="cover-photo-floating relative w-[95%] aspect-[4/3] max-h-[192px] mx-auto my-auto p-1.5 rounded-[4px] bg-[#F5F0E6] dark:bg-[#141312] border border-black/20 dark:border-white/15 overflow-visible">
+                    <!-- Detalles editoriales finos encima del marco -->
+                    <span aria-hidden="true" class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 w-14 h-3.5 bg-[#E6D6B8]/85 border-x border-dashed border-stone-600/35 rotate-[-1.5deg] shadow-sm z-20"></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute -top-1 -left-1 w-3.5 h-3.5 border-t-[1.5px] border-l-[1.5px] border-gold-deep/85 dark:border-gold-light/85 z-20"></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute -top-1 -right-1 w-3.5 h-3.5 border-t-[1.5px] border-r-[1.5px] border-gold-deep/85 dark:border-gold-light/85 z-20"></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute -bottom-1 -left-1 w-3.5 h-3.5 border-b-[1.5px] border-l-[1.5px] border-gold-deep/85 dark:border-gold-light/85 z-20"></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute -bottom-1 -right-1 w-3.5 h-3.5 border-b-[1.5px] border-r-[1.5px] border-gold-deep/85 dark:border-gold-light/85 z-20"></span>
+                    <span aria-hidden="true" class="pointer-events-none absolute -bottom-2.5 right-2.5 px-1.5 py-[1px] bg-[#F5F0E6] dark:bg-[#141312] border border-gold/40 text-[7px] font-mono uppercase tracking-[0.22em] text-gold-deep dark:text-gold-light z-20">FIG. 01 · 35MM</span>
+
+                    <div class="relative w-full h-full overflow-hidden rounded-[2px]">
+                      <img id="cover-tipin-img" src="" alt="" fetchpriority="high" decoding="async" class="cover-slide-layer hero-img-reveal is-active photo-loading" />
+                      <img id="cover-tipin-img-next" src="" alt="" fetchpriority="low" decoding="async" class="cover-slide-layer" aria-hidden="true" />
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="relative z-10 flex items-center justify-between gap-2 pt-2 border-t border-black/15 dark:border-white/15">
+                  <span class="text-[8.5px] sm:text-[9px] uppercase tracking-[0.16em] opacity-80 font-semibold truncate">El Astro · @pincherabby</span>
+                  <span class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full bg-ink-light/95 backdrop-blur-md text-[#F4EFE6] dark:bg-gold dark:text-black font-serif italic text-xs sm:text-sm font-bold shadow-md ring-2 ring-gold/45">
+                    Abrir libro →
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full max-w-[440px] flex items-center justify-between gap-2 pt-0.5 shrink-0">
+          <button onclick="switchScene('cinema')" class="frosted-dark-cinema-pill flex-1 min-w-0 flex items-center justify-between py-2 px-3.5 rounded-2xl text-[#F4EFE6] active:scale-[0.98] transition">
+            <div class="flex items-center gap-2 text-left min-w-0">
+              <svg class="w-4 h-4 text-gold-light shrink-0"><use href="#ico-cinema"/></svg>
+              <div class="min-w-0">
+                <div class="font-display italic text-xs sm:text-sm leading-none truncate">Sala de Proyección</div>
+                <div class="text-[9px] opacity-70 mt-0.5 truncate">Cine, clips y descargas</div>
+              </div>
+            </div>
+            <span class="text-[10px] uppercase tracking-widest text-gold-light font-semibold whitespace-nowrap ml-2">Entrar →</span>
+          </button>
+
+          <button onclick="switchScene('darkroom')" class="frosted-glass-pill py-2 px-3 rounded-2xl flex items-center gap-1.5 active:scale-[0.98] transition whitespace-nowrap shrink-0">
+            <svg class="w-3.5 h-3.5 text-gold-deep dark:text-gold-light"><use href="#ico-film"/></svg>
+            <span class="font-serif italic text-xs font-semibold">Carretes</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ESCENA 2: CUARTO DE REVELADO -->
+      <section id="view-darkroom" data-scene-idx="1" class="scene-view scene-right flex flex-col pb-[calc(var(--safe-bottom)+68px)] overflow-hidden">
+
+        <div id="filmstrips-hub" class="flex-1 flex flex-col justify-between px-3 md:px-8 pt-1 pb-2 overflow-y-auto no-scrollbar max-w-4xl mx-auto w-full gap-2">
+          <div class="frosted-glass-pill px-3.5 py-2.5 rounded-2xl flex items-center justify-between gap-2 shrink-0">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[9px] uppercase tracking-[0.26em] text-gold-deep dark:text-gold-light font-bold">Laboratorio · 35mm</span>
+              </div>
+              <h2 class="font-display italic text-xl sm:text-2xl leading-tight mt-0.5">Archivo Fotográfico</h2>
+              <p class="font-serif italic text-xs sm:text-[13px] opacity-85 mt-0.5 truncate">Elige un carrete para abrir sus negativos y marcar favoritas</p>
+            </div>
+            <button onclick="openFavoritesModal()" class="shrink-0 px-3 py-1.5 rounded-full bg-gold/20 border border-gold/35 text-gold-deep dark:text-gold-light text-xs font-serif italic font-semibold flex items-center gap-1.5 active:scale-95 transition">
+              <svg class="w-3.5 h-3.5 text-rose-700 dark:text-rose-400"><use href="#ico-heart"/></svg>
+              <span id="darkroom-fav-badge">0</span>
+            </button>
+          </div>
+
+          <div class="flex-1 flex flex-col justify-evenly gap-3 my-0.5">
+
+            <button onclick="openMomentGallery('iglesia')" class="group relative w-full rounded-2xl bg-[#141312] overflow-hidden shadow-xl border border-gold/25 text-left active:scale-[0.99] transition">
+              <div class="sprocket-bar opacity-85"></div>
+              <div class="relative h-32 sm:h-36 overflow-hidden flex items-center bg-[#0D0C0B]">
+                <div id="strip-iglesia" class="filmstrip-track animate-ltr gap-2 px-1"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/88 via-black/45 to-black/75 flex items-center justify-between px-4 sm:px-5 pointer-events-none">
+                  <div>
+                    <span class="text-[9.5px] uppercase tracking-[0.26em] text-gold-light font-semibold block">Rollo I · Ceremonia</span>
+                    <span class="font-display italic text-2xl sm:text-[28px] text-white leading-tight block mt-0.5">Iglesia</span>
+                    <span id="count-iglesia" class="block text-xs text-white/80 mt-0.5 font-serif italic">Revelando carrete...</span>
+                  </div>
+                  <span class="px-3.5 py-1.5 rounded-full bg-gold/20 backdrop-blur-md font-serif italic text-xs text-gold-light border border-gold/40 whitespace-nowrap shadow">
+                    Abrir rollo →
+                  </span>
+                </div>
+              </div>
+              <div class="sprocket-bar opacity-85"></div>
+            </button>
+
+            <button onclick="openMomentGallery('mirador')" class="group relative w-full rounded-2xl bg-[#141312] overflow-hidden shadow-xl border border-gold/25 text-left active:scale-[0.99] transition">
+              <div class="sprocket-bar opacity-85"></div>
+              <div class="relative h-32 sm:h-36 overflow-hidden flex items-center bg-[#0D0C0B]">
+                <div id="strip-mirador" class="filmstrip-track animate-rtl gap-2 px-1"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/88 via-black/45 to-black/75 flex items-center justify-between px-4 sm:px-5 pointer-events-none">
+                  <div>
+                    <span class="text-[9.5px] uppercase tracking-[0.26em] text-gold-light font-semibold block">Rollo II · Centro Oaxaca</span>
+                    <span class="font-display italic text-2xl sm:text-[28px] text-white leading-tight block mt-0.5">Mirador y Jalatlaco</span>
+                    <span id="count-mirador" class="block text-xs text-white/80 mt-0.5 font-serif italic">Revelando carrete...</span>
+                  </div>
+                  <span class="px-3.5 py-1.5 rounded-full bg-gold/20 backdrop-blur-md font-serif italic text-xs text-gold-light border border-gold/40 whitespace-nowrap shadow">
+                    Abrir rollo →
+                  </span>
+                </div>
+              </div>
+              <div class="sprocket-bar opacity-85"></div>
+            </button>
+
+            <button onclick="openMomentGallery('fiesta')" class="group relative w-full rounded-2xl bg-[#141312] overflow-hidden shadow-xl border border-gold/25 text-left active:scale-[0.99] transition">
+              <div class="sprocket-bar opacity-85"></div>
+              <div class="relative h-32 sm:h-36 overflow-hidden flex items-center bg-[#0D0C0B]">
+                <div id="strip-fiesta" class="filmstrip-track animate-ltr gap-2 px-1"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/88 via-black/45 to-black/75 flex items-center justify-between px-4 sm:px-5 pointer-events-none">
+                  <div>
+                    <span class="text-[9.5px] uppercase tracking-[0.26em] text-gold-light font-semibold block">Rollo III · Celebración</span>
+                    <span class="font-display italic text-2xl sm:text-[28px] text-white leading-tight block mt-0.5">Fiesta</span>
+                    <span id="count-fiesta" class="block text-xs text-white/80 mt-0.5 font-serif italic">Revelando carrete...</span>
+                  </div>
+                  <span class="px-3.5 py-1.5 rounded-full bg-gold/20 backdrop-blur-md font-serif italic text-xs text-gold-light border border-gold/40 whitespace-nowrap shadow">
+                    Abrir rollo →
+                  </span>
+                </div>
+              </div>
+              <div class="sprocket-bar opacity-85"></div>
+            </button>
+
+          </div>
+        </div>
+
+        <div id="folder-grid-view" class="hidden absolute inset-0 studio-desk z-20 flex flex-col">
+          <div class="flex items-center justify-between px-3 md:px-8 py-2.5 border-b border-black/10 dark:border-white/10 bg-[#DFD5C5]/75 dark:bg-paper-dark/75 backdrop-blur-xl shrink-0">
+            <button onclick="closeMomentGallery()" class="flex items-center gap-1 font-serif italic text-sm text-gold-deep dark:text-gold-light py-1 px-2">
+              <span>‹ Carretes</span>
+            </button>
+            <div class="text-center">
+              <h3 id="gallery-folder-title" class="font-display italic text-lg leading-none">Iglesia</h3>
+              <span id="gallery-folder-subtitle" class="text-[10px] opacity-60">0 fotografías</span>
+            </div>
+            <button id="ios-select-toggle" onclick="toggleMultiSelectMode()" class="frosted-glass-pill px-3 py-1 rounded-full text-xs font-medium active:scale-95 transition">
+              Seleccionar
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto px-1.5 md:px-8 pt-1.5 pb-28 max-w-6xl mx-auto w-full">
+            <div id="ios-photo-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1.5 md:gap-2.5"></div>
+          </div>
+
+          <div id="ios-batch-bar" class="hidden fixed bottom-20 inset-x-3 max-w-lg mx-auto p-3 rounded-2xl bg-[#1C1A18]/85 text-white backdrop-blur-xl shadow-2xl border border-white/15 flex items-center justify-between gap-2 z-30">
+            <span id="batch-count-label" class="text-xs font-semibold pl-1">0 elegidas</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="batchFavoriteSelected()" class="px-3 py-1.5 rounded-full bg-rose-700 text-white text-xs font-semibold active:scale-95">
+                Favoritas
+              </button>
+              <button onclick="batchDownloadSocial()" class="px-3 py-1.5 rounded-full bg-white/15 text-white text-xs font-semibold active:scale-95">
+                ↓ JPG
+              </button>
+              <button onclick="sendBatchToCollage()" class="px-3 py-1.5 rounded-full bg-gold text-black text-xs font-semibold active:scale-95">
+                Collage
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ESCENA 3: SALA DE CINE -->
+      <section id="view-cinema" data-scene-idx="2" class="scene-view scene-right bg-[#080707] text-[#EFEAE0] flex flex-col justify-between h-full pb-[calc(var(--safe-bottom)+72px)] pt-0.5 px-3 md:px-8 overflow-hidden">
+        <div class="projector-beam absolute inset-0 z-0"></div>
+        <div class="cinema-curtain-left fixed inset-y-0 left-0 w-8 md:w-20 pointer-events-none z-0"></div>
+        <div class="cinema-curtain-right fixed inset-y-0 right-0 w-8 md:w-20 pointer-events-none z-0"></div>
+
+        <div class="relative z-10 w-full max-w-4xl mx-auto h-full flex flex-col justify-between gap-2.5 py-1 overflow-hidden">
+
+          <div class="flex items-center justify-between border-b border-white/10 pb-1.5 shrink-0">
+            <div class="min-w-0 pr-2">
+              <span class="text-[8.5px] uppercase tracking-[0.3em] text-gold-light block">Sala Privada · Cine</span>
+              <h2 id="cinema-current-title" class="font-display italic text-lg sm:text-2xl text-white leading-tight truncate">Rollo 01 · Proyección de Boda</h2>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span id="cinema-current-badge" class="hidden sm:inline-block text-[10px] px-2.5 py-1 rounded-full border border-white/15 text-white/75">HD Master</span>
+              <button onclick="fullscreenCinemaVideo()" class="px-3 py-1.5 rounded-full border border-gold/50 bg-gold/15 backdrop-blur-md text-gold-light text-[11px] font-serif italic active:scale-95 transition whitespace-nowrap">
+                ⛶ Pantalla Completa
+              </button>
+            </div>
+          </div>
+
+          <div id="cinema-player-box" class="relative w-full flex-1 min-h-[245px] max-h-[58dvh] mx-auto rounded-2xl bg-black border border-gold/35 shadow-[0_24px_60px_rgba(0,0,0,0.98)] overflow-hidden flex items-center justify-center">
+            <div id="cinema-fallback-wrap" class="absolute -inset-[3px] bg-black overflow-hidden">
+              <iframe
+                id="cinema-fallback-iframe"
+                src=""
+                class="w-full h-full border-0 block scale-[1.015] origin-center"
+                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-gold/25 shadow-[inset_0_0_24px_rgba(0,0,0,0.65)] z-20"></div>
+
+            <!-- Botón salir en pantalla completa inmersiva iOS -->
+            <button id="cinema-exit-fs-btn" type="button" onclick="exitCinemaPseudoFs()" class="hidden fixed top-4 right-4 z-[10000] px-3.5 py-1.5 rounded-full bg-black/80 text-gold-light border border-gold/50 text-xs font-serif italic backdrop-blur-md">
+              ✕ Salir de pantalla completa
+            </button>
+
+            <!-- Velo de bienvenida antes de la primera reproducción -->
+            <div id="cinema-welcome-veil" onclick="dismissCinemaVeil()" class="absolute inset-0 z-25 bg-black/78 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center cursor-pointer transition-opacity duration-500">
+              <div class="w-11 h-11 rounded-full border border-gold/50 bg-gold/15 flex items-center justify-center text-gold-light mb-2.5 shadow-lg">
+                <svg class="w-5 h-5"><use href="#ico-cinema"/></svg>
+              </div>
+              <span class="text-[9px] uppercase tracking-[0.32em] text-gold-light font-semibold">Cápsula del Tiempo · 24fps</span>
+              <h3 class="font-display italic text-xl sm:text-2xl text-white mt-1">Momentos Encapsulados</h3>
+              <p class="font-serif italic text-xs sm:text-sm text-white/80 max-w-xs mt-1.5 leading-relaxed">
+                Cada carrete guarda el latido vivo de este día. Elige una película de la lista inferior para iniciar la proyección.
+              </p>
+              <span class="mt-3.5 px-4 py-1.5 rounded-full bg-gold text-black font-serif italic text-xs font-bold shadow-md">
+                Iniciar proyección ▶
+              </span>
+            </div>
+
+            <div id="cinema-empty-overlay" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center p-4 text-center bg-black/90 backdrop-blur-md">
+              <svg class="w-7 h-7 text-gold mb-1.5"><use href="#ico-cinema"/></svg>
+              <p class="font-serif text-base">Aún no hay rollos en la carpeta "cine"</p>
+              <p class="text-[11px] text-white/60 mt-0.5">Sube tus videos a la subcarpeta <b>cine</b> en Drive.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9px] uppercase tracking-[0.24em] text-white/50">Carretes disponibles</span>
+              <div class="relative">
+                <button type="button" onclick="document.getElementById('cinema-dl-menu').classList.toggle('hidden')" class="px-3 py-1 rounded-full bg-gold text-black text-[11px] font-bold flex items-center gap-1.5 active:scale-95 transition shadow-md">
+                  <span>↓ Descargar rollo</span>
+                  <span class="text-[9px]">▾</span>
+                </button>
+                <div id="cinema-dl-menu" class="hidden absolute right-0 bottom-9 z-40 w-52 p-1.5 rounded-2xl bg-[#181615]/95 backdrop-blur-xl border border-gold/35 shadow-2xl flex flex-col gap-1">
+                  <button onclick="document.getElementById('cinema-dl-menu').classList.add('hidden'); downloadCinemaVideo('lite')" class="w-full p-2 rounded-xl hover:bg-white/10 text-left transition">
+                    <div class="text-xs font-semibold text-gold-light">↓ Copia Ligera</div>
+                    <div class="text-[9.5px] text-white/60">Optimizada para WhatsApp</div>
+                  </button>
+                  <button onclick="document.getElementById('cinema-dl-menu').classList.add('hidden'); downloadCinemaVideo('original')" class="w-full p-2 rounded-xl bg-gold/15 hover:bg-gold/25 text-left transition">
+                    <div class="text-xs font-bold text-white">↓ Master Original</div>
+                    <div class="text-[9.5px] text-gold-light/85">Máxima resolución</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="cinema-playlist" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ESCENA 4: ESTUDIO DE PÓSTERS & COLLAGE (VIEWPORT DIVIDIDO SIN SCROLL CIEGO) -->
+      <section id="view-collage" data-scene-idx="3" class="scene-view scene-right flex flex-col justify-between h-full pb-[calc(var(--safe-bottom)+70px)] pt-0.5 px-3 md:px-8 overflow-hidden">
+        <div class="w-full max-w-5xl mx-auto h-full flex flex-col justify-between gap-1.5 overflow-hidden">
+
+          <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-1.5 gap-2 shrink-0">
+            <div class="min-w-0">
+              <h2 class="font-display italic text-lg sm:text-2xl leading-none truncate">Estudio Collage</h2>
+              <p class="hidden sm:block text-[10.5px] text-ink-muted dark:text-ink-darkMuted mt-0.5 truncate">Toca una foto para ajustar zoom o ángulo; cambia estilos abajo viendo el lienzo</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="undoCollageAction()" title="Deshacer (Ctrl+Z)" class="frosted-glass-pill w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-bold active:scale-90 transition">
+                ↶
+              </button>
+              <button onclick="shuffleCollageOrder()" title="Reordenar fotos" class="frosted-glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold active:scale-95 transition">
+                ↻ Orden
+              </button>
+              <button onclick="toggleCollageAspect()" id="collage-aspect-btn" class="frosted-glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold">
+                3:4 Post
+              </button>
+              <button onclick="openCollagePhotoPicker()" class="px-2.5 py-1 rounded-full bg-gold text-black text-[11px] font-bold active:scale-95">
+                + Fotos (<span id="collage-count-pill">4</span>/9)
+              </button>
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 w-full flex flex-col md:grid md:grid-cols-12 gap-2 items-center justify-center overflow-hidden">
+
+            <div class="w-full flex-1 min-h-0 md:col-span-6 md:h-full flex items-center justify-center overflow-hidden">
+              <div id="collage-stage" class="relative h-full max-h-[420px] sm:max-h-[450px] md:max-h-[490px] w-auto aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border border-black/15 dark:border-white/15 bg-[#EFECE6] collage-paper-grain transition-all duration-300">
+                <div id="collage-layers" class="absolute inset-0"></div>
+                <div id="collage-stickers-layer" class="absolute inset-0 pointer-events-none"></div>
+
+                <div id="collage-text-overlay" onpointerdown="dragCollageText(event)" title="Arrastra el texto libremente" style="left:6%; top:81%;" class="absolute z-30 pointer-events-auto cursor-grab active:cursor-grabbing select-none max-w-[88%]">
+                  <div id="collage-headline-render" class="font-display italic font-bold text-2xl tracking-tight leading-none text-[#1F1C18]">
+                    Dafne & Alan
+                  </div>
+                  <div id="collage-subline-render" class="font-sans text-[9.5px] uppercase tracking-[0.26em] mt-1 text-[#1F1C18]/80">
+                    OAXACA · NUESTRA BODA
+                  </div>
+                </div>
+
+                <div class="absolute top-2.5 right-2.5 z-30 opacity-65 pointer-events-none">
+                  <svg class="w-4 h-4 text-current"><use href="#astro-star"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full md:col-span-6 frosted-glass-pill rounded-2xl p-2 sm:p-3 flex flex-col gap-1.5 text-xs shrink-0 md:max-h-full md:overflow-y-auto">
+
+              <div class="grid grid-cols-5 gap-1 p-0.5 rounded-xl bg-black/5 dark:bg-white/5 text-[10.5px] font-semibold">
+                <button type="button" data-ctab="presets" onclick="switchCollageToolTab('presets')" class="collage-tool-tab collage-tab-active py-1 rounded-lg transition">Diseño</button>
+                <button type="button" data-ctab="layer" onclick="switchCollageToolTab('layer')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition">Capa <span id="active-slot-label">#1</span></button>
+                <button type="button" data-ctab="style" onclick="switchCollageToolTab('style')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition">Papel</button>
+                <button type="button" data-ctab="text" onclick="switchCollageToolTab('text')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition">Texto</button>
+                <button type="button" data-ctab="export" onclick="switchCollageToolTab('export')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition text-gold-deep dark:text-gold-light">Guardar</button>
+              </div>
+
+              <!-- TAB 1: DISEÑO Y PROPORCIÓN -->
+              <div id="collage-panel-presets" class="collage-tool-panel flex flex-col gap-1.5">
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onclick="setCollagePreset('editorial')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-display italic text-[11px] font-semibold text-left hover:border-gold transition">Editorial Suizo</button>
+                  <button onclick="setCollagePreset('gallery')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-serif text-[11px] font-semibold text-left hover:border-gold transition">Galería Museo</button>
+                  <button onclick="setCollagePreset('bento')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-brutal text-[10px] font-bold text-left hover:border-gold transition">Mosaico Bento</button>
+                  <button onclick="setCollagePreset('velooro')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-display text-[11px] font-semibold text-left hover:border-gold transition">Portada Hero</button>
+                  <button onclick="setCollagePreset('wabisabi')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-serif italic text-[11px] font-semibold text-left hover:border-gold transition">Wabi-Sabi</button>
+                  <button onclick="setCollagePreset('contact')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-mono text-[10.5px] text-left hover:border-gold transition">Contacto 35mm</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 items-center">
+                  <label class="flex items-center gap-1.5 text-[10.5px]">
+                    <span class="opacity-70 shrink-0">Margen:</span>
+                    <input id="collage-margin-slider" type="range" min="2" max="12" step="1" value="5" oninput="updateCollageSpacing()" class="flex-1 accent-[#9E7B41]" />
+                  </label>
+                  <label class="flex items-center gap-1.5 text-[10.5px]">
+                    <span class="opacity-70 shrink-0">Espacio:</span>
+                    <input id="collage-gutter-slider" type="range" min="0" max="6" step="0.5" value="2" oninput="updateCollageSpacing()" class="flex-1 accent-[#9E7B41]" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- TAB 2: CAPA / FOTO O ELEMENTO SELECCIONADO -->
+              <div id="collage-panel-layer" class="collage-tool-panel hidden flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span id="collage-layer-hint" class="text-[10.5px] opacity-80 truncate">Editando foto · toca foto o adorno en el lienzo</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="bringActiveLayerOrStickerFront()" class="px-2.5 py-1 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-semibold text-[10.5px]">Al frente</button>
+                    <button onclick="deleteActiveLayerOrSticker()" class="px-2.5 py-1 rounded-full bg-rose-600/15 text-rose-700 dark:text-rose-400 font-semibold text-[10.5px]">Quitar</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 items-center">
+                  <label class="flex items-center gap-1.5 text-[11px]">
+                    <span class="opacity-70">Tamaño:</span>
+                    <input id="slot-scale-slider" type="range" min="0.5" max="2.5" step="0.05" value="1" oninput="setActiveLayerOrStickerScale(this.value)" class="flex-1 accent-[#9E7B41]" />
+                  </label>
+                  <label class="flex items-center gap-1.5 text-[11px]">
+                    <span class="opacity-70">Ángulo:</span>
+                    <input id="slot-rot-slider" type="range" min="-45" max="45" step="1" value="0" oninput="setActiveLayerOrStickerRot(this.value)" class="flex-1 accent-[#9E7B41]" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- TAB 3: PAPEL, MARCO Y DETALLES -->
+              <div id="collage-panel-style" class="collage-tool-panel hidden flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] opacity-65">Papel:</span>
+                    <button onclick="setCollageMaterial('#EFECE6', '#1F1C18')" class="w-5 h-5 rounded-full bg-[#EFECE6] border border-black/30" title="Algodón"></button>
+                    <button onclick="setCollageMaterial('#D8C3A5', '#231C14')" class="w-5 h-5 rounded-full bg-[#D8C3A5] border border-black/30" title="Kraft"></button>
+                    <button onclick="setCollageMaterial('#141312', '#F5EFE6')" class="w-5 h-5 rounded-full bg-[#141312] border border-white/35" title="Cuarto Oscuro"></button>
+                    <button onclick="setCollageMaterial('#C9B9A6', '#1F1C18')" class="w-5 h-5 rounded-full bg-[#C9B9A6] border border-black/30" title="Cantera"></button>
+                    <button onclick="setCollageMaterial('#E6D5D2', '#2B1D1B')" class="w-5 h-5 rounded-full bg-[#E6D5D2] border border-black/30" title="Lino Rosa"></button>
+                    <button onclick="setCollageMaterial('#2B332C', '#F2ECE1')" class="w-5 h-5 rounded-full bg-[#2B332C] border border-white/30" title="Verde Oaxaca"></button>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button onclick="addCollageSticker('washi')" class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px]">+ Washi</button>
+                    <button onclick="addCollageSticker('star')" class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-[10px]">+ Estrella</button>
+                    <button onclick="addCollageSticker('stamp')" class="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[10px]">+ 35mm</button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                  <span class="text-[10px] opacity-65 shrink-0">Marco:</span>
+                  <button onclick="setCollageFrame('clean')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Limpio</button>
+                  <button onclick="setCollageFrame('instant')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Polaroid</button>
+                  <button onclick="setCollageFrame('washi')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Washi</button>
+                  <button onclick="setCollageFrame('film')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Film</button>
+                  <button onclick="setCollageFrame('goldline')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Oro</button>
+                  <button onclick="setCollageFrame('brutalist')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Brutalist</button>
+                </div>
+              </div>
+
+              <!-- TAB 4: TEXTO, COLOR Y POSICIÓN -->
+              <div id="collage-panel-text" class="collage-tool-panel hidden flex flex-col gap-1.5">
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input id="collage-input-title" type="text" value="Dafne & Alan" oninput="updateCollageText()" placeholder="Título del póster" class="px-2.5 py-1 rounded-xl bg-white/60 dark:bg-black/30 border border-black/15 dark:border-white/10 text-xs focus:outline-none" />
+                  <input id="collage-input-sub" type="text" value="OAXACA · NUESTRA BODA" oninput="updateCollageText()" placeholder="Subtítulo o fecha" class="px-2.5 py-1 rounded-xl bg-white/60 dark:bg-black/30 border border-black/15 dark:border-white/10 text-xs focus:outline-none" />
+                </div>
+
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1">
+                    <span class="text-[10px] opacity-65">Tinta:</span>
+                    <button type="button" onclick="setCollageTextColor('#1F1C18')" class="w-4 h-4 rounded-full bg-[#1F1C18] border border-white/40" title="Carbón"></button>
+                    <button type="button" onclick="setCollageTextColor('#FAF6EE')" class="w-4 h-4 rounded-full bg-[#FAF6EE] border border-black/35" title="Marfil"></button>
+                    <button type="button" onclick="setCollageTextColor('#C6A468')" class="w-4 h-4 rounded-full bg-[#C6A468] border border-black/25" title="Oro"></button>
+                    <button type="button" onclick="setCollageTextColor('#A64B35')" class="w-4 h-4 rounded-full bg-[#A64B35] border border-black/25" title="Terracota"></button>
+                    <button type="button" onclick="setCollageTextColor('#243B2E')" class="w-4 h-4 rounded-full bg-[#243B2E] border border-white/30" title="Verde Oaxaca"></button>
+                    <input id="collage-text-color-picker" type="color" value="#1F1C18" oninput="setCollageTextColor(this.value)" title="Color personalizado" class="w-5 h-5 rounded-full border-0 bg-transparent cursor-pointer p-0" />
+                  </div>
+
+                  <div class="flex items-center gap-1">
+                    <span class="text-[10px] opacity-65">Pos:</span>
+                    <button type="button" onclick="setCollageTextPresetPos('top')" class="px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px]">Arriba</button>
+                    <button type="button" onclick="setCollageTextPresetPos('center')" class="px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px]">Centro</button>
+                    <button type="button" onclick="setCollageTextPresetPos('bottom')" class="px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px]">Abajo</button>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <select id="collage-font-select" onchange="setCollageFont(this.value)" class="px-2 py-1 rounded-xl bg-black/5 dark:bg-white/10 border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">
+                    <option value="display">Playfair</option>
+                    <option value="serif">Cormorant</option>
+                    <option value="brutal">Syne</option>
+                    <option value="hand">Manuscrita</option>
+                    <option value="mono">35mm</option>
+                  </select>
+                  <label class="flex items-center gap-1 text-[10.5px] flex-1">
+                    <span class="opacity-65">Tam:</span>
+                    <input id="collage-text-size" type="range" min="16" max="42" step="1" value="24" oninput="updateCollageText()" class="flex-1 accent-[#9E7B41]" />
+                  </label>
+                  <label class="flex items-center gap-1 text-[10.5px] flex-1">
+                    <span class="opacity-65">Giro:</span>
+                    <input id="collage-text-rot" type="range" min="-20" max="20" step="1" value="0" oninput="updateCollageText()" class="flex-1 accent-[#9E7B41]" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- TAB 5: GUARDAR Y COMPARTIR -->
+              <div id="collage-panel-export" class="collage-tool-panel hidden flex flex-col gap-2">
+                <p class="text-[10.5px] opacity-75">Exporta en alta definición listo para imprimir o publicar:</p>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onclick="exportCollageHighRes('post', false)" class="py-2 px-2 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-white dark:text-black font-bold text-[11px] active:scale-[0.98] transition">
+                    ↓ Post 3:4
+                  </button>
+                  <button onclick="exportCollageHighRes('story', false)" class="py-2 px-2 rounded-full bg-gold text-black font-bold text-[11px] active:scale-[0.98] transition">
+                    ↓ Story 9:16
+                  </button>
+                  <button onclick="exportCollageHighRes(state.collageAspect, true)" class="py-2 px-2 rounded-full bg-emerald-800/90 text-white font-bold text-[11px] flex items-center justify-center gap-1 active:scale-[0.98] transition">
+                    <svg class="w-3.5 h-3.5"><use href="#ico-share"/></svg>
+                    <span>Compartir</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="collage-active-photo-bar" class="hidden"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="fixed bottom-0 inset-x-0 z-40 px-3 pb-[calc(var(--safe-bottom)+8px)] pt-2 pointer-events-none">
+      <div id="bottom-dock" class="frosted-dock-surface max-w-[420px] mx-auto rounded-full grid grid-cols-4 p-1 pointer-events-auto transition-colors duration-500">
+        <button onclick="switchScene('book')" data-nav="book" class="nav-tab tab-active flex flex-col items-center justify-center py-1.5 rounded-full text-gold-deep dark:text-gold-light bg-gold/15 font-semibold transition">
+          <svg class="w-4 h-4"><use href="#ico-book"/></svg>
+          <span class="text-[10px] mt-0.5 tracking-wide">El Libro</span>
+        </button>
+        <button onclick="switchScene('darkroom')" data-nav="darkroom" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-full opacity-65 hover:opacity-100 transition">
+          <svg class="w-4 h-4"><use href="#ico-film"/></svg>
+          <span class="text-[10px] mt-0.5 tracking-wide">Revelado</span>
+        </button>
+        <button onclick="switchScene('cinema')" data-nav="cinema" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-full opacity-65 hover:opacity-100 transition">
+          <svg class="w-4 h-4"><use href="#ico-cinema"/></svg>
+          <span class="text-[10px] mt-0.5 tracking-wide">Modo Cine</span>
+        </button>
+        <button onclick="switchScene('collage')" data-nav="collage" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-full opacity-65 hover:opacity-100 transition">
+          <svg class="w-4 h-4"><use href="#ico-collage"/></svg>
+          <span class="text-[10px] mt-0.5 tracking-wide">Collage</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- MODALES -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-xl text-white flex flex-col justify-between">
+    <div class="relative z-30 flex items-center justify-between px-4 pt-[calc(var(--safe-top)+12px)] pb-2">
+      <button onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-xs font-medium">✕ Cerrar</button>
+      <div class="text-center">
+        <span id="lightbox-code" class="font-serif italic text-sm text-gold-light block">Iglesia · #001</span>
+        <span class="text-[9px] text-white/50">Pellizca o toca 2 veces para hacer zoom</span>
+      </div>
+      <button id="lightbox-fav-btn" onclick="toggleLightboxFavorite()" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-lg active:scale-90 transition">
+        🤍
+      </button>
+    </div>
+
+    <div id="lightbox-stage" class="relative flex-1 flex items-center justify-center overflow-hidden px-2">
+      <img id="lightbox-img" src="" alt="Fotografía de boda" draggable="false" class="max-h-full max-w-full object-contain select-none will-change-transform" />
+      <button type="button" onclick="event.stopPropagation(); stepLightbox(-1);" aria-label="Anterior" class="z-30 absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border border-white/25 flex items-center justify-center text-xl active:scale-90">‹</button>
+      <button type="button" onclick="event.stopPropagation(); stepLightbox(1);" aria-label="Siguiente" class="z-30 absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/55 backdrop-blur-md border border-white/25 flex items-center justify-center text-xl active:scale-90">›</button>
+    </div>
+
+    <div class="relative z-30 px-4 pb-[calc(var(--safe-bottom)+16px)] pt-3 flex items-center justify-center gap-2">
+      <button onclick="shareCurrentLightboxPhoto()" class="py-2.5 px-3.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95">
+        <svg class="w-3.5 h-3.5"><use href="#ico-share"/></svg>
+        <span>Compartir</span>
+      </button>
+      <button onclick="downloadCurrentSocialJpg()" class="py-2.5 px-3.5 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95">
+        <span>↓ JPG</span>
+      </button>
+      <button onclick="handleFullResRequest()" class="py-2.5 px-4 rounded-full bg-gold text-black text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95">
+        <span id="lightbox-fullres-label">Full-Res</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="favorites-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-3xl bg-[#E8DFD0]/88 dark:bg-paper-darkCard/88 backdrop-blur-2xl text-ink-light dark:text-ink-dark p-5 shadow-2xl border border-black/15 dark:border-white/15 flex flex-col gap-3.5 max-h-[88vh]">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display italic text-2xl">Tus Favoritas</h3>
+          <p class="text-xs opacity-70"><span id="modal-fav-total">0</span> fotos elegidas · Alimentan tu libro en tiempo real</p>
+        </div>
+        <button onclick="closeModal('favorites-modal')" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 text-sm">✕</button>
+      </div>
+
+      <div id="modal-fav-grid" class="grid grid-cols-4 gap-1.5 overflow-y-auto max-h-52 p-1 rounded-xl bg-black/[0.04] dark:bg-white/[0.04]"></div>
+
+      <div class="p-3 rounded-2xl bg-gold/12 border border-gold/30 flex items-center justify-between gap-2">
+        <div class="text-xs">
+          <div class="font-semibold text-gold-deep dark:text-gold-light">Entrega en Máxima Resolución</div>
+          <div id="fullres-status-text" class="text-[11px] opacity-80">Pendiente de liberación por Rabby tras revisar tu lista.</div>
+        </div>
+        <button onclick="handleFullResRequest()" class="shrink-0 px-3 py-1.5 rounded-full bg-gold text-black text-[11px] font-bold active:scale-95">
+          Descargar Full-Res
+        </button>
+      </div>
+
+      <button id="send-to-rabby-btn" onclick="sendFavoritesToRabby()" class="w-full py-3.5 px-4 rounded-full bg-[#1C1915]/90 backdrop-blur-md text-[#F6F2EA] dark:bg-gold dark:text-black font-bold text-xs tracking-wide shadow-lg flex items-center justify-center gap-2 active:scale-[0.98] transition">
+        <span>Notificar selección a Rabby por WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="fullres-lock-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#E8DFD0]/90 dark:bg-paper-darkCard/90 backdrop-blur-2xl p-6 text-center shadow-2xl border border-gold/35 flex flex-col items-center gap-3">
+      <svg class="w-9 h-9 text-gold"><use href="#astro-star"/></svg>
+      <h3 class="font-display italic text-2xl">Alta Resolución aún no habilitada</h3>
+      <p id="fullres-lock-message" class="text-xs leading-relaxed opacity-85">
+        Rabby necesita habilitar las descargas en máxima calidad después de conocer tu selección final.
+      </p>
+      <div class="w-full flex flex-col gap-2 mt-2">
+        <button onclick="closeModal('fullres-lock-modal'); sendFavoritesToRabby();" class="w-full py-2.5 rounded-full bg-gold text-black font-bold text-xs">
+          Enviar mis favoritas a Rabby ahora
+        </button>
+        <button onclick="closeModal('fullres-lock-modal')" class="w-full py-2 rounded-full bg-black/5 dark:bg-white/10 text-xs font-medium">
+          Seguir explorando
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="collage-picker-modal" class="hidden fixed inset-0 z-50 studio-desk flex flex-col">
+    <div class="flex items-center justify-between px-4 pt-[calc(var(--safe-top)+12px)] pb-3 border-b border-black/10 dark:border-white/10 bg-[#DFD5C5]/80 dark:bg-paper-dark/80 backdrop-blur-xl">
+      <button onclick="closeModal('collage-picker-modal')" class="text-xs font-medium opacity-70">Cancelar</button>
+      <div class="text-center">
+        <h3 class="font-display italic text-lg">Elige de 2 a 9 fotos</h3>
+        <span id="picker-selected-count" class="text-[11px] text-gold font-semibold">4 seleccionadas</span>
+      </div>
+      <button onclick="confirmCollageSelection()" class="px-4 py-1.5 rounded-full bg-gold text-black text-xs font-bold">Listo</button>
+    </div>
+
+    <div id="collage-picker-grid" class="flex-1 overflow-y-auto p-2 md:p-6 grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-1.5 max-w-5xl mx-auto w-full content-start"></div>
+  </div>
+
+  <div id="help-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#E8DFD0]/90 dark:bg-paper-darkCard/90 backdrop-blur-2xl p-5 shadow-2xl border border-black/15 dark:border-white/15 flex flex-col gap-3 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-gold"><use href="#astro-star"/></svg>
+          <h3 class="font-display italic text-xl">Cómo vivir su galería</h3>
+        </div>
+        <button onclick="closeModal('help-modal')" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 text-xs">✕</button>
+      </div>
+
+      <div class="space-y-2.5 text-xs leading-relaxed">
+        <div class="p-3 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-bold flex items-center justify-center shrink-0">1</span>
+          <div>
+            <b>Toca el Libro en la mesa:</b> Ábrelo para hojear sus recuerdos favoritos. Las 3 pruebas alrededor del libro son accesos directos a cada momento de la boda.
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-bold flex items-center justify-center shrink-0">2</span>
+          <div>
+            <b>Marca tus favoritas con ♥:</b> En <i>Revelado</i> (segunda pestaña inferior), toca el corazón en las fotos que más te gusten; aparecerán pegadas automáticamente dentro del Libro.
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-bold flex items-center justify-center shrink-0">3</span>
+          <div>
+            <b>Sala de Cine (tercera pestaña):</b> Mira las películas de la boda en pantalla completa, cambia de rollo abajo y descárgalos en versión ligera o calidad original.
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-black/[0.04] dark:bg-white/[0.04] flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-bold flex items-center justify-center shrink-0">4</span>
+          <div>
+            <b>Estudio Collage (cuarta pestaña):</b> Elige hasta 9 fotos, aplica un diseño editorial, pellizca o arrastra cada foto directamente en el lienzo y guárdalo para Instagram.
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-1 pt-3 border-t border-black/10 dark:border-white/10 flex flex-col items-center text-center gap-2">
+        <svg class="w-6 h-6 text-gold"><use href="#astro-star"/></svg>
+        <p class="text-[11px] opacity-75">Fotografía, dirección creativa y desarrollo digital por <b>Rabby · El Astro</b></p>
+        <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-semibold">
+          <a href="https://instagram.com/pincherabby" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 hover:text-gold transition">@pincherabby</a>
+          <a href="https://instagram.com/lafotodelrabby" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 hover:text-gold transition">@lafotodelrabby</a>
+          <a href="https://instagram.com/elastro.mx" target="_blank" rel="noopener" class="px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 hover:text-gold transition">@elastro.mx</a>
+        </div>
+      </div>
+
+      <button onclick="closeModal('help-modal')" class="w-full py-2.5 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-gold dark:text-black font-bold text-xs">
+        Entendido, comenzar
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1C1915]/88 backdrop-blur-xl text-[#F6F2EA] dark:bg-gold dark:text-black text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Listo
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxKAQueH-On6ahPdYsAsnAhb-8tXzt6M5uCTSODYt6xqTdxowwyBHmKyvWBQDJbrAsSeQ/exec';
+    const RABBY_WHATSAPP = '529515446437';
+    const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+    const CACHE_KEYS = ['astro_drive_manifest_persist_v8', 'astro_drive_manifest_persist_v7', 'astro_drive_manifest_persist_v6', 'astro_drive_manifest_persist_v5'];
+    const SCENE_ORDER = ['book', 'darkroom', 'cinema', 'collage'];
+
+    document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
+
+    const state = {
+      albumTitle: 'Dafne y Alan',
+      fullResReleased: false,
+      moments: { iglesia: [], mirador: [], fiesta: [] },
+      videos: [],
+      favorites: JSON.parse(localStorage.getItem('astro_wedding_favs') || '[]'),
+      currentSceneIdx: 0,
+      bookOpen: false,
+      bookPageIndex: 0,
+      bookPages: [],
+      activeMoment: 'iglesia',
+      multiSelectMode: false,
+      batchSelected: new Set(),
+      lightboxList: [],
+      lightboxIndex: 0,
+      lbZoom: 1,
+      lbPanX: 0,
+      lbPanY: 0,
+      currentVideoIndex: 0,
+      collagePhotos: [],
+      collageSlots: [],
+      collageStickers: [],
+      collageHistory: [],
+      activeSlotIdx: 0,
+      collagePreset: 'wabisabi',
+      collageBg: '#EFECE6',
+      collageInk: '#1F1C18',
+      collageFrame: 'washi',
+      collageFont: 'display',
+      collageAspect: 'post',
+      collageTempSelection: new Set(),
+      soundEnabled: true
+    };
+
+    function extractDriveId(url) {
+      if (!url) return null;
+      const m1 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m1) return m1[1];
+      const m2 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m2) return m2[1];
+      return null;
+    }
+
+    function isDemoId(id) {
+      return !id || id.startsWith('iglesia_') || id.startsWith('mirador_') || id.startsWith('fiesta_');
+    }
+
+    function adaptiveWidth(width) {
+      if (!window.__ASTRO_LOW_TIER__) return width;
+      if (width >= 1400) return 1080;
+      if (width >= 800)  return 720;
+      if (width >= 350)  return 260;
+      return 220;
+    }
+
+    function fastPhotoUrl(photo, width = 380) {
+      if (!photo) return '';
+      const targetW = adaptiveWidth(width);
+      const raw = targetW <= 700 ? (photo.thumb || photo.web) : (photo.web || photo.thumb);
+      const id = extractDriveId(raw) || (!isDemoId(photo.id) ? photo.id : null);
+      if (id) return `https://drive.google.com/thumbnail?id=${id}&sz=w${targetW}`;
+      return raw;
+    }
+
+    function fallbackPhotoUrl(photo, width = 500) {
+      if (!photo) return '';
+      const targetW = adaptiveWidth(width);
+      const raw = targetW <= 700 ? (photo.thumb || photo.web) : (photo.web || photo.thumb);
+      const id = extractDriveId(raw) || (!isDemoId(photo.id) ? photo.id : null);
+      if (id) return `https://lh3.googleusercontent.com/d/${id}=w${targetW}`;
+      return raw;
+    }
+
+    let hintCollapseTimer = null;
+    function scheduleHintAutoCollapse(delayMs = 5500) {
+      clearTimeout(hintCollapseTimer);
+      hintCollapseTimer = setTimeout(() => {
+        const pill = document.getElementById('book-hint-pill');
+        if (pill && !pill.classList.contains('hint-collapsed')) {
+          pill.classList.add('hint-collapsed');
+        }
+      }, delayMs);
+    }
+
+    function dismissHint(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hint-collapsed');
+    }
+
+    (function initDeskParallax() {
+      if (window.__ASTRO_LOW_TIER__) return;
+      const rig = document.getElementById('parallax-desk-rig');
+      const zone = document.getElementById('desk-parallax-zone');
+      if (!rig || !zone) return;
+
+      let targetX = 0, targetY = 0, curX = 0, curY = 0;
+
+      zone.addEventListener('pointermove', (e) => {
+        if (state.bookOpen) { targetX = 0; targetY = 0; return; }
+        const rect = zone.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+        targetX = nx * 8;
+        targetY = ny * 6;
+      }, { passive: true });
+
+      zone.addEventListener('pointerleave', () => {
+        targetX = 0;
+        targetY = 0;
+      });
+
+      function tick() {
+        curX += (targetX - curX) * 0.09;
+        curY += (targetY - curY) * 0.09;
+        if (Math.abs(curX) > 0.01 || Math.abs(curY) > 0.01) {
+          rig.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) rotateY(${(curX * 0.4).toFixed(2)}deg) rotateX(${(-curY * 0.4).toFixed(2)}deg)`;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    function handleStarScrapTap() {
+      playFoley('click');
+      showToast('✦ Edición artesanal por El Astro · Toca Guía para créditos');
+    }
+
+    function handleScissorsTap() {
+      playFoley('click');
+      showToast('✂ Abriendo Estudio Póster & Recortes...');
+      switchScene('collage');
+    }
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playFoley(type) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      if (type === 'page') {
+        const dur = 0.2;
+        const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) {
+          const env = Math.pow(Math.sin((i / d.length) * Math.PI), 1.8);
+          d[i] = (Math.random() * 2 - 1) * env;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1450, now);
+        bp.Q.setValueAtTime(1.4, now);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.05, now);
+        g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(ctx.destination);
+        src.start(now);
+      } else if (type === 'click') {
+        const dur = 0.025;
+        const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.005));
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(1900, now);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.038, now);
+        src.connect(hp);
+        hp.connect(g);
+        g.connect(ctx.destination);
+        src.start(now);
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-icon').style.opacity = state.soundEnabled ? '1' : '0.35';
+      if (state.soundEnabled) playFoley('click');
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      playFoley('click');
+    }
+
+    function liftIntroVeil() {
+      const curtain = document.getElementById('intro-curtain');
+      const viewBook = document.getElementById('view-book');
+      if (curtain && !curtain.classList.contains('veil-open')) {
+        curtain.classList.add('veil-open');
+        if (viewBook) viewBook.classList.add('desk-ready');
+        scheduleHintAutoCollapse(5800);
+      }
+    }
+
+    function readBestCachedManifest() {
+      for (const key of CACHE_KEYS) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+          if (parsed && parsed.status === 'ok') return parsed;
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function applyManifestData(data) {
+      state.albumTitle = data.albumTitle || 'Dafne y Alan';
+      state.fullResReleased = Boolean(data.fullResReleased);
+      state.moments = data.moments || { iglesia: [], mirador: [], fiesta: [] };
+      state.videos = data.videos || [];
+      hydrateUI();
+    }
+
+    async function initDriveData() {
+      const cached = readBestCachedManifest();
+      if (cached) {
+        applyManifestData(cached);
+        setTimeout(liftIntroVeil, window.__ASTRO_LOW_TIER__ ? 320 : 780);
+      } else {
+        setTimeout(liftIntroVeil, window.__ASTRO_LOW_TIER__ ? 420 : 950);
+      }
+
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 22000);
+        const res = await fetch(APPS_SCRIPT_URL + '?t=' + Date.now(), { signal: controller.signal });
+        clearTimeout(tid);
+        const data = await res.json();
+        if (data.status === 'ok') {
+          localStorage.setItem(CACHE_KEYS[0], JSON.stringify(data));
+          if (!cached) {
+            applyManifestData(data);
+            liftIntroVeil();
+          } else {
+            state.fullResReleased = Boolean(data.fullResReleased);
+            state.moments = data.moments || state.moments;
+            state.videos = data.videos || state.videos;
+            buildCoverPhotoPool();
+            renderFilmstrips();
+            renderCinema();
+          }
+        }
+      } catch (err) {
+        console.warn('Sync background:', err);
+      }
+    }
+
+    function hydrateUI() {
+      document.getElementById('book-cover-title').textContent = state.albumTitle;
+      const headerTitleEl = document.getElementById('header-album-name');
+      if (headerTitleEl) {
+        headerTitleEl.innerHTML = state.albumTitle.replace(/\s+(?:y|&)\s+/i, ' <span class="couple-amp-glyph">&amp;</span> ');
+      }
+      document.getElementById('intro-couple-name').textContent = state.albumTitle;
+      document.title = `${state.albumTitle} · Libro de Boda`;
+
+      if (state.fullResReleased) {
+        document.getElementById('fullres-status-text').textContent = '¡Habilitada! Ya puedes descargar tus fotos en máxima resolución.';
+        document.getElementById('lightbox-fullres-label').textContent = '↓ Full-Res';
+      }
+
+      buildCoverPhotoPool();
+      startCoverPhotoCycle();
+      hydrateDeskPrints();
+      renderFilmstrips();
+      updateFavoritesUI();
+      initCollageDefaultPhotos();
+      renderCinema();
+    }
+
+    function pickRandomFrom(list) {
+      if (!list || list.length === 0) return null;
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function hydrateDeskPrints() {
+      const pIglesia = pickRandomFrom(state.moments.iglesia);
+      const pMirador = pickRandomFrom(state.moments.mirador);
+      const pFiesta  = pickRandomFrom(state.moments.fiesta);
+      const pCover   = (coverPool && coverPool.length > 0)
+        ? coverPool[0]
+        : pickRandomFrom([...(state.moments.mirador || []), ...(state.moments.iglesia || [])]);
+
+      const applySmartFocalPoint = (imgEl) => {
+        if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+        const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+        // Si es vertical dentro de un marco horizontal, priorizar tercio superior (rostros)
+        imgEl.style.objectPosition = ratio < 0.92 ? '50% 22%' : '50% 42%';
+      };
+
+      const assignImg = (imgId, photo, size = 320) => {
+        const el = document.getElementById(imgId);
+        if (!el || !photo) return;
+        const primary = fastPhotoUrl(photo, size);
+        const backup  = fallbackPhotoUrl(photo, size);
+
+        el.onload = () => {
+          el.classList.remove('photo-loading');
+          applySmartFocalPoint(el);
+        };
+        el.onerror = () => {
+          el.classList.remove('photo-loading');
+          if (el.src !== backup) el.src = backup;
+        };
+        el.src = primary;
+      };
+
+      assignImg('cover-tipin-img',  pCover,   900);
+      assignImg('desk-img-iglesia', pIglesia, 280);
+      assignImg('desk-img-mirador', pMirador, 280);
+      assignImg('desk-img-fiesta',  pFiesta,  280);
+    }
+
+    function openMomentGalleryFromDesk(momentKey) {
+      switchScene('darkroom');
+      setTimeout(() => openMomentGallery(momentKey), 180);
+    }
+
+    function switchScene(sceneKey) {
+      const nextIdx = SCENE_ORDER.indexOf(sceneKey);
+      if (nextIdx === -1 || nextIdx === state.currentSceneIdx) return;
+
+      playFoley('click');
+      state.currentSceneIdx = nextIdx;
+
+      SCENE_ORDER.forEach((key, idx) => {
+        const el = document.getElementById('view-' + key);
+        if (!el) return;
+        el.classList.remove('scene-active', 'scene-left', 'scene-right');
+        if (idx < nextIdx) {
+          el.classList.add('scene-left');
+        } else if (idx > nextIdx) {
+          el.classList.add('scene-right');
+        } else {
+          el.classList.add('scene-active');
+        }
+      });
+
+      const isCinema = sceneKey === 'cinema';
+      document.body.classList.toggle('cinema-mode-active', isCinema);
+      document.getElementById('top-bar').classList.toggle('text-white', isCinema);
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.nav === sceneKey;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('text-gold-deep', active);
+        btn.classList.toggle('dark:text-gold-light', active);
+        btn.classList.toggle('bg-gold/15', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('opacity-65', !active);
+      });
+
+      const hintTextEl = document.getElementById('book-hint-text');
+      if (hintTextEl) {
+        const sceneGuides = {
+          book: state.bookOpen
+            ? '1/4 · Desliza las páginas o toca cualquier foto para verla en grande.'
+            : '1/4 · Toca la cubierta del libro para abrirlo o explora las pruebas.',
+          darkroom: '2/4 · Toca un carrete y marca tus favoritas con ♥ para llenar el libro.',
+          cinema: '3/4 · Sala de Cine · Elige un rollo abajo o míralo en pantalla completa.',
+          collage: '4/4 · Toca una foto para moverla o cambia el diseño en las pestañas de abajo.'
+        };
+        hintTextEl.textContent = sceneGuides[sceneKey] || sceneGuides.book;
+      }
+
+      if (sceneKey === 'book') rebuildBookPages();
+      if (sceneKey === 'cinema') {
+        const frame = document.getElementById('cinema-fallback-iframe');
+        const vid = state.videos[state.currentVideoIndex];
+        if (frame && vid && !frame.getAttribute('src')) {
+          frame.src = getDrivePreviewUrl(vid);
+        }
+      }
+    }
+
+    function openBookCover() {
+      if (state.bookOpen) return;
+      state.bookOpen = true;
+      playFoley('page');
+      document.getElementById('book-container').classList.add('book-open');
+      const hintTextEl = document.getElementById('book-hint-text');
+      if (hintTextEl) {
+        hintTextEl.innerHTML = 'Desliza las hojas o usa <b>Ant. / Sig.</b> para recorrer sus recuerdos.';
+      }
+      rebuildBookPages();
+    }
+
+    function closeBookCover() {
+      state.bookOpen = false;
+      playFoley('page');
+      document.getElementById('book-container').classList.remove('book-open');
+    }
+
+    function getSixHourSeed() {
+      const saved = JSON.parse(localStorage.getItem('astro_book_seed') || 'null');
+      const now = Date.now();
+      if (saved && (now - saved.timestamp) < SIX_HOURS_MS) return saved.seed;
+      const newSeed = Math.floor(Math.random() * 1000000);
+      localStorage.setItem('astro_book_seed', JSON.stringify({ seed: newSeed, timestamp: now }));
+      return newSeed;
+    }
+
+    function seededShuffle(array, seed) {
+      const arr = [...array];
+      let s = seed;
+      for (let i = arr.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = Math.floor((s / 233280) * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getAllPhotosMap() {
+      const map = new Map();
+      ['iglesia', 'mirador', 'fiesta'].forEach(m => {
+        (state.moments[m] || []).forEach(p => map.set(p.id, p));
+      });
+      return map;
+    }
+
+    function rebuildBookPages() {
+      const map = getAllPhotosMap();
+      const favPhotos = state.favorites.map(id => map.get(id)).filter(Boolean);
+
+      if (favPhotos.length === 0) {
+        state.bookPages = [{ type: 'empty' }];
+        state.bookPageIndex = 0;
+        renderCurrentBookPage();
+        return;
+      }
+
+      const seed = getSixHourSeed();
+      const iglesiaFavs = seededShuffle(favPhotos.filter(p => p.moment === 'iglesia'), seed + 11);
+      const miradorFavs = seededShuffle(favPhotos.filter(p => p.moment === 'mirador'), seed + 29);
+      const fiestaFavs  = seededShuffle(favPhotos.filter(p => p.moment === 'fiesta'), seed + 47);
+
+      const orderedPool = [...iglesiaFavs, ...miradorFavs, ...fiestaFavs];
+      const PER_PAGE = 6;
+      const pages = [];
+      for (let i = 0; i < orderedPool.length; i += PER_PAGE) {
+        pages.push({
+          type: 'photos',
+          items: orderedPool.slice(i, i + PER_PAGE),
+          variant: (seed + i) % 3
+        });
+      }
+
+      pages.push({ type: 'backcover' });
+      state.bookPages = pages;
+      if (state.bookPageIndex >= pages.length) state.bookPageIndex = pages.length - 1;
+      renderCurrentBookPage();
+    }
+
+    function renderCurrentBookPage() {
+      const viewport = document.getElementById('book-page-viewport');
+      const indicator = document.getElementById('book-page-indicator');
+      const prevBtn = document.getElementById('btn-prev-page');
+      const nextBtn = document.getElementById('btn-next-page');
+
+      const total = state.bookPages.length;
+      const page = state.bookPages[state.bookPageIndex];
+
+      prevBtn.disabled = state.bookPageIndex === 0;
+      nextBtn.disabled = state.bookPageIndex >= total - 1;
+
+      if (page.type === 'empty') {
+        indicator.textContent = 'Pliego I · En blanco';
+        viewport.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center p-4">
+            <div class="post-it w-full max-w-[245px] p-5 text-[#2A2418] rotate-[-1.2deg]">
+              <p class="font-hand text-2xl leading-snug">
+                "Este libro aún está vacío, pero está esperando a que ustedes lo llenen..."
+              </p>
+              <p class="font-serif italic text-xs opacity-85 mt-2.5 leading-relaxed">
+                Entren al Cuarto de Revelado y marquen sus fotos favoritas. Se pegarán aquí automáticamente.
+              </p>
+              <button onclick="switchScene('darkroom')" class="mt-3.5 w-full py-2 px-3 rounded-full bg-[#2A2418] text-[#FDF3B8] font-serif italic text-xs shadow-md active:scale-95 transition">
+                Abrir Cuarto de Revelado →
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (page.type === 'backcover') {
+        indicator.textContent = 'Colofón';
+        viewport.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-between text-center p-3">
+            <div class="mt-1 flex flex-col items-center">
+              <svg class="w-6 h-6 text-gold mb-1.5"><use href="#astro-star"/></svg>
+              <span class="text-[8.5px] uppercase tracking-[0.28em] text-gold font-semibold">Colofón de Edición</span>
+              <h3 class="font-display italic text-2xl mt-1">Gracias por compartir su historia</h3>
+              <p class="font-serif italic text-xs opacity-80 mt-1.5 max-w-[235px] leading-relaxed">
+                Cada fotografía elegida guarda un instante irrepetible de <b>${state.albumTitle}</b>.
+              </p>
+            </div>
+
+            <div class="w-full grid grid-cols-2 gap-2 my-1">
+              <button onclick="state.bookPageIndex = 0; renderCurrentBookPage(); playFoley('page');" class="py-2 px-2 rounded-full border border-black/15 dark:border-white/15 font-serif italic text-xs">
+                ↺ Primer pliego
+              </button>
+              <button onclick="switchScene('darkroom')" class="py-2 px-2 rounded-full border border-black/15 dark:border-white/15 font-serif italic text-xs">
+                Añadir más fotos
+              </button>
+              <button onclick="switchScene('cinema')" class="py-2 px-2 rounded-full border border-black/15 dark:border-white/15 font-serif italic text-xs">
+                Sala de Cine
+              </button>
+              <button onclick="switchScene('collage')" class="py-2 px-2 rounded-full border border-gold/50 bg-gold/15 text-gold-deep dark:text-gold-light font-serif italic text-xs font-semibold">
+                Estudio Póster
+              </button>
+            </div>
+
+            <div class="text-[10px] opacity-65 flex flex-col items-center gap-0.5">
+              <span>Fotografía y Edición por <b>Rabby · El Astro</b></span>
+              <div class="flex gap-2 font-semibold">
+                <a href="https://instagram.com/pincherabby" target="_blank" rel="noopener">@pincherabby</a>
+                <span>·</span>
+                <a href="https://instagram.com/lafotodelrabby" target="_blank" rel="noopener">@lafotodelrabby</a>
+                <span>·</span>
+                <a href="https://instagram.com/elastro.mx" target="_blank" rel="noopener">@elastro.mx</a>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const photoPageCount = total - 1;
+      indicator.textContent = `Pliego ${state.bookPageIndex + 1} de ${photoPageCount}`;
+
+      const gridTemplates = [
+        [
+          'col-span-6 row-span-4 rotate-[-1.1deg]',
+          'col-span-6 row-span-4 rotate-[1.2deg]',
+          'col-span-5 row-span-4 rotate-[-0.8deg]',
+          'col-span-7 row-span-4 rotate-[0.9deg]',
+          'col-span-6 row-span-4 rotate-[-1.2deg]',
+          'col-span-6 row-span-4 rotate-[1.1deg]'
+        ],
+        [
+          'col-span-5 row-span-4 rotate-[1.1deg]',
+          'col-span-7 row-span-4 rotate-[-1deg]',
+          'col-span-6 row-span-4 rotate-[0.9deg]',
+          'col-span-6 row-span-4 rotate-[-1.2deg]',
+          'col-span-7 row-span-4 rotate-[1deg]',
+          'col-span-5 row-span-4 rotate-[-0.9deg]'
+        ],
+        [
+          'col-span-6 row-span-4 rotate-[-1deg]',
+          'col-span-6 row-span-4 rotate-[1.2deg]',
+          'col-span-7 row-span-4 rotate-[0.8deg]',
+          'col-span-5 row-span-4 rotate-[-1.1deg]',
+          'col-span-6 row-span-4 rotate-[1deg]',
+          'col-span-6 row-span-4 rotate-[-1deg]'
+        ]
+      ];
+
+      const layout = gridTemplates[page.variant % gridTemplates.length];
+
+      const cardsHtml = page.items.map((photo, idx) => {
+        const cls = layout[idx] || 'col-span-6 row-span-4';
+        const src = fastPhotoUrl(photo, 420);
+        const fb = fallbackPhotoUrl(photo, 480);
+        return `
+          <div onclick="openLightboxById('${photo.id}')" class="${cls} instant-frame flex flex-col justify-between min-h-0 overflow-hidden cursor-pointer active:scale-95">
+            <div class="w-full flex-1 min-h-0 overflow-hidden bg-stone-200">
+              <img src="${src}" data-fallback="${fb}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallback;}" loading="eager" alt="" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex items-center justify-between pt-0.5 px-0.5 text-[7.5px] font-hand text-stone-700 leading-none shrink-0">
+              <span class="truncate">${photo.momentLabel}</span>
+              <span class="shrink-0 ml-1">${photo.code}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      viewport.innerHTML = `
+        <div class="w-full h-full grid grid-cols-12 grid-rows-12 gap-1.5 p-0.5">
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function turnBookPage(delta) {
+      const next = state.bookPageIndex + delta;
+      if (next < 0 || next >= state.bookPages.length) return;
+      state.bookPageIndex = next;
+      playFoley('page');
+      renderCurrentBookPage();
+    }
+
+    let touchStartX = 0;
+    const bookViewport = document.getElementById('book-page-viewport');
+    bookViewport.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    bookViewport.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 45) turnBookPage(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    function renderFilmstrips() {
+      const config = [
+        { key: 'iglesia', el: 'strip-iglesia', countEl: 'count-iglesia' },
+        { key: 'mirador', el: 'strip-mirador', countEl: 'count-mirador' },
+        { key: 'fiesta', el: 'strip-fiesta', countEl: 'count-fiesta' }
+      ];
+
+      config.forEach(({ key, el, countEl }) => {
+        const list = state.moments[key] || [];
+        document.getElementById(countEl).textContent = `${list.length} fotografías`;
+
+        const track = document.getElementById(el);
+        if (list.length === 0) {
+          track.innerHTML = `<div class="text-white/40 text-xs px-6">Sin fotos aún en esta carpeta</div>`;
+          return;
+        }
+
+        const sample = list.slice(0, 6);
+        const loopList = [...sample, ...sample];
+        track.innerHTML = loopList.map((p, idx) => {
+          const src = fastPhotoUrl(p, 300);
+          const fb = fallbackPhotoUrl(p, 350);
+          return `
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 overflow-hidden border-2 border-black bg-[#1F1B17]">
+              <img src="${src}" data-fallback="${fb}" loading="eager" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallback;}" alt="" class="w-full h-full object-cover opacity-95" />
+              <span class="absolute bottom-0.5 right-1 text-[8px] font-mono text-amber-300/80">${(idx % sample.length) + 1}A</span>
+            </div>
+          `;
+        }).join('');
+      });
+    }
+
+    function openMomentGallery(momentKey) {
+      playFoley('click');
+      state.activeMoment = momentKey;
+      state.multiSelectMode = false;
+      state.batchSelected.clear();
+      updateBatchBar();
+
+      const titles = {
+        iglesia: 'Iglesia',
+        mirador: 'Mirador y Jalatlaco',
+        fiesta: 'Fiesta'
+      };
+      const photos = state.moments[momentKey] || [];
+      document.getElementById('gallery-folder-title').textContent = titles[momentKey];
+      document.getElementById('gallery-folder-subtitle').textContent = `${photos.length} fotografías`;
+      document.getElementById('ios-select-toggle').textContent = 'Seleccionar';
+
+      renderFolderGrid();
+      document.getElementById('folder-grid-view').classList.remove('hidden');
+    }
+
+    function closeMomentGallery() {
+      playFoley('click');
+      document.getElementById('folder-grid-view').classList.add('hidden');
+    }
+
+    function renderFolderGrid() {
+      const photos = state.moments[state.activeMoment] || [];
+      const grid = document.getElementById('ios-photo-grid');
+
+      grid.innerHTML = photos.map((p, idx) => {
+        const isFav = state.favorites.includes(p.id);
+        const isSelected = state.batchSelected.has(p.id);
+        const src = fastPhotoUrl(p, 400);
+        const fb = fallbackPhotoUrl(p, 450);
+
+        return `
+          <div onclick="handleGridPhotoTap('${p.id}', ${idx})" class="relative w-full pb-[100%] rounded-md bg-stone-300/60 dark:bg-stone-800 overflow-hidden cursor-pointer active:opacity-80">
+            <img src="${src}" data-fallback="${fb}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallback;}" loading="${idx < 18 ? 'eager' : 'lazy'}" alt="" class="absolute inset-0 w-full h-full object-cover ${isSelected ? 'scale-90 transition-transform' : ''}" />
+            ${isFav ? `<span class="absolute bottom-1.5 right-1.5 text-rose-500 drop-shadow z-10"><svg class="w-4 h-4"><use href="#ico-heart"/></svg></span>` : ''}
+            ${state.multiSelectMode ? `
+              <span class="absolute top-1.5 right-1.5 z-10 w-5 h-5 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold ${isSelected ? 'bg-gold text-black' : 'bg-black/35 text-transparent'}">✓</span>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleMultiSelectMode() {
+      playFoley('click');
+      state.multiSelectMode = !state.multiSelectMode;
+      state.batchSelected.clear();
+      document.getElementById('ios-select-toggle').textContent = state.multiSelectMode ? 'Cancelar' : 'Seleccionar';
+      updateBatchBar();
+      renderFolderGrid();
+    }
+
+    function handleGridPhotoTap(photoId, idx) {
+      if (state.multiSelectMode) {
+        playFoley('click');
+        if (state.batchSelected.has(photoId)) state.batchSelected.delete(photoId);
+        else state.batchSelected.add(photoId);
+        updateBatchBar();
+        renderFolderGrid();
+      } else {
+        state.lightboxList = state.moments[state.activeMoment] || [];
+        state.lightboxIndex = idx;
+        openLightbox();
+      }
+    }
+
+    function updateBatchBar() {
+      const bar = document.getElementById('ios-batch-bar');
+      const count = state.batchSelected.size;
+      if (state.multiSelectMode && count > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('batch-count-label').textContent = `${count} elegidas`;
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function batchFavoriteSelected() {
+      playFoley('click');
+      state.batchSelected.forEach(id => {
+        if (!state.favorites.includes(id)) state.favorites.push(id);
+      });
+      saveFavorites();
+      showToast(`${state.batchSelected.size} fotos agregadas al libro`);
+      toggleMultiSelectMode();
+    }
+
+    function batchDownloadSocial() {
+      const map = getAllPhotosMap();
+      let delay = 0;
+      state.batchSelected.forEach(id => {
+        const photo = map.get(id);
+        if (photo) {
+          setTimeout(() => triggerSafeDownload(fastPhotoUrl(photo, 1800), `DafneYAlan_${photo.moment}_${photo.code.replace('#', '')}.jpg`), delay);
+          delay += 350;
+        }
+      });
+      showToast('Descargando versiones JPG para redes...');
+    }
+
+    function sendBatchToCollage() {
+      const map = getAllPhotosMap();
+      const chosen = Array.from(state.batchSelected).slice(0, 9).map(id => map.get(id)).filter(Boolean);
+      if (chosen.length < 2) {
+        showToast('Selecciona al menos 2 fotos para el collage');
+        return;
+      }
+      pushCollageUndoState();
+      state.collagePhotos = chosen;
+      buildCollageSlots();
+      toggleMultiSelectMode();
+      closeMomentGallery();
+      switchScene('collage');
+    }
+
+    function resetLightboxZoom() {
+      state.lbZoom = 1;
+      state.lbPanX = 0;
+      state.lbPanY = 0;
+      applyLightboxTransform();
+    }
+
+    function applyLightboxTransform() {
+      const img = document.getElementById('lightbox-img');
+      if (!img) return;
+      img.style.transform = `translate3d(${state.lbPanX}px, ${state.lbPanY}px, 0) scale(${state.lbZoom})`;
+    }
+
+    function openLightboxById(photoId) {
+      const all = [
+        ...(state.moments.iglesia || []),
+        ...(state.moments.mirador || []),
+        ...(state.moments.fiesta || [])
+      ];
+      const idx = all.findIndex(p => p.id === photoId);
+      if (idx === -1) return;
+      state.lightboxList = all;
+      state.lightboxIndex = idx;
+      openLightbox();
+    }
+
+    function openLightbox() {
+      playFoley('click');
+      resetLightboxZoom();
+      const photo = state.lightboxList[state.lightboxIndex];
+      if (!photo) return;
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.dataset.fb = '';
+      imgEl.onerror = function() {
+        if (!this.dataset.fb) {
+          this.dataset.fb = '1';
+          this.src = fallbackPhotoUrl(photo, 1600);
+        }
+      };
+      imgEl.src = fastPhotoUrl(photo, 1600);
+      document.getElementById('lightbox-code').textContent = `${photo.momentLabel} · ${photo.code}`;
+      document.getElementById('lightbox-fav-btn').innerHTML = state.favorites.includes(photo.id)
+        ? '<svg class="w-5 h-5 text-rose-500"><use href="#ico-heart"/></svg>'
+        : '<svg class="w-5 h-5 text-white/60"><use href="#ico-heart"/></svg>';
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      resetLightboxZoom();
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    function stepLightbox(delta) {
+      if (!state.lightboxList.length) return;
+      state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxList.length) % state.lightboxList.length;
+      openLightbox();
+    }
+
+    (function bindLightboxGestures() {
+      const stage = document.getElementById('lightbox-stage');
+      const pointers = new Map();
+      let startDist = 0;
+      let startZoom = 1;
+      let lastTapTime = 0;
+      let swipeStartX = 0;
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        stage.setPointerCapture(e.pointerId);
+
+        if (pointers.size === 1) {
+          swipeStartX = e.clientX;
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            if (state.lbZoom > 1) resetLightboxZoom();
+            else {
+              state.lbZoom = 2.4;
+              applyLightboxTransform();
+            }
+          }
+          lastTapTime = now;
+        } else if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          startDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          startZoom = state.lbZoom;
+        }
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        const prev = pointers.get(e.pointerId);
+        if (!prev) return;
+        const dx = e.clientX - prev.x;
+        const dy = e.clientY - prev.y;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointers.size === 2) {
+          const pts = Array.from(pointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (startDist > 0) {
+            state.lbZoom = Math.max(1, Math.min(4, startZoom * (dist / startDist)));
+            if (state.lbZoom === 1) { state.lbPanX = 0; state.lbPanY = 0; }
+            applyLightboxTransform();
+          }
+        } else if (pointers.size === 1 && state.lbZoom > 1.05) {
+          state.lbPanX += dx;
+          state.lbPanY += dy;
+          applyLightboxTransform();
+        }
+      });
+
+      const endPtr = (e) => {
+        if (pointers.size === 1 && state.lbZoom <= 1.05 && !e.target.closest('button')) {
+          const diffX = e.clientX - swipeStartX;
+          if (Math.abs(diffX) > 55) stepLightbox(diffX < 0 ? 1 : -1);
+        }
+        pointers.delete(e.pointerId);
+      };
+      stage.addEventListener('pointerup', endPtr);
+      stage.addEventListener('pointercancel', endPtr);
+    })();
+
+    function toggleLightboxFavorite() {
+      const photo = state.lightboxList[state.lightboxIndex];
+      if (!photo) return;
+      playFoley('click');
+      const idx = state.favorites.indexOf(photo.id);
+      if (idx === -1) {
+        state.favorites.push(photo.id);
+        showToast('Guardada en tu libro');
+      } else {
+        state.favorites.splice(idx, 1);
+        showToast('Quitada de favoritas');
+      }
+      saveFavorites();
+      document.getElementById('lightbox-fav-btn').innerHTML = state.favorites.includes(photo.id)
+        ? '<svg class="w-5 h-5 text-rose-500"><use href="#ico-heart"/></svg>'
+        : '<svg class="w-5 h-5 text-white/60"><use href="#ico-heart"/></svg>';
+      renderFolderGrid();
+    }
+
+    async function shareCurrentLightboxPhoto() {
+      const photo = state.lightboxList[state.lightboxIndex];
+      if (!photo) return;
+      playFoley('click');
+      const url = fallbackPhotoUrl(photo, 1600);
+      const filename = `DafneYAlan_${photo.momentLabel.replace(/\s+/g, '')}_${photo.code.replace('#', '')}.jpg`;
+
+      try {
+        showToast('Preparando fotografía para compartir...');
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const file = new File([blob], filename, { type: 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: `${state.albumTitle} · El Astro`,
+            text: `Recuerdo de nuestra boda (${photo.momentLabel} ${photo.code})`,
+            files: [file]
+          });
+          return;
+        }
+      } catch (e) {}
+
+      triggerSafeDownload(fastPhotoUrl(photo, 1800), filename);
+      showToast('Descargada para compartir');
+    }
+
+    function downloadCurrentSocialJpg() {
+      const photo = state.lightboxList[state.lightboxIndex];
+      if (!photo) return;
+      const cleanFilename = `DafneYAlan_${photo.momentLabel.replace(/\s+/g, '')}_${photo.code.replace('#', '')}.jpg`;
+      triggerSafeDownload(fastPhotoUrl(photo, 1800), cleanFilename);
+      showToast('Descargando JPG optimizado para redes...');
+    }
+
+    function handleFullResRequest() {
+      playFoley('click');
+      if (!state.fullResReleased) {
+        const count = state.favorites.length;
+        document.getElementById('fullres-lock-message').innerHTML = `
+          Rabby necesita habilitar las descargas en máxima resolución después de conocer su selección final.
+          Actualmente tienen <b>${count} ${count === 1 ? 'foto marcada' : 'fotos marcadas'}</b> como favoritas.
+        `;
+        document.getElementById('fullres-lock-modal').classList.remove('hidden');
+        return;
+      }
+
+      const photo = state.lightboxList[state.lightboxIndex];
+      if (photo) {
+        triggerSafeDownload(photo.full, `DafneYAlan_FULLRES_${photo.code.replace('#', '')}.jpg`);
+        showToast('Descargando archivo en Máxima Resolución...');
+      } else {
+        showToast('Abre una foto en el Cuarto de Revelado para descargarla en Full-Res');
+      }
+    }
+
+    async function triggerSafeDownload(url, cleanName) {
+      try {
+        const res = await fetch(url);
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = cleanName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+      } catch (e) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = cleanName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+    }
+
+    function saveFavorites() {
+      localStorage.setItem('astro_wedding_favs', JSON.stringify(state.favorites));
+      updateFavoritesUI();
+      if (document.getElementById('view-book').classList.contains('scene-active')) {
+        rebuildBookPages();
+      }
+    }
+
+    function updateFavoritesUI() {
+      const count = state.favorites.length;
+      document.getElementById('book-fav-count').textContent = count;
+      document.getElementById('darkroom-fav-badge').textContent = count;
+      document.getElementById('modal-fav-total').textContent = count;
+    }
+
+    function openFavoritesModal() {
+      playFoley('click');
+      const map = getAllPhotosMap();
+      const grid = document.getElementById('modal-fav-grid');
+      const favItems = state.favorites.map(id => map.get(id)).filter(Boolean);
+
+      if (favItems.length === 0) {
+        grid.innerHTML = `<p class="col-span-4 text-center text-xs opacity-60 py-6">Aún no han marcado fotos favoritas.</p>`;
+      } else {
+        grid.innerHTML = favItems.map(p => `
+          <div class="relative w-full pb-[100%] rounded-lg overflow-hidden">
+            <img src="${fastPhotoUrl(p, 280)}" data-fallback="${fallbackPhotoUrl(p, 350)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallback;}" class="absolute inset-0 w-full h-full object-cover" />
+            <button onclick="removeFavoriteFromModal('${p.id}')" class="absolute top-1 right-1 z-10 w-5 h-5 rounded-full bg-black/75 text-white text-[10px]">✕</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('favorites-modal').classList.remove('hidden');
+    }
+
+    function removeFavoriteFromModal(id) {
+      state.favorites = state.favorites.filter(f => f !== id);
+      saveFavorites();
+      openFavoritesModal();
+    }
+
+    async function sendFavoritesToRabby() {
+      playFoley('click');
+      const map = getAllPhotosMap();
+      const favPayload = state.favorites.map(id => {
+        const p = map.get(id);
+        return p ? { id: p.id, moment: p.momentLabel, code: p.code } : { id, moment: '', code: '' };
+      });
+
+      if (favPayload.length === 0) {
+        showToast('Marca al menos una foto favorita antes de enviar tu lista');
+        return;
+      }
+
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          albumTitle: state.albumTitle,
+          favorites: favPayload
+        })
+      }).catch(err => console.warn('Sync silencioso:', err));
+
+      const msg = encodeURIComponent(
+        `¡Hola Rabby! Ya actualizamos nuestra selección de favoritas en la galería de "${state.albumTitle}". Elegimos ${favPayload.length} fotos en total para nuestro libro y entrega final.`
+      );
+      window.open(`https://wa.me/${RABBY_WHATSAPP}?text=${msg}`, '_blank');
+      showToast('Lista enviada al estudio y abriendo WhatsApp...');
+    }
+
+    // =========================================================================
+    // MODO CINE
+    // =========================================================================
+    function getDrivePreviewUrl(vid) {
+      if (!vid) return '';
+      if (vid.embedUrl && vid.embedUrl.includes('/preview')) return vid.embedUrl;
+      const id = extractDriveId(vid.embedUrl) || extractDriveId(vid.downloadOriginal) || extractDriveId(vid.streamLite) || (!isDemoId(vid.id) ? vid.id : null);
+      if (id) return `https://drive.google.com/file/d/${id}/preview`;
+      return vid.embedUrl || '';
+    }
+
+    function renderCinema() {
+      const playlistEl = document.getElementById('cinema-playlist');
+      const emptyOverlay = document.getElementById('cinema-empty-overlay');
+      if (!state.videos || state.videos.length === 0) {
+        emptyOverlay.classList.remove('hidden');
+        playlistEl.innerHTML = '';
+        return;
+      }
+      emptyOverlay.classList.add('hidden');
+      const safeIdx = Math.max(0, Math.min(state.currentVideoIndex, state.videos.length - 1));
+      selectCinemaVideo(safeIdx);
+    }
+
+    function renderCinemaPlaylist() {
+      const playlistEl = document.getElementById('cinema-playlist');
+      playlistEl.innerHTML = state.videos.map((v, idx) => {
+        const active = idx === state.currentVideoIndex;
+        return `
+          <button onclick="selectCinemaVideo(${idx})" class="shrink-0 flex items-center gap-2 px-3 py-2 rounded-full border text-left transition ${active ? 'bg-gold text-black border-gold font-bold shadow-md' : 'bg-white/[0.06] hover:bg-white/12 border-white/15 text-white'}">
+            <span class="w-5 h-5 rounded-full ${active ? 'bg-black text-gold' : 'bg-gold/25 text-gold-light'} flex items-center justify-center text-[10px] font-bold shrink-0">▶</span>
+            <span class="text-xs whitespace-nowrap max-w-[170px] truncate">${v.title || `Rollo ${String(idx + 1).padStart(2, '0')}`}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCinemaVideo(idx) {
+      state.currentVideoIndex = idx;
+      const vid = state.videos[idx];
+      if (!vid) return;
+
+      document.getElementById('cinema-current-title').textContent = vid.title || `Rollo ${String(idx + 1).padStart(2, '0')}`;
+      document.getElementById('cinema-current-badge').textContent = vid.durationLabel || 'HD Master';
+
+      const fallbackWrap = document.getElementById('cinema-fallback-wrap');
+      const fallbackFrame = document.getElementById('cinema-fallback-iframe');
+      const previewUrl = getDrivePreviewUrl(vid);
+
+      if (fallbackWrap) {
+        fallbackWrap.classList.remove('hidden');
+        fallbackWrap.style.display = 'block';
+      }
+      if (fallbackFrame) {
+        fallbackFrame.src = '';
+        requestAnimationFrame(() => {
+          fallbackFrame.src = previewUrl;
+        });
+      }
+      renderCinemaPlaylist();
+    }
+
+    function dismissCinemaVeil() {
+      const veil = document.getElementById('cinema-welcome-veil');
+      if (!veil) return;
+      veil.style.opacity = '0';
+      setTimeout(() => veil.classList.add('hidden'), 420);
+    }
+
+    function exitCinemaPseudoFs() {
+      const box = document.getElementById('cinema-player-box');
+      const exitBtn = document.getElementById('cinema-exit-fs-btn');
+      if (box) box.classList.remove('cinema-pseudo-fs');
+      if (exitBtn) exitBtn.classList.add('hidden');
+    }
+
+    function fullscreenCinemaVideo() {
+      dismissCinemaVeil();
+      const box = document.getElementById('cinema-player-box');
+      const frame = document.getElementById('cinema-fallback-iframe');
+      const exitBtn = document.getElementById('cinema-exit-fs-btn');
+
+      const enterPseudo = () => {
+        if (!box) return;
+        const active = box.classList.toggle('cinema-pseudo-fs');
+        if (exitBtn) exitBtn.classList.toggle('hidden', !active);
+      };
+
+      // Intentar detonar primero el fullscreen del propio reproductor iframe (Google Drive)
+      if (frame && frame.requestFullscreen) {
+        frame.requestFullscreen().catch(() => {
+          if (box && box.requestFullscreen) box.requestFullscreen().catch(enterPseudo);
+          else enterPseudo();
+        });
+      } else if (frame && frame.webkitRequestFullscreen) {
+        try { frame.webkitRequestFullscreen(); } catch (e) { enterPseudo(); }
+      } else if (box && box.requestFullscreen) {
+        box.requestFullscreen().catch(enterPseudo);
+      } else {
+        enterPseudo();
+      }
+    }
+
+    function downloadCinemaVideo(quality) {
+      const vid = state.videos[state.currentVideoIndex];
+      if (!vid || !vid.downloadOriginal) {
+        showToast('Conecta tu carpeta "cine" en Drive para habilitar descargas');
+        return;
+      }
+      const directId = extractDriveId(vid.embedUrl) || extractDriveId(vid.downloadOriginal) || vid.id;
+      const url = quality === 'original'
+        ? (directId ? `https://drive.usercontent.google.com/download?id=${directId}&export=download&confirm=t` : vid.downloadOriginal)
+        : vid.streamLite;
+      triggerSafeDownload(url, `DafneYAlan_Cine_${quality.toUpperCase()}.mp4`);
+      showToast(quality === 'original' ? 'Descargando video Master Original...' : 'Descargando copia ligera...');
+    }
+
+    // =========================================================================
+    // ESTUDIO PÓSTER & COLLAGE
+    // =========================================================================
+    function pushCollageUndoState() {
+      const snapshot = JSON.stringify({
+        slots: state.collageSlots,
+        stickers: state.collageStickers,
+        bg: state.collageBg,
+        ink: state.collageInk,
+        frame: state.collageFrame,
+        font: state.collageFont
+      });
+      state.collageHistory.push(snapshot);
+      if (state.collageHistory.length > 25) state.collageHistory.shift();
+    }
+
+    function undoCollageAction() {
+      if (state.collageHistory.length === 0) {
+        showToast('Nada que deshacer');
+        return;
+      }
+      playFoley('click');
+      const prev = JSON.parse(state.collageHistory.pop());
+      state.collageSlots = prev.slots || [];
+      state.collageStickers = prev.stickers || [];
+      state.collageBg = prev.bg;
+      state.collageInk = prev.ink;
+      state.collageFrame = prev.frame;
+      state.collageFont = prev.font;
+      document.getElementById('collage-count-pill').textContent = state.collageSlots.length;
+      renderCollageStage();
+      renderCollageStickers();
+      showToast('↶ Acción deshecha');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        if (document.getElementById('view-collage').classList.contains('scene-active')) {
+          e.preventDefault();
+          undoCollageAction();
+        }
+      }
+    });
+
+    function deleteActiveCollageLayer() {
+      if (state.collageSlots.length <= 1) {
+        showToast('Debe quedar al menos 1 foto en el póster');
+        return;
+      }
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageSlots.splice(state.activeSlotIdx, 1);
+      state.collagePhotos.splice(state.activeSlotIdx, 1);
+      state.activeSlotIdx = 0;
+      document.getElementById('collage-active-photo-bar').classList.add('hidden');
+      document.getElementById('collage-count-pill').textContent = state.collageSlots.length;
+      renderCollageStage();
+      showToast('Capa eliminada');
+    }
+
+    function initCollageDefaultPhotos() {
+      const map = getAllPhotosMap();
+      const favs = state.favorites.map(id => map.get(id)).filter(Boolean);
+      const fallback = [
+        ...(state.moments.iglesia || []).slice(0, 2),
+        ...(state.moments.mirador || []).slice(0, 2),
+        ...(state.moments.fiesta || []).slice(0, 2)
+      ];
+      state.collagePhotos = (favs.length >= 2 ? favs : fallback).slice(0, 4);
+      buildCollageSlots();
+      state.collageStickers = [
+        { type: 'washi', x: 14, y: 4, rot: -6 },
+        { type: 'star', x: 76, y: 12, rot: 12 }
+      ];
+      renderCollageStickers();
+    }
+
+    function switchCollageToolTab(tabKey) {
+      document.querySelectorAll('.collage-tool-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById('collage-panel-' + tabKey);
+      if (panel) panel.classList.remove('hidden');
+
+      document.querySelectorAll('.collage-tool-tab').forEach(btn => {
+        const active = btn.dataset.ctab === tabKey;
+        btn.classList.toggle('collage-tab-active', active);
+        btn.classList.toggle('opacity-75', !active);
+      });
+    }
+
+    function updateCollageSpacing() {
+      buildCollageSlots();
+    }
+
+    function toggleCollageAspect() {
+      playFoley('click');
+      state.collageAspect = state.collageAspect === 'post' ? 'story' : 'post';
+      const stage = document.getElementById('collage-stage');
+      const btn = document.getElementById('collage-aspect-btn');
+      if (state.collageAspect === 'story') {
+        stage.classList.remove('aspect-[3/4]');
+        stage.classList.add('aspect-[9/16]');
+        btn.textContent = '9:16 Story';
+      } else {
+        stage.classList.remove('aspect-[9/16]');
+        stage.classList.add('aspect-[3/4]');
+        btn.textContent = '3:4 Post';
+      }
+      buildCollageSlots();
+    }
+
+    state.activeStickerIdx = -1;
+    state.collageTextPos = { x: 6, y: 81, align: 'left' };
+
+    function selectCollageSticker(idx) {
+      state.activeStickerIdx = idx;
+      const st = state.collageStickers[idx];
+      if (!st) return;
+      const label = document.getElementById('active-slot-label');
+      const hint = document.getElementById('collage-layer-hint');
+      const scaleSl = document.getElementById('slot-scale-slider');
+      const rotSl = document.getElementById('slot-rot-slider');
+      if (label) label.textContent = `Adorno #${idx + 1}`;
+      if (hint) hint.textContent = `Editando adorno #${idx + 1} · ajusta tamaño o ángulo`;
+      if (scaleSl) scaleSl.value = st.scale || 1;
+      if (rotSl) rotSl.value = st.rot || 0;
+      switchCollageToolTab('layer');
+      renderCollageStickers();
+    }
+
+    function setActiveLayerOrStickerScale(val) {
+      const v = parseFloat(val) || 1;
+      if (state.activeStickerIdx >= 0 && state.collageStickers[state.activeStickerIdx]) {
+        state.collageStickers[state.activeStickerIdx].scale = v;
+        renderCollageStickers();
+        return;
+      }
+      setActiveSlotScale(v);
+    }
+
+    function setActiveLayerOrStickerRot(val) {
+      const v = parseFloat(val) || 0;
+      if (state.activeStickerIdx >= 0 && state.collageStickers[state.activeStickerIdx]) {
+        state.collageStickers[state.activeStickerIdx].rot = v;
+        renderCollageStickers();
+        return;
+      }
+      setActiveSlotRot(v);
+    }
+
+    function bringActiveLayerOrStickerFront() {
+      if (state.activeStickerIdx >= 0 && state.collageStickers[state.activeStickerIdx]) {
+        const [item] = state.collageStickers.splice(state.activeStickerIdx, 1);
+        state.collageStickers.push(item);
+        state.activeStickerIdx = state.collageStickers.length - 1;
+        renderCollageStickers();
+        return;
+      }
+      bringActiveSlotFront();
+    }
+
+    function deleteActiveLayerOrSticker() {
+      if (state.activeStickerIdx >= 0 && state.collageStickers[state.activeStickerIdx]) {
+        removeCollageSticker(state.activeStickerIdx);
+        state.activeStickerIdx = -1;
+        return;
+      }
+      deleteActiveCollageLayer();
+    }
+
+    function addCollageSticker(type) {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageStickers.push({
+        type,
+        x: 24 + Math.random() * 44,
+        y: 18 + Math.random() * 48,
+        rot: Math.round((Math.random() * 20) - 10),
+        scale: 1
+      });
+      selectCollageSticker(state.collageStickers.length - 1);
+    }
+
+    function renderCollageStickers() {
+      const layer = document.getElementById('collage-stickers-layer');
+      if (!layer) return;
+      layer.innerHTML = state.collageStickers.map((st, i) => {
+        const sc = st.scale || 1;
+        const selected = i === state.activeStickerIdx ? 'sticker-selected' : '';
+        let content = '';
+        if (st.type === 'washi') {
+          content = `<div class="w-20 h-5 bg-[#E4D5B7]/85 border-x border-dashed border-stone-500/40 shadow-sm"></div>`;
+        } else if (st.type === 'star') {
+          content = `<svg class="w-9 h-9 text-gold drop-shadow"><use href="#astro-star"/></svg>`;
+        } else if (st.type === 'scrap') {
+          content = `<div class="px-3 py-1.5 bg-[#FAF6EE] text-[#231F1A] font-serif italic text-[11px] shadow-md border border-black/10">Archivo Vivo · Oaxaca</div>`;
+        } else {
+          content = `<div class="px-2.5 py-1 border border-current font-mono text-[9px] uppercase tracking-widest opacity-85">35MM · KODAK PORTRA</div>`;
+        }
+        return `
+          <div data-sticker-idx="${i}" onpointerdown="dragCollageSticker(event, ${i})" ondblclick="removeCollageSticker(${i})" title="Arrastra o ajusta abajo" style="left:${st.x}%; top:${st.y}%; transform:rotate(${st.rot}deg) scale(${sc}); transform-origin:center; touch-action:none;" class="absolute z-40 pointer-events-auto cursor-grab active:cursor-grabbing select-none ${selected}">
+            ${content}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function removeCollageSticker(idx) {
+      pushCollageUndoState();
+      state.collageStickers.splice(idx, 1);
+      if (state.activeStickerIdx === idx) state.activeStickerIdx = -1;
+      renderCollageStickers();
+      showToast('Elemento eliminado');
+    }
+
+    function dragCollageSticker(e, idx) {
+      e.stopPropagation();
+      if (e.cancelable) e.preventDefault();
+      const targetEl = e.currentTarget;
+      const pointerId = e.pointerId;
+      selectCollageSticker(idx);
+      pushCollageUndoState();
+
+      // Re-obtener el nodo tras selectCollageSticker para no perder la referencia
+      const activeEl = document.querySelector(`[data-sticker-idx="${idx}"]`) || targetEl;
+      if (activeEl && activeEl.setPointerCapture) {
+        try { activeEl.setPointerCapture(pointerId); } catch (_) {}
+      }
+
+      const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
+      let prevX = e.clientX;
+      let prevY = e.clientY;
+
+      const onMove = (ev) => {
+        const dx = ev.clientX - prevX;
+        const dy = ev.clientY - prevY;
+        prevX = ev.clientX;
+        prevY = ev.clientY;
+        const st = state.collageStickers[idx];
+        if (!st) return;
+        st.x = Math.max(-5, Math.min(92, st.x + (dx / stageRect.width) * 100));
+        st.y = Math.max(-5, Math.min(92, st.y + (dy / stageRect.height) * 100));
+        if (activeEl) {
+          activeEl.style.left = `${st.x}%`;
+          activeEl.style.top = `${st.y}%`;
+        }
+      };
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    }
+
+    function buildCollageSlots() {
+      const count = Math.max(2, Math.min(9, state.collagePhotos.length));
+      document.getElementById('collage-count-pill').textContent = count;
+
+      const layouts = getAdaptivePresetGeometry(count, state.collagePreset);
+      state.collageSlots = state.collagePhotos.slice(0, count).map((photo, idx) => ({
+        photo,
+        ...layouts[idx],
+        imgX: 0,
+        imgY: 0,
+        imgScale: 1,
+        zIndex: idx + 1
+      }));
+      renderCollageStage();
+    }
+
+    function getAdaptivePresetGeometry(count, preset) {
+      const m = parseFloat(document.getElementById('collage-margin-slider')?.value ?? 5);
+      const g = parseFloat(document.getElementById('collage-gutter-slider')?.value ?? 2);
+      const safeBottom = 17; // Reserva limpia para tipografía del póster
+      const usableW = 100 - m * 2;
+      const usableH = 100 - m - safeBottom;
+      const geometries = [];
+
+      // Motor paramétrico editorial (Proporción Áurea, Galería, Bento, Portada Hero, Wabi-Sabi, Contacto 35mm)
+      if (preset === 'editorial') {
+        // Editorial Suizo: Retrato principal 60% izq + columna derecha curada (máx 3 apiladas) + tira inferior si hay más de 4 fotos
+        const rightCount = Math.min(3, count - 1);
+        const bottomCount = Math.max(0, count - 1 - rightCount);
+        const mainH = bottomCount > 0 ? usableH * 0.68 - g / 2 : usableH;
+        const heroW = usableW * 0.60 - g / 2;
+        const sideW = usableW - heroW - g;
+
+        geometries.push({ x: m, y: m, w: heroW, h: mainH, rot: 0 });
+        const sideCellH = (mainH - g * (rightCount - 1)) / rightCount;
+        for (let i = 0; i < rightCount; i++) {
+          geometries.push({
+            x: m + heroW + g,
+            y: m + i * (sideCellH + g),
+            w: sideW,
+            h: sideCellH,
+            rot: 0
+          });
+        }
+        if (bottomCount > 0) {
+          const botH = usableH - mainH - g;
+          const botW = (usableW - g * (bottomCount - 1)) / bottomCount;
+          for (let j = 0; j < bottomCount; j++) {
+            geometries.push({
+              x: m + j * (botW + g),
+              y: m + mainH + g,
+              w: botW,
+              h: botH,
+              rot: 0
+            });
+          }
+        }
+        return geometries;
+      }
+
+      if (preset === 'velooro') {
+        // Portada Hero: Gran panorámica superior (58% altura) + cuadrícula equilibrada inferior (máx 4 por fila)
+        const heroH = usableH * 0.58 - g / 2;
+        const lowerH = usableH - heroH - g;
+        geometries.push({ x: m, y: m, w: usableW, h: heroH, rot: 0 });
+        const subCount = count - 1;
+        const cols = subCount <= 4 ? subCount : Math.ceil(subCount / 2);
+        const rows = Math.ceil(subCount / cols);
+        const cellH = (lowerH - g * (rows - 1)) / rows;
+        for (let i = 0; i < subCount; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const inRow = (r === rows - 1 && subCount % cols !== 0) ? (subCount % cols) : cols;
+          const cellW = (usableW - g * (inRow - 1)) / inRow;
+          geometries.push({
+            x: m + c * (cellW + g),
+            y: m + heroH + g + r * (cellH + g),
+            w: cellW,
+            h: cellH,
+            rot: 0
+          });
+        }
+        return geometries;
+      }
+
+      if (preset === 'gallery') {
+        // Pasepartout de museo: márgenes generosos y alineación centrada
+        const pad = Math.max(m + 4, 9);
+        const galW = 100 - pad * 2;
+        const galH = 100 - pad - safeBottom - 2;
+        const cols = count <= 2 ? 1 : (count <= 6 ? 2 : 3);
+        const rows = Math.ceil(count / cols);
+        const cellW = (galW - g * 1.4 * (cols - 1)) / cols;
+        const cellH = (galH - g * 1.4 * (rows - 1)) / rows;
+        for (let i = 0; i < count; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const itemsInRow = (r === rows - 1 && count % cols !== 0) ? (count % cols) : cols;
+          const rowW = itemsInRow * cellW + (itemsInRow - 1) * g * 1.4;
+          const offsetX = pad + (galW - rowW) / 2;
+          geometries.push({
+            x: offsetX + c * (cellW + g * 1.4),
+            y: pad + r * (cellH + g * 1.4),
+            w: cellW,
+            h: cellH,
+            rot: 0
+          });
+        }
+        return geometries;
+      }
+
+      if (preset === 'bento') {
+        // Mosaico Bento sin huecos muertos: última fila se expande al 100% del ancho
+        const cols = count <= 3 ? 2 : (count <= 6 ? 2 : 3);
+        const rows = Math.ceil(count / cols);
+        const cellH = (usableH - g * (rows - 1)) / rows;
+        for (let i = 0; i < count; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const isLastRow = r === rows - 1;
+          const itemsInRow = (isLastRow && count % cols !== 0) ? (count % cols) : cols;
+          const cellW = (usableW - g * (itemsInRow - 1)) / itemsInRow;
+          geometries.push({
+            x: m + c * (cellW + g),
+            y: m + r * (cellH + g),
+            w: cellW,
+            h: cellH,
+            rot: 0
+          });
+        }
+        return geometries;
+      }
+
+      if (preset === 'wabisabi') {
+        // Composición orgánica con aire y superposición controlada
+        const golden = [
+          { x: m + 2, y: m + 1, w: 56, h: 46, rot: -1.4 },
+          { x: 46, y: m + 26, w: 46, h: 38, rot: 1.8 },
+          { x: m + 4, y: 46, w: 44, h: 32, rot: -1.8 },
+          { x: 48, y: m + 2, w: 42, h: 24, rot: 1.2 },
+          { x: 26, y: 24, w: 46, h: 36, rot: -0.6 },
+          { x: m + 2, y: 22, w: 38, h: 32, rot: 1.5 },
+          { x: 52, y: 48, w: 40, h: 30, rot: -1.3 },
+          { x: 22, y: m + 4, w: 42, h: 28, rot: 0.9 },
+          { x: 30, y: 48, w: 42, h: 30, rot: -1.1 }
+        ];
+        for (let i = 0; i < count; i++) {
+          geometries.push({ ...golden[i % golden.length] });
+        }
+        return geometries;
+      }
+
+      // Default: 'contact' (Hoja de Contacto 35mm con perforación uniforme)
+      const cols = count <= 4 ? 2 : 3;
+      const rows = Math.ceil(count / cols);
+      const cellW = (usableW - g * (cols - 1)) / cols;
+      const cellH = (usableH - g * (rows - 1)) / rows;
+      for (let i = 0; i < count; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        geometries.push({
+          x: m + col * (cellW + g),
+          y: m + row * (cellH + g),
+          w: cellW,
+          h: cellH,
+          rot: 0
+        });
+      }
+      return geometries;
+    }
+
+    function renderCollageStage() {
+      const stage = document.getElementById('collage-stage');
+      stage.style.backgroundColor = state.collageBg;
+
+      const headEl = document.getElementById('collage-headline-render');
+      const subEl = document.getElementById('collage-subline-render');
+      headEl.style.color = state.collageInk;
+      subEl.style.color = state.collageInk;
+
+      const fontClasses = {
+        display: 'font-display italic font-bold',
+        brutal: 'font-brutal font-extrabold uppercase tracking-tighter',
+        serif: 'font-serif font-semibold',
+        hand: 'font-hand font-bold',
+        mono: 'font-mono font-bold tracking-wider'
+      };
+      headEl.className = `${fontClasses[state.collageFont] || fontClasses.display} leading-none`;
+
+      const layers = document.getElementById('collage-layers');
+      layers.innerHTML = state.collageSlots.map((slot, idx) => {
+        const frameClass =
+          state.collageFrame === 'instant' ? 'bg-[#FCFBF7] p-1.5 pb-4 shadow-xl border border-black/10' :
+          state.collageFrame === 'washi' ? 'frame-washi' :
+          state.collageFrame === 'brutalist' ? 'frame-brutalist' :
+          state.collageFrame === 'film' ? 'bg-[#121110] p-1.5 shadow-xl border border-amber-400/30' :
+          state.collageFrame === 'deckle' ? 'frame-deckle' :
+          state.collageFrame === 'goldline' ? 'frame-goldline' :
+          'shadow-lg';
+
+        const src = fastPhotoUrl(slot.photo, 900);
+        const fb = fallbackPhotoUrl(slot.photo, 900);
+
+        return `
+          <div
+            data-slot="${idx}"
+            onpointerdown="startSlotGesture(event, ${idx})"
+            style="
+              left:${slot.x}%;
+              top:${slot.y}%;
+              width:${slot.w}%;
+              height:${slot.h}%;
+              z-index:${slot.zIndex};
+              transform: rotate(${slot.rot}deg);
+            "
+            class="collage-slot absolute ${frameClass} overflow-hidden cursor-grab active:cursor-grabbing select-none"
+          >
+            <div class="w-full h-full overflow-hidden relative bg-stone-300/40">
+              <img
+                src="${src}"
+                data-fallback="${fb}"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallback;}"
+                draggable="false"
+                style="transform: scale(${slot.imgScale});"
+                class="w-full h-full object-cover pointer-events-none origin-center"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let activePointers = new Map();
+    let initialPinchDist = 0;
+    let initialPinchAngle = 0;
+    let initialSlotScale = 1;
+    let initialSlotRot = 0;
+
+    function startSlotGesture(e, idx) {
+      e.stopPropagation();
+      pushCollageUndoState();
+      state.activeSlotIdx = idx;
+      const slot = state.collageSlots[idx];
+      document.getElementById('collage-active-photo-bar').classList.remove('hidden');
+      document.getElementById('active-slot-label').textContent = `#${idx + 1}`;
+      document.getElementById('slot-scale-slider').value = slot.imgScale;
+      document.getElementById('slot-rot-slider').value = slot.rot;
+
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      e.currentTarget.setPointerCapture(e.pointerId);
+
+      const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
+
+      if (activePointers.size === 2) {
+        const pts = Array.from(activePointers.values());
+        initialPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        initialPinchAngle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
+        initialSlotScale = slot.imgScale;
+        initialSlotRot = slot.rot;
+      }
+
+      const onMove = (ev) => {
+        const prev = activePointers.get(ev.pointerId);
+        if (!prev) return;
+        const dx = ev.clientX - prev.x;
+        const dy = ev.clientY - prev.y;
+        activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
+          if (initialPinchDist > 0) {
+            slot.imgScale = Math.max(0.5, Math.min(2.5, initialSlotScale * (dist / initialPinchDist)));
+            document.getElementById('slot-scale-slider').value = slot.imgScale;
+          }
+          slot.rot = Math.round(initialSlotRot + (angle - initialPinchAngle));
+          document.getElementById('slot-rot-slider').value = Math.max(-45, Math.min(45, slot.rot));
+        } else {
+          slot.x += (dx / stageRect.width) * 100;
+          slot.y += (dy / stageRect.height) * 100;
+        }
+        renderCollageStage();
+      };
+
+      const onUp = (ev) => {
+        activePointers.delete(ev.pointerId);
+        if (activePointers.size === 0) {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+        }
+      };
+
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    function setActiveSlotScale(val) {
+      const slot = state.collageSlots[state.activeSlotIdx];
+      if (!slot) return;
+      slot.imgScale = parseFloat(val);
+      renderCollageStage();
+    }
+
+    function setActiveSlotRot(val) {
+      const slot = state.collageSlots[state.activeSlotIdx];
+      if (!slot) return;
+      slot.rot = parseFloat(val);
+      renderCollageStage();
+    }
+
+    function bringActiveSlotFront() {
+      pushCollageUndoState();
+      const slot = state.collageSlots[state.activeSlotIdx];
+      if (!slot) return;
+      const maxZ = Math.max(...state.collageSlots.map(s => s.zIndex));
+      slot.zIndex = maxZ + 1;
+      renderCollageStage();
+    }
+
+    function setCollagePreset(preset) {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collagePreset = preset;
+
+      if (preset === 'bento') {
+        state.collageFrame = 'clean';
+        state.collageFont = 'brutal';
+        state.collageBg = '#EFECE6';
+        state.collageInk = '#121212';
+        state.collageStickers = [{ type: 'star', x: 82, y: 82, rot: 10 }];
+      } else if (preset === 'gallery') {
+        state.collageFrame = 'clean';
+        state.collageFont = 'serif';
+        state.collageBg = '#FAF7F2';
+        state.collageInk = '#1F1C18';
+        state.collageStickers = [];
+      } else if (preset === 'wabisabi') {
+        state.collageFrame = 'washi';
+        state.collageFont = 'display';
+        state.collageBg = '#EAE4D7';
+        state.collageInk = '#1F1C18';
+        state.collageStickers = [{ type: 'washi', x: 14, y: 4, rot: -5 }];
+      } else if (preset === 'velooro') {
+        state.collageFrame = 'goldline';
+        state.collageFont = 'display';
+        state.collageBg = '#141312';
+        state.collageInk = '#E6C78E';
+        state.collageStickers = [{ type: 'star', x: 80, y: 5, rot: 10 }];
+      } else if (preset === 'contact') {
+        state.collageFrame = 'film';
+        state.collageFont = 'mono';
+        state.collageBg = '#141312';
+        state.collageInk = '#F5EFE6';
+        state.collageStickers = [{ type: 'stamp', x: 62, y: 86, rot: 0 }];
+      } else {
+        state.collageFrame = 'clean';
+        state.collageFont = 'display';
+        state.collageBg = '#EFECE6';
+        state.collageInk = '#1F1C18';
+        state.collageStickers = [];
+      }
+
+      document.getElementById('collage-font-select').value = state.collageFont;
+      buildCollageSlots();
+      renderCollageStickers();
+    }
+
+    function shuffleCollageOrder() {
+      pushCollageUndoState();
+      playFoley('page');
+      state.collagePhotos = seededShuffle(state.collagePhotos, Date.now());
+      buildCollageSlots();
+    }
+
+    function setCollageMaterial(bg, ink) {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageBg = bg;
+      state.collageInk = ink;
+      renderCollageStage();
+    }
+
+    function setCollageFrame(frame) {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageFrame = frame;
+      renderCollageStage();
+    }
+
+    function setCollageFont(fontKey) {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageFont = fontKey;
+      renderCollageStage();
+    }
+
+    function setCollageTextColor(hex) {
+      state.collageInk = hex;
+      const picker = document.getElementById('collage-text-color-picker');
+      if (picker && /^#[0-9A-Fa-f]{6}$/.test(hex)) picker.value = hex;
+      updateCollageText();
+    }
+
+    function setCollageTextPresetPos(pos) {
+      if (pos === 'top') {
+        state.collageTextPos = { x: 6, y: 6, align: 'left' };
+      } else if (pos === 'center') {
+        state.collageTextPos = { x: 50, y: 46, align: 'center' };
+      } else {
+        state.collageTextPos = { x: 6, y: 81, align: 'left' };
+      }
+      updateCollageText();
+    }
+
+    function dragCollageText(e) {
+      e.stopPropagation();
+      switchCollageToolTab('text');
+      const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
+      let prevX = e.clientX;
+      let prevY = e.clientY;
+      e.currentTarget.setPointerCapture(e.pointerId);
+
+      const onMove = (ev) => {
+        const dx = ev.clientX - prevX;
+        const dy = ev.clientY - prevY;
+        prevX = ev.clientX;
+        prevY = ev.clientY;
+        state.collageTextPos.x = Math.max(2, Math.min(92, state.collageTextPos.x + (dx / stageRect.width) * 100));
+        state.collageTextPos.y = Math.max(2, Math.min(90, state.collageTextPos.y + (dy / stageRect.height) * 100));
+        updateCollageText();
+      };
+      const onUp = () => {
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    function updateCollageText() {
+      const headEl = document.getElementById('collage-headline-render');
+      const subEl = document.getElementById('collage-subline-render');
+      const overlayBox = document.getElementById('collage-text-overlay');
+      const sizeVal = document.getElementById('collage-text-size').value;
+      const rotVal = document.getElementById('collage-text-rot').value;
+      const pos = state.collageTextPos || { x: 6, y: 81, align: 'left' };
+
+      headEl.textContent = document.getElementById('collage-input-title').value;
+      subEl.textContent = document.getElementById('collage-input-sub').value;
+      headEl.style.fontSize = `${sizeVal}px`;
+      headEl.style.color = state.collageInk;
+      subEl.style.color = state.collageInk;
+
+      overlayBox.style.left = `${pos.x}%`;
+      overlayBox.style.top = `${pos.y}%`;
+      overlayBox.style.textAlign = pos.align || 'left';
+      const centerShift = pos.align === 'center' ? 'translateX(-50%) ' : '';
+      overlayBox.style.transform = `${centerShift}rotate(${rotVal}deg)`;
+    }
+
+    function openCollagePhotoPicker() {
+      playFoley('click');
+      state.collageTempSelection = new Set(state.collagePhotos.map(p => p.id));
+      renderCollagePickerGrid();
+      document.getElementById('collage-picker-modal').classList.remove('hidden');
+    }
+
+    function renderCollagePickerGrid() {
+      const all = [
+        ...(state.moments.iglesia || []),
+        ...(state.moments.mirador || []),
+        ...(state.moments.fiesta || [])
+      ];
+      document.getElementById('picker-selected-count').textContent = `${state.collageTempSelection.size} de 9 seleccionadas`;
+
+      document.getElementById('collage-picker-grid').innerHTML = all.map(p => {
+        const active = state.collageTempSelection.has(p.id);
+        return `
+          <div onclick="togglePickerPhoto('${p.id}')" class="relative w-full pb-[100%] rounded-md overflow-hidden cursor-pointer">
+            <img src="${fastPhotoUrl(p, 380)}" data-fallback="${fallbackPhotoUrl(p, 450)}" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallback;}" loading="lazy" class="absolute inset-0 w-full h-full object-cover ${active ? 'ring-4 ring-gold scale-95 transition' : 'opacity-85'}" />
+            <span class="absolute top-1.5 right-1.5 z-10 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${active ? 'bg-gold text-black' : 'bg-black/40 text-white/40'}">✓</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePickerPhoto(id) {
+      playFoley('click');
+      if (state.collageTempSelection.has(id)) {
+        state.collageTempSelection.delete(id);
+      } else {
+        if (state.collageTempSelection.size >= 9) {
+          showToast('Máximo 9 fotos por collage');
+          return;
+        }
+        state.collageTempSelection.add(id);
+      }
+      renderCollagePickerGrid();
+    }
+
+    function confirmCollageSelection() {
+      if (state.collageTempSelection.size < 2) {
+        showToast('Elige al menos 2 fotos');
+        return;
+      }
+      pushCollageUndoState();
+      const map = getAllPhotosMap();
+      state.collagePhotos = Array.from(state.collageTempSelection).map(id => map.get(id)).filter(Boolean);
+      closeModal('collage-picker-modal');
+      buildCollageSlots();
+    }
+
+    async function exportCollageHighRes(format = 'post', shareMode = false) {
+      playFoley('click');
+      const isStory = format === 'story';
+      showToast(shareMode ? 'Preparando póster para compartir...' : (isStory ? 'Exportando Story IG (1080×1920)...' : 'Exportando Post (1500×2000)...'));
+
+      const W = isStory ? 1080 : 1500;
+      const H = isStory ? 1920 : 2000;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = state.collageBg;
+      ctx.fillRect(0, 0, W, H);
+
+      const sortedSlots = [...state.collageSlots].sort((a, b) => a.zIndex - b.zIndex);
+
+      for (const slot of sortedSlots) {
+        const sx = (slot.x / 100) * W;
+        const sy = (slot.y / 100) * H;
+        const sw = (slot.w / 100) * W;
+        const sh = (slot.h / 100) * H;
+
+        ctx.save();
+        ctx.translate(sx + sw / 2, sy + sh / 2);
+        ctx.rotate((slot.rot * Math.PI) / 180);
+
+        ctx.shadowColor = 'rgba(0,0,0,0.22)';
+        ctx.shadowBlur = 28;
+        ctx.shadowOffsetY = 12;
+
+        let pad = 0;
+        let bottomPad = 0;
+        if (state.collageFrame === 'instant') {
+          pad = 16; bottomPad = 50;
+          ctx.fillStyle = '#FCFBF7';
+          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        } else if (state.collageFrame === 'washi' || state.collageFrame === 'deckle') {
+          pad = 18; bottomPad = 18;
+          ctx.fillStyle = '#FAF6EE';
+          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        } else if (state.collageFrame === 'brutalist') {
+          pad = 12; bottomPad = 12;
+          ctx.fillStyle = '#121212';
+          ctx.fillRect(-sw / 2 + 12, -sh / 2 + 12, sw, sh);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        } else if (state.collageFrame === 'goldline') {
+          pad = 14; bottomPad = 14;
+          ctx.fillStyle = '#141312';
+          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+          ctx.strokeStyle = '#C6A468';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
+        } else if (state.collageFrame === 'film') {
+          pad = 14; bottomPad = 14;
+          ctx.fillStyle = '#121110';
+          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        }
+
+        ctx.shadowColor = 'transparent';
+        const innerW = sw - pad * 2;
+        const innerH = sh - pad - bottomPad;
+
+        ctx.beginPath();
+        ctx.rect(-sw / 2 + pad, -sh / 2 + pad, innerW, innerH);
+        ctx.clip();
+
+        try {
+          const img = await loadCorsImage(fallbackPhotoUrl(slot.photo, 1400));
+          const ratio = Math.max(innerW / img.width, innerH / img.height) * slot.imgScale;
+          const drawW = img.width * ratio;
+          const drawH = img.height * ratio;
+          ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+        } catch (e) {
+          ctx.fillStyle = '#D6CFC2';
+          ctx.fillRect(-sw / 2 + pad, -sh / 2 + pad, innerW, innerH);
+        }
+
+        ctx.restore();
+      }
+
+      for (const st of state.collageStickers) {
+        const stX = (st.x / 100) * W;
+        const stY = (st.y / 100) * H;
+        const stScale = st.scale || 1;
+        ctx.save();
+        ctx.translate(stX, stY);
+        ctx.rotate((st.rot * Math.PI) / 180);
+        ctx.scale(stScale, stScale);
+        if (st.type === 'washi') {
+          ctx.fillStyle = 'rgba(228, 213, 183, 0.85)';
+          ctx.fillRect(0, 0, 260, 64);
+        } else if (st.type === 'scrap') {
+          ctx.fillStyle = '#FAF6EE';
+          ctx.fillRect(0, 0, 340, 72);
+          ctx.fillStyle = '#231F1A';
+          ctx.font = 'italic 32px "Cormorant Garamond", serif';
+          ctx.fillText('Archivo Vivo · Oaxaca', 24, 46);
+        } else if (st.type === 'stamp') {
+          ctx.strokeStyle = state.collageInk;
+          ctx.lineWidth = 3;
+          ctx.strokeRect(0, 0, 320, 56);
+          ctx.fillStyle = state.collageInk;
+          ctx.font = 'bold 24px "Courier Prime", monospace';
+          ctx.fillText('35MM · KODAK PORTRA', 20, 36);
+        } else if (st.type === 'star') {
+          ctx.fillStyle = '#9E7B41';
+          ctx.beginPath();
+          ctx.moveTo(48, 10); ctx.lineTo(58, 36); ctx.lineTo(80, 30);
+          ctx.lineTo(72, 51); ctx.lineTo(83, 60); ctx.lineTo(63, 65);
+          ctx.lineTo(61, 87); ctx.lineTo(45, 68); ctx.lineTo(16, 86);
+          ctx.lineTo(35, 52); ctx.lineTo(3, 35); ctx.lineTo(47, 35);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      const headline = document.getElementById('collage-input-title').value;
+      const subline = document.getElementById('collage-input-sub').value;
+      const sizeScale = (parseFloat(document.getElementById('collage-text-size').value) || 24) / 24;
+      const textRot = parseFloat(document.getElementById('collage-text-rot').value) || 0;
+      const tPos = state.collageTextPos || { x: 6, y: 81, align: 'left' };
+
+      ctx.save();
+      ctx.translate((tPos.x / 100) * W, (tPos.y / 100) * H + 72 * sizeScale);
+      ctx.rotate((textRot * Math.PI) / 180);
+      ctx.textAlign = tPos.align === 'center' ? 'center' : 'left';
+      ctx.fillStyle = state.collageInk;
+      const fontMap = {
+        display: `italic bold ${Math.round(72 * sizeScale)}px "Playfair Display", Georgia, serif`,
+        brutal: `800 ${Math.round(58 * sizeScale)}px "Syne", sans-serif`,
+        serif: `600 ${Math.round(72 * sizeScale)}px "Cormorant Garamond", Georgia, serif`,
+        hand: `700 ${Math.round(84 * sizeScale)}px "Caveat", cursive`,
+        mono: `700 ${Math.round(48 * sizeScale)}px "Courier Prime", monospace`
+      };
+      ctx.font = fontMap[state.collageFont] || fontMap.display;
+      ctx.fillText(headline, 0, 0);
+      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(subline.toUpperCase(), 4, 48);
+      ctx.restore();
+
+      canvas.toBlob(async blob => {
+        if (!blob) return;
+        const suffix = isStory ? 'StoryIG' : 'Post';
+        const filename = `DafneYAlan_Poster_${suffix}_ElAstro.jpg`;
+
+        if (shareMode) {
+          const file = new File([blob], filename, { type: 'image/jpeg' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                title: `${state.albumTitle} · Póster El Astro`,
+                text: 'Póster creado en nuestra galería de boda',
+                files: [file]
+              });
+              return;
+            } catch (e) {}
+          }
+        }
+
+        const url = URL.createObjectURL(blob);
+        triggerSafeDownload(url, filename);
+        showToast(isStory ? '¡Story IG guardada!' : '¡Póster guardado!');
+      }, 'image/jpeg', 0.94);
+    }
+
+    function loadCorsImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+    }
+
+    function openHelpModal() {
+      playFoley('click');
+      document.getElementById('help-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2800);
+    }
+
+    let coverPool = [];
+    let coverPoolIdx = 0;
+    let coverTimerId = null;
+    let coverTransitioning = false;
+
+    function buildCoverPhotoPool() {
+      const combined = [
+        ...(state.moments.mirador || []),
+        ...(state.moments.iglesia || []),
+        ...(state.moments.fiesta || [])
+      ];
+      const seen = new Set();
+      const unique = [];
+      for (const p of combined) {
+        if (p && p.id && !seen.has(p.id)) {
+          seen.add(p.id);
+          unique.push(p);
+        }
+      }
+      const seed = getSixHourSeed();
+      coverPool = seededShuffle(unique, seed + 73);
+      coverPoolIdx = 0;
+    }
+
+    function preloadSingleCoverPhoto(photo, size) {
+      return new Promise((resolve) => {
+        if (!photo) return resolve(null);
+        const probe = new Image();
+        const primary = fastPhotoUrl(photo, size);
+        const backup  = fallbackPhotoUrl(photo, size);
+        probe.decoding = 'async';
+        probe.onload = () => {
+          if (typeof probe.decode === 'function') {
+            probe.decode().then(() => resolve(primary)).catch(() => resolve(primary));
+          } else {
+            resolve(primary);
+          }
+        };
+        probe.onerror = () => {
+          if (probe.src !== backup) {
+            probe.src = backup;
+          } else {
+            resolve(primary);
+          }
+        };
+        probe.src = primary;
+      });
+    }
+
+    async function cycleCoverPhoto() {
+      if (coverTransitioning || state.bookOpen || document.hidden || window.__ASTRO_LOW_TIER__) return;
+      if (!coverPool || coverPool.length < 2) return;
+
+      const activeEl = document.getElementById('cover-tipin-img');
+      const underEl  = document.getElementById('cover-tipin-img-next');
+      if (!activeEl || !underEl) return;
+
+      coverTransitioning = true;
+      const nextIdx = (coverPoolIdx + 1) % coverPool.length;
+      const nextPhoto = coverPool[nextIdx];
+      const coverSize = 720;
+
+      const resolvedUrl = await preloadSingleCoverPhoto(nextPhoto, coverSize);
+      if (!resolvedUrl) {
+        coverTransitioning = false;
+        return;
+      }
+
+      underEl.classList.remove('is-active');
+      underEl.classList.add('is-under');
+      underEl.onload = () => {
+        const r = underEl.naturalWidth / (underEl.naturalHeight || 1);
+        underEl.style.objectPosition = r < 0.92 ? '50% 22%' : '50% 42%';
+      };
+      underEl.src = resolvedUrl;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          activeEl.classList.remove('is-active');
+          activeEl.classList.add('is-under');
+          underEl.classList.remove('is-under');
+          underEl.classList.add('is-active');
+
+          setTimeout(() => {
+            const tempSrc = activeEl.src;
+            activeEl.src = underEl.src;
+            activeEl.classList.remove('is-under');
+            activeEl.classList.add('is-active', 'is-loaded');
+            activeEl.classList.remove('photo-loading');
+
+            underEl.classList.remove('is-active');
+            underEl.classList.add('is-under');
+            underEl.src = tempSrc;
+
+            coverPoolIdx = nextIdx;
+            coverTransitioning = false;
+          }, 1150);
+        });
+      });
+    }
+
+    function startCoverPhotoCycle() {
+      if (coverTimerId) clearInterval(coverTimerId);
+      if (window.__ASTRO_LOW_TIER__) return;
+      coverTimerId = setInterval(() => {
+        cycleCoverPhoto();
+      }, 3000);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && coverTimerId) {
+        clearInterval(coverTimerId);
+        coverTimerId = null;
+      } else if (!document.hidden && !window.__ASTRO_LOW_TIER__) {
+        startCoverPhotoCycle();
+      }
+    });
+
+    window.__ASTRO_HERO_READY__ = window.__ASTRO_HERO_READY__ || false;
+
+    function boostHeroAndDeskPriority() {
+      const prioritySelectors = [
+        '#cover-tipin-img',
+        '#cover-tipin-img-next',
+        '.print-enter-1 img',
+        '.print-enter-2 img',
+        '.print-enter-3 img',
+        '[data-priority="hero"] img',
+        'img[data-priority="hero"]'
+      ];
+
+      const heroImgs = Array.from(document.querySelectorAll(prioritySelectors.join(',')));
+      const uniqueHeroImgs = Array.from(new Set(heroImgs));
+
+      uniqueHeroImgs.forEach((img) => {
+        img.loading = 'eager';
+        img.decoding = 'sync';
+        try { img.fetchPriority = 'high'; } catch (e) {}
+        if (img.dataset && img.dataset.src && !img.getAttribute('src')) {
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+        }
+      });
+
+      const allImgs = Array.from(document.querySelectorAll('img'));
+      allImgs.forEach((img) => {
+        if (uniqueHeroImgs.includes(img)) return;
+        if (img.dataset && img.dataset.priority === 'hero') return;
+        try { img.fetchPriority = 'low'; } catch (e) {}
+        if (!img.getAttribute('loading')) {
+          img.loading = 'lazy';
+        }
+      });
+
+      const decodePromises = uniqueHeroImgs.map((img) => {
+        if (typeof img.decode === 'function' && img.complete && img.naturalWidth > 0) {
+          return img.decode().catch(() => {});
+        }
+        return new Promise((resolve) => {
+          if (img.complete && img.naturalWidth > 0) {
+            if (typeof img.decode === 'function') {
+              img.decode().catch(() => {}).finally(resolve);
+            } else {
+              resolve();
+            }
+            return;
+          }
+          const done = () => {
+            img.removeEventListener('load', done);
+            img.removeEventListener('error', done);
+            resolve();
+          };
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+          setTimeout(done, 1800);
+        });
+      });
+
+      Promise.all(decodePromises).finally(() => {
+        window.__ASTRO_HERO_READY__ = true;
+        document.documentElement.classList.add('astro-hero-ready');
+        document.dispatchEvent(new CustomEvent('astro:hero-ready'));
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boostHeroAndDeskPriority, { once: true });
+    } else {
+      boostHeroAndDeskPriority();
+    }
+
+    const heroObserver = new MutationObserver((mutations) => {
+      let added = false;
+      for (const m of mutations) {
+        if (m.addedNodes && m.addedNodes.length > 0) {
+          added = true;
+          break;
+        }
+      }
+      if (added) {
+        boostHeroAndDeskPriority();
+      }
+    });
+
+    if (document.documentElement) {
+      heroObserver.observe(document.documentElement, { childList: true, subtree: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', initDriveData);
+  </script>
+</body>
+</html>
