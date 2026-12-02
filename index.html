@@ -2116,6 +2116,65 @@
       return list[Math.floor(Math.random() * list.length)];
     }
 
+    const HERO_CACHE_KEY = 'elastro_hero_prints_v1';
+
+    function applySmartFocalPoint(imgEl) {
+      if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+      const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
+      imgEl.style.objectPosition = ratio < 0.92 ? '50% 22%' : '50% 42%';
+    }
+
+    function paintHeroImageFast(imgId, photo, fastSize, hdSize = 0) {
+      const el = document.getElementById(imgId);
+      if (!el || !photo) return;
+      if (el.dataset.photoId === photo.id && el.complete && el.naturalWidth > 0) return;
+
+      el.dataset.photoId = photo.id;
+      try { el.fetchPriority = 'high'; } catch (_) {}
+
+      const fastUrl = fastPhotoUrl(photo, fastSize);
+      const backupUrl = fallbackPhotoUrl(photo, fastSize);
+
+      el.onload = () => {
+        el.classList.remove('photo-loading');
+        applySmartFocalPoint(el);
+
+        // Mejora silenciosa a mayor nitidez sin volver a mostrar skeleton
+        if (hdSize > fastSize && !el.dataset.hdUpgraded) {
+          el.dataset.hdUpgraded = '1';
+          const hdUrl = fastPhotoUrl(photo, hdSize);
+          const pre = new Image();
+          pre.decoding = 'async';
+          pre.onload = () => {
+            if (el.dataset.photoId === photo.id) {
+              el.src = hdUrl;
+            }
+          };
+          pre.src = hdUrl;
+        }
+      };
+
+      el.onerror = () => {
+        el.classList.remove('photo-loading');
+        if (el.src !== backupUrl) el.src = backupUrl;
+      };
+
+      el.src = fastUrl;
+    }
+
+    // Pintado instantáneo (0ms) desde caché local antes de esperar red
+    (function hydrateHeroFromCacheImmediately() {
+      try {
+        const raw = localStorage.getItem(HERO_CACHE_KEY);
+        if (!raw) return;
+        const cached = JSON.parse(raw);
+        if (cached.cover)   paintHeroImageFast('cover-tipin-img',  cached.cover,   360, 620);
+        if (cached.iglesia) paintHeroImageFast('desk-img-iglesia', cached.iglesia, 160, 0);
+        if (cached.mirador) paintHeroImageFast('desk-img-mirador', cached.mirador, 160, 0);
+        if (cached.fiesta)  paintHeroImageFast('desk-img-fiesta',  cached.fiesta,  160, 0);
+      } catch (_) {}
+    })();
+
     function hydrateDeskPrints() {
       const pIglesia = pickRandomFrom(state.moments.iglesia);
       const pMirador = pickRandomFrom(state.moments.mirador);
@@ -2124,34 +2183,24 @@
         ? coverPool[0]
         : pickRandomFrom([...(state.moments.mirador || []), ...(state.moments.iglesia || [])]);
 
-      const applySmartFocalPoint = (imgEl) => {
-        if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
-        const ratio = imgEl.naturalWidth / imgEl.naturalHeight;
-        // Si es vertical dentro de un marco horizontal, priorizar tercio superior (rostros)
-        imgEl.style.objectPosition = ratio < 0.92 ? '50% 22%' : '50% 42%';
-      };
+      try {
+        localStorage.setItem(HERO_CACHE_KEY, JSON.stringify({
+          cover: pCover,
+          iglesia: pIglesia,
+          mirador: pMirador,
+          fiesta: pFiesta
+        }));
+      } catch (_) {}
 
-      const assignImg = (imgId, photo, size = 320) => {
-        const el = document.getElementById(imgId);
-        if (!el || !photo) return;
-        const primary = fastPhotoUrl(photo, size);
-        const backup  = fallbackPhotoUrl(photo, size);
+      paintHeroImageFast('cover-tipin-img',  pCover,   360, 620);
+      paintHeroImageFast('desk-img-iglesia', pIglesia, 160, 0);
+      paintHeroImageFast('desk-img-mirador', pMirador, 160, 0);
+      paintHeroImageFast('desk-img-fiesta',  pFiesta,  160, 0);
 
-        el.onload = () => {
-          el.classList.remove('photo-loading');
-          applySmartFocalPoint(el);
-        };
-        el.onerror = () => {
-          el.classList.remove('photo-loading');
-          if (el.src !== backup) el.src = backup;
-        };
-        el.src = primary;
-      };
-
-      assignImg('cover-tipin-img',  pCover,   900);
-      assignImg('desk-img-iglesia', pIglesia, 280);
-      assignImg('desk-img-mirador', pMirador, 280);
-      assignImg('desk-img-fiesta',  pFiesta,  280);
+      // Precargar de inmediato la segunda foto del carrusel de portada para que la transición sea instantánea
+      if (coverPool && coverPool.length > 1) {
+        preloadSingleCoverPhoto(coverPool[1], 560);
+      }
     }
 
     function openMomentGalleryFromDesk(momentKey) {
