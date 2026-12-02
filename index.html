@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Italiana&family=La+Belle+Aurore&family=Lora:ital,wght@0,500;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <script>
     (function () {
       try {
@@ -787,6 +787,48 @@
       outline: 2px solid #C6A468;
       outline-offset: 3px;
       border-radius: 6px;
+      filter: drop-shadow(0 6px 14px rgba(198, 164, 104, 0.35));
+    }
+    .collage-slot {
+      touch-action: none;
+      will-change: left, top, transform;
+      transition: box-shadow 0.18s ease, outline-color 0.18s ease;
+    }
+    .collage-slot-selected {
+      outline: 2px solid #C6A468;
+      outline-offset: 2px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28), 0 0 0 3px rgba(198, 164, 104, 0.28);
+    }
+    .collage-slot-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 12;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      background: rgba(20, 19, 18, 0.82);
+      color: #F2D69B;
+      border: 1px solid rgba(198, 164, 104, 0.55);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .collage-slot-selected .collage-slot-badge {
+      opacity: 1;
+      transform: scale(1);
+    }
+    #collage-text-overlay {
+      touch-action: none;
+    }
+    .collage-text-selected {
+      outline: 1.5px dashed rgba(198, 164, 104, 0.85);
+      outline-offset: 4px;
+      border-radius: 6px;
     }
 
     #view-darkroom:not(.scene-active) .filmstrip-track {
@@ -989,6 +1031,150 @@
   #favorites-modal #modal-fav-grid {
     background-color: rgba(255, 255, 255, 0.05) !important;
     border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+</style>
+<style id="collage-studio-upgrade-css">
+  .font-bodoni { font-family: 'Bodoni Moda', Georgia, serif; }
+  .font-italiana { font-family: 'Italiana', Georgia, serif; }
+  .font-instrument { font-family: 'Instrument Serif', Georgia, serif; }
+  .font-cinzel { font-family: 'Cinzel', Georgia, serif; }
+  .font-grotesk { font-family: 'Space Grotesk', sans-serif; }
+  .font-bebas { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.06em; }
+  .font-aurore { font-family: 'La Belle Aurore', cursive; }
+  .font-dmmono { font-family: 'DM Mono', monospace; }
+  .font-lora { font-family: 'Lora', Georgia, serif; }
+
+  /* Marcos editoriales curados */
+  .frame-clean {
+    background: transparent;
+    padding: 0;
+    box-shadow: 0 12px 26px rgba(18, 15, 11, 0.22);
+  }
+  .frame-instant {
+    background: #FCFBF7;
+    padding: 5px 5px 15px 5px;
+    border-radius: 2px;
+    box-shadow: 0 12px 26px rgba(18, 15, 11, 0.24);
+    border: 1px solid rgba(35, 29, 22, 0.12);
+  }
+  .frame-passepartout {
+    background: #FAF6EE;
+    padding: 10px;
+    box-shadow: 0 12px 26px rgba(18, 15, 11, 0.2);
+    border: 1px solid rgba(158, 123, 65, 0.35);
+  }
+  .frame-washi {
+    background: #FCFBF7;
+    padding: 6px;
+    box-shadow: 0 12px 24px rgba(18, 15, 11, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .frame-goldline {
+    background: #141312;
+    padding: 5px;
+    border: 1.5px solid #C6A468;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+  }
+  .frame-film {
+    background: #121110;
+    padding: 7px 5px;
+    border: 1px solid rgba(217, 176, 102, 0.38);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
+  }
+  .frame-stamp {
+    background: #FBF8F1;
+    padding: 7px;
+    border: 2px dotted rgba(82, 68, 50, 0.55);
+    box-shadow: 0 10px 22px rgba(18, 15, 11, 0.22);
+  }
+  .frame-heirloom {
+    background: #EFE7D8;
+    padding: 7px;
+    border: 1px solid #9E7B41;
+    outline: 1px solid rgba(158, 123, 65, 0.45);
+    outline-offset: -4px;
+    box-shadow: 0 12px 24px rgba(18, 15, 11, 0.24);
+  }
+
+  .collage-pill-active {
+    border-color: #9E7B41 !important;
+    background-color: rgba(158, 123, 65, 0.22) !important;
+    font-weight: 700 !important;
+  }
+
+  /* Estilos de etiqueta / resaltado tipográfico */
+  .text-hl-none {
+    background: transparent;
+    border: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.14);
+  }
+  .text-hl-frosted {
+    background: rgba(250, 246, 238, 0.62);
+    border: 1px solid rgba(158, 123, 65, 0.38);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    padding: 6px 14px;
+    border-radius: 12px;
+  }
+  .text-hl-frosted.hl-dark {
+    background: rgba(18, 17, 16, 0.66);
+    border-color: rgba(212, 182, 132, 0.42);
+  }
+  .text-hl-paper {
+    background: #FAF6EE;
+    border: 1px solid rgba(158, 123, 65, 0.55);
+    box-shadow: 0 8px 20px rgba(18, 15, 11, 0.2);
+    padding: 6px 14px;
+    border-radius: 3px;
+  }
+  .text-hl-paper.hl-dark {
+    background: #161513;
+    border-color: #C6A468;
+  }
+  .text-hl-tape {
+    background: rgba(232, 216, 184, 0.88);
+    border-left: 2px dashed rgba(110, 95, 72, 0.5);
+    border-right: 2px dashed rgba(110, 95, 72, 0.5);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    padding: 5px 15px;
+    border-radius: 1px;
+  }
+  .text-hl-tape.hl-dark {
+    background: rgba(198, 164, 104, 0.28);
+    border-color: rgba(230, 199, 142, 0.55);
+  }
+  .text-hl-editorial {
+    background: #1C1915;
+    border-top: 1.5px solid #C6A468;
+    border-bottom: 1.5px solid #C6A468;
+    padding: 6px 16px;
+    border-radius: 2px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
+  }
+  .text-hl-editorial.hl-dark {
+    background: #FAF6EE;
+    border-color: #9E7B41;
+  }
+  .text-hl-outline {
+    background: transparent;
+    text-shadow:
+      0 0 14px rgba(250, 246, 238, 0.96),
+      0 0 6px rgba(250, 246, 238, 0.95),
+      0 2px 12px rgba(0, 0, 0, 0.28);
+  }
+  .text-hl-outline.hl-dark {
+    text-shadow:
+      0 0 14px rgba(14, 13, 12, 0.96),
+      0 0 6px rgba(14, 13, 12, 0.95),
+      0 2px 12px rgba(0, 0, 0, 0.65);
+  }
+
+  #collage-text-overlay.text-active-ring {
+    outline: 1.5px dashed #C6A468;
+    outline-offset: 4px;
   }
 </style>
 </head>
@@ -1476,191 +1662,329 @@
         </div>
       </section>
 
-      <!-- ESCENA 4: ESTUDIO DE PÓSTERS & COLLAGE (VIEWPORT DIVIDIDO SIN SCROLL CIEGO) -->
+      <!-- ESCENA 4: ESTUDIO DE PÓSTERS, CRISTAL BLUR & CARRUSELES IG -->
       <section id="view-collage" data-scene-idx="3" class="scene-view scene-right flex flex-col justify-between h-full pb-[calc(var(--safe-bottom)+70px)] pt-0.5 px-3 md:px-8 overflow-hidden">
         <div class="w-full max-w-5xl mx-auto h-full flex flex-col justify-between gap-1.5 overflow-hidden">
 
-          <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-1.5 gap-2 shrink-0">
+          <!-- Barra superior compacta -->
+          <div class="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-1.5 gap-1.5 shrink-0">
             <div class="min-w-0">
               <h2 class="font-display italic text-lg sm:text-2xl leading-none truncate">Estudio Collage</h2>
-              <p class="hidden sm:block text-[10.5px] text-ink-muted dark:text-ink-darkMuted mt-0.5 truncate">Toca una foto para ajustar zoom o ángulo; cambia estilos abajo viendo el lienzo</p>
+              <p class="hidden sm:block text-[10.5px] text-ink-muted dark:text-ink-darkMuted mt-0.5 truncate">2 dedos escalan y giran fotos, sellos o texto · fondo cristal blur y carrusel IG</p>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button onclick="undoCollageAction()" title="Deshacer (Ctrl+Z)" class="frosted-glass-pill w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs font-bold active:scale-90 transition">
                 ↶
               </button>
-              <button onclick="shuffleCollageOrder()" title="Reordenar fotos" class="frosted-glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold active:scale-95 transition">
-                ↻ Orden
+              <button onclick="shuffleCollageOrder()" title="Mezclar fotos" class="frosted-glass-pill px-2 py-1 rounded-full text-[10.5px] font-semibold active:scale-95 transition">
+                ↻ Mezclar
               </button>
-              <button onclick="toggleCollageAspect()" id="collage-aspect-btn" class="frosted-glass-pill px-2.5 py-1 rounded-full text-[11px] font-semibold">
-                3:4 Post
+              <button onclick="toggleCollageAspect()" id="collage-aspect-btn" class="frosted-glass-pill px-2 py-1 rounded-full text-[10.5px] font-semibold">
+                9:16 Story
               </button>
-              <button onclick="openCollagePhotoPicker()" class="px-2.5 py-1 rounded-full bg-gold text-black text-[11px] font-bold active:scale-95">
+              <button onclick="openCarouselStudioModal()" class="px-2 py-1 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-white/15 dark:text-gold-light border border-gold/40 text-[10.5px] font-bold active:scale-95 transition">
+                ⧉ Carrusel IG
+              </button>
+              <button onclick="openCollagePhotoPicker()" class="px-2.5 py-1 rounded-full bg-gold text-black text-[10.5px] font-bold active:scale-95 shadow-sm">
                 + Fotos (<span id="collage-count-pill">4</span>/9)
               </button>
             </div>
           </div>
 
+          <!-- Lienzo + Panel de herramientas visual -->
           <div class="flex-1 min-h-0 w-full flex flex-col md:grid md:grid-cols-12 gap-2 items-center justify-center overflow-hidden">
 
+            <!-- Lienzo principal -->
             <div class="w-full flex-1 min-h-0 md:col-span-6 md:h-full flex items-center justify-center overflow-hidden">
-              <div id="collage-stage" class="relative h-full max-h-[420px] sm:max-h-[450px] md:max-h-[490px] w-auto aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border border-black/15 dark:border-white/15 bg-[#EFECE6] collage-paper-grain transition-all duration-300">
-                <div id="collage-layers" class="absolute inset-0"></div>
-                <div id="collage-stickers-layer" class="absolute inset-0 pointer-events-none"></div>
+              <div id="collage-stage" onpointerdown="handleCollageStageBackgroundTap(event)" class="relative h-full max-h-[430px] sm:max-h-[460px] md:max-h-[500px] w-auto aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl border border-black/15 dark:border-white/15 bg-[#F4EFE6] collage-paper-grain transition-colors duration-300">
 
-                <div id="collage-text-overlay" onpointerdown="dragCollageText(event)" title="Arrastra el texto libremente" style="left:6%; top:81%;" class="absolute z-30 pointer-events-auto cursor-grab active:cursor-grabbing select-none max-w-[88%]">
+                <!-- Capa de Fondo Fotográfico + Cristal Blur -->
+                <div id="collage-bg-photo-wrap" class="hidden absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                  <img id="collage-bg-photo-img" src="" alt="" class="w-full h-full object-cover scale-115 will-change-transform" style="filter: blur(18px);" />
+                  <div id="collage-bg-tint-layer" class="absolute inset-0 transition-opacity duration-200" style="background-color:#F4EFE6; opacity:0.46;"></div>
+                </div>
+
+                <!-- Guías magnéticas al arrastrar texto -->
+                <div id="collage-snap-v" class="hidden absolute inset-y-0 left-1/2 w-[1px] bg-gold/75 z-35 pointer-events-none"></div>
+                <div id="collage-snap-h" class="hidden absolute inset-x-0 top-1/2 h-[1px] bg-gold/75 z-35 pointer-events-none"></div>
+
+                <!-- Capas de fotografías -->
+                <div id="collage-layers" class="absolute inset-0 z-[1]"></div>
+
+                <!-- Sellos y cintas -->
+                <div id="collage-stickers-layer" class="absolute inset-0 z-[20] pointer-events-none"></div>
+
+                <!-- Bloque tipográfico interactivo (1 dedo mueve, 2 dedos escalan/giran) -->
+                <div id="collage-text-overlay" onpointerdown="startTextGesture(event)" title="1 dedo mueve · 2 dedos escalan y giran" style="left:50%; top:83%; transform:translateX(-50%); text-align:center; z-index:30;" class="absolute pointer-events-auto cursor-grab active:cursor-grabbing select-none max-w-[90%] px-2 py-1 rounded-lg transition-shadow text-hl-none">
                   <div id="collage-headline-render" class="font-display italic font-bold text-2xl tracking-tight leading-none text-[#1F1C18]">
                     Dafne & Alan
                   </div>
                   <div id="collage-subline-render" class="font-sans text-[9.5px] uppercase tracking-[0.26em] mt-1 text-[#1F1C18]/80">
-                    OAXACA · NUESTRA BODA
+                    07 · XI · OAXACA
                   </div>
                 </div>
 
-                <div class="absolute top-2.5 right-2.5 z-30 opacity-65 pointer-events-none">
+                <div id="collage-corner-star" class="absolute top-2.5 right-2.5 z-30 opacity-65 pointer-events-none">
                   <svg class="w-4 h-4 text-current"><use href="#astro-star"/></svg>
                 </div>
               </div>
             </div>
 
-            <div class="w-full md:col-span-6 frosted-glass-pill rounded-2xl p-2 sm:p-3 flex flex-col gap-1.5 text-xs shrink-0 md:max-h-full md:overflow-y-auto">
+            <!-- Dock de herramientas visual -->
+            <div class="w-full md:col-span-6 frosted-glass-pill rounded-2xl p-2 sm:p-3 flex flex-col gap-2 text-xs shrink-0 md:max-h-full md:overflow-y-auto">
 
-              <div class="grid grid-cols-5 gap-1 p-0.5 rounded-xl bg-black/5 dark:bg-white/5 text-[10.5px] font-semibold">
-                <button type="button" data-ctab="presets" onclick="switchCollageToolTab('presets')" class="collage-tool-tab collage-tab-active py-1 rounded-lg transition">Diseño</button>
-                <button type="button" data-ctab="layer" onclick="switchCollageToolTab('layer')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition">Capa <span id="active-slot-label">#1</span></button>
-                <button type="button" data-ctab="style" onclick="switchCollageToolTab('style')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition">Papel</button>
-                <button type="button" data-ctab="text" onclick="switchCollageToolTab('text')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition">Texto</button>
-                <button type="button" data-ctab="export" onclick="switchCollageToolTab('export')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition text-gold-deep dark:text-gold-light">Guardar</button>
+              <!-- Pestañas -->
+              <div class="grid grid-cols-6 gap-1 p-0.5 rounded-xl bg-black/5 dark:bg-white/5 text-[10px] font-semibold">
+                <button type="button" data-ctab="presets" onclick="switchCollageToolTab('presets')" class="collage-tool-tab collage-tab-active py-1 rounded-lg transition flex flex-col items-center leading-tight">
+                  <span>✦</span><span>Diseños</span>
+                </button>
+                <button type="button" data-ctab="layer" onclick="switchCollageToolTab('layer')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight">
+                  <span>⬚</span><span>Capa <b id="active-slot-label">#1</b></span>
+                </button>
+                <button type="button" data-ctab="style" onclick="switchCollageToolTab('style')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight">
+                  <span>◈</span><span>Fondo/Sello</span>
+                </button>
+                <button type="button" data-ctab="text" onclick="switchCollageToolTab('text')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight">
+                  <span>Aa</span><span>Texto</span>
+                </button>
+                <button type="button" data-ctab="animate" onclick="switchCollageToolTab('animate')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight">
+                  <span>▶</span><span>Animar</span>
+                </button>
+                <button type="button" data-ctab="export" onclick="switchCollageToolTab('export')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight text-gold-deep dark:text-gold-light">
+                  <span>↓</span><span>Guardar</span>
+                </button>
               </div>
 
-              <!-- TAB 1: DISEÑO Y PROPORCIÓN -->
+              <!-- TAB 1: DISEÑOS CURADOS -->
               <div id="collage-panel-presets" class="collage-tool-panel flex flex-col gap-1.5">
                 <div class="grid grid-cols-3 gap-1.5">
-                  <button onclick="setCollagePreset('editorial')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-display italic text-[11px] font-semibold text-left hover:border-gold transition">Editorial Suizo</button>
-                  <button onclick="setCollagePreset('gallery')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-serif text-[11px] font-semibold text-left hover:border-gold transition">Galería Museo</button>
-                  <button onclick="setCollagePreset('bento')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-brutal text-[10px] font-bold text-left hover:border-gold transition">Mosaico Bento</button>
-                  <button onclick="setCollagePreset('velooro')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-display text-[11px] font-semibold text-left hover:border-gold transition">Portada Hero</button>
-                  <button onclick="setCollagePreset('wabisabi')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-serif italic text-[11px] font-semibold text-left hover:border-gold transition">Wabi-Sabi</button>
-                  <button onclick="setCollagePreset('contact')" class="py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 font-mono text-[10.5px] text-left hover:border-gold transition">Contacto 35mm</button>
+                  <button onclick="setCollagePreset('vogue')" data-cpreset="vogue" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
+                    <div class="font-bodoni italic text-[11.5px] font-bold leading-tight">Portada Vogue</div>
+                    <div class="text-[9px] opacity-65">Hero + grilla editorial</div>
+                  </button>
+                  <button onclick="setCollagePreset('carta')" data-cpreset="carta" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-gold text-left hover:border-gold transition">
+                    <div class="font-display italic text-[11.5px] font-bold leading-tight">Carta de Amor</div>
+                    <div class="text-[9px] opacity-65">Washi + papel algodón</div>
+                  </button>
+                  <button onclick="setCollagePreset('gala')" data-cpreset="gala" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
+                    <div class="font-cinzel text-[10.5px] font-bold leading-tight">Noche de Gala</div>
+                    <div class="text-[9px] opacity-65">Obsidiana + filo oro</div>
+                  </button>
+                  <button onclick="setCollagePreset('museo')" data-cpreset="museo" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
+                    <div class="font-instrument italic text-[12px] font-bold leading-tight">Galería Museo</div>
+                    <div class="text-[9px] opacity-65">Paspartú amplio</div>
+                  </button>
+                  <button onclick="setCollagePreset('rollo35')" data-cpreset="rollo35" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
+                    <div class="font-dmmono text-[10.5px] font-bold leading-tight">Rollo 35mm</div>
+                    <div class="text-[9px] opacity-65">Hoja de contacto</div>
+                  </button>
+                  <button onclick="setCollagePreset('postal')" data-cpreset="postal" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
+                    <div class="font-italiana text-[11.5px] font-bold leading-tight">Cristal Blur</div>
+                    <div class="text-[9px] opacity-65">Foto desenfocada + sello</div>
+                  </button>
                 </div>
-                <div class="grid grid-cols-2 gap-2.5 items-center">
-                  <label class="flex items-center gap-1.5 text-[10.5px]">
+                <div class="grid grid-cols-2 gap-2.5 items-center pt-0.5">
+                  <label class="flex items-center gap-1.5 text-[10px]">
                     <span class="opacity-70 shrink-0">Margen:</span>
                     <input id="collage-margin-slider" type="range" min="2" max="12" step="1" value="5" oninput="updateCollageSpacing()" class="flex-1 accent-[#9E7B41]" />
                   </label>
-                  <label class="flex items-center gap-1.5 text-[10.5px]">
+                  <label class="flex items-center gap-1.5 text-[10px]">
                     <span class="opacity-70 shrink-0">Espacio:</span>
                     <input id="collage-gutter-slider" type="range" min="0" max="6" step="0.5" value="2" oninput="updateCollageSpacing()" class="flex-1 accent-[#9E7B41]" />
                   </label>
                 </div>
               </div>
 
-              <!-- TAB 2: CAPA / FOTO O ELEMENTO SELECCIONADO -->
+              <!-- TAB 2: CAPA (FOTO + MARCO O SELLO SELECCIONADO) -->
               <div id="collage-panel-layer" class="collage-tool-panel hidden flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-1.5">
-                  <span id="collage-layer-hint" class="text-[10.5px] opacity-80 truncate">Editando foto · toca foto o adorno en el lienzo</span>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button onclick="bringActiveLayerOrStickerFront()" class="px-2.5 py-1 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-semibold text-[10.5px]">Al frente</button>
-                    <button onclick="deleteActiveLayerOrSticker()" class="px-2.5 py-1 rounded-full bg-rose-600/15 text-rose-700 dark:text-rose-400 font-semibold text-[10.5px]">Quitar</button>
+                  <span id="collage-layer-hint" class="text-[10.5px] font-medium opacity-85 truncate">Foto #1 · 2 dedos escalan y giran</span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" id="sticker-variant-cycle-btn" onclick="cycleActiveStickerVariant()" class="hidden px-2.5 py-1 rounded-full bg-gold text-black font-bold text-[10px]">↻ Variante</button>
+                    <button type="button" id="slot-reset-btn" onclick="resetActiveSlotTransform()" class="px-2 py-1 rounded-full bg-black/5 dark:bg-white/10 font-semibold text-[10px]">Centrar</button>
+                    <button type="button" onclick="bringActiveLayerOrStickerFront()" class="px-2 py-1 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-semibold text-[10px]">Al frente</button>
+                    <button type="button" onclick="deleteActiveLayerOrSticker()" class="px-2 py-1 rounded-full bg-rose-600/15 text-rose-700 dark:text-rose-400 font-semibold text-[10px]">Quitar</button>
                   </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3 items-center">
-                  <label class="flex items-center gap-1.5 text-[11px]">
-                    <span class="opacity-70">Tamaño:</span>
-                    <input id="slot-scale-slider" type="range" min="0.5" max="2.5" step="0.05" value="1" oninput="setActiveLayerOrStickerScale(this.value)" class="flex-1 accent-[#9E7B41]" />
+                <div id="slot-gesture-mode-row" class="flex items-center justify-between gap-1.5">
+                  <span class="text-[10px] opacity-70 shrink-0">1 dedo:</span>
+                  <div class="grid grid-cols-2 gap-1 p-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[10px] font-semibold flex-1 max-w-[235px]">
+                    <button type="button" id="mode-move-card-btn" onclick="setSlotGestureMode('card')" class="py-0.5 px-2 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-gold dark:text-black transition">Mover tarjeta</button>
+                    <button type="button" id="mode-pan-photo-btn" onclick="setSlotGestureMode('pan')" class="py-0.5 px-2 rounded-full opacity-75 transition">Encuadrar foto</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 items-center">
+                  <label id="card-scale-wrap" class="flex flex-col text-[9.5px]">
+                    <span class="opacity-70">Marco + Foto</span>
+                    <input id="card-scale-slider" type="range" min="0.5" max="1.8" step="0.05" value="1" oninput="setActiveCardScale(this.value)" class="w-full accent-[#9E7B41]" />
                   </label>
-                  <label class="flex items-center gap-1.5 text-[11px]">
-                    <span class="opacity-70">Ángulo:</span>
-                    <input id="slot-rot-slider" type="range" min="-45" max="45" step="1" value="0" oninput="setActiveLayerOrStickerRot(this.value)" class="flex-1 accent-[#9E7B41]" />
+                  <label class="flex flex-col text-[9.5px]">
+                    <span id="slot-scale-label" class="opacity-70">Zoom interno</span>
+                    <input id="slot-scale-slider" type="range" min="0.4" max="3.0" step="0.05" value="1" oninput="setActiveLayerOrStickerScale(this.value)" class="w-full accent-[#9E7B41]" />
+                  </label>
+                  <label class="flex flex-col text-[9.5px]">
+                    <span class="opacity-70">Ángulo</span>
+                    <input id="slot-rot-slider" type="range" min="-90" max="90" step="1" value="0" oninput="setActiveLayerOrStickerRot(this.value)" class="w-full accent-[#9E7B41]" />
                   </label>
                 </div>
               </div>
 
-              <!-- TAB 3: PAPEL, MARCO Y DETALLES -->
+              <!-- TAB 3: FONDOS (PAPEL + CRISTAL BLUR CON FOTO), MARCOS Y SELLOS -->
               <div id="collage-panel-style" class="collage-tool-panel hidden flex flex-col gap-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="text-[10px] opacity-65">Papel:</span>
-                    <button onclick="setCollageMaterial('#EFECE6', '#1F1C18')" class="w-5 h-5 rounded-full bg-[#EFECE6] border border-black/30" title="Algodón"></button>
-                    <button onclick="setCollageMaterial('#D8C3A5', '#231C14')" class="w-5 h-5 rounded-full bg-[#D8C3A5] border border-black/30" title="Kraft"></button>
-                    <button onclick="setCollageMaterial('#141312', '#F5EFE6')" class="w-5 h-5 rounded-full bg-[#141312] border border-white/35" title="Cuarto Oscuro"></button>
-                    <button onclick="setCollageMaterial('#C9B9A6', '#1F1C18')" class="w-5 h-5 rounded-full bg-[#C9B9A6] border border-black/30" title="Cantera"></button>
-                    <button onclick="setCollageMaterial('#E6D5D2', '#2B1D1B')" class="w-5 h-5 rounded-full bg-[#E6D5D2] border border-black/30" title="Lino Rosa"></button>
-                    <button onclick="setCollageMaterial('#2B332C', '#F2ECE1')" class="w-5 h-5 rounded-full bg-[#2B332C] border border-white/30" title="Verde Oaxaca"></button>
-                  </div>
-                  <div class="flex items-center gap-1">
-                    <button onclick="addCollageSticker('washi')" class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px]">+ Washi</button>
-                    <button onclick="addCollageSticker('star')" class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/30 text-[10px]">+ Estrella</button>
-                    <button onclick="addCollageSticker('stamp')" class="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[10px]">+ 35mm</button>
-                  </div>
+                <!-- Papeles y tonos de cristal -->
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  <span class="text-[10px] opacity-65 shrink-0">Tono:</span>
+                  <button onclick="setCollageMaterial('#F4EFE6', '#1F1C18')" data-cpaper="#F4EFE6" class="collage-paper-btn w-5 h-5 rounded-full bg-[#F4EFE6] border border-black/30 shrink-0" title="Algodón Marfil"></button>
+                  <button onclick="setCollageMaterial('#E5DCCB', '#231C14')" data-cpaper="#E5DCCB" class="collage-paper-btn w-5 h-5 rounded-full bg-[#E5DCCB] border border-black/30 shrink-0" title="Lino Crudo"></button>
+                  <button onclick="setCollageMaterial('#DEC2B8', '#2B1916')" data-cpaper="#DEC2B8" class="collage-paper-btn w-5 h-5 rounded-full bg-[#DEC2B8] border border-black/30 shrink-0" title="Terracota Suave"></button>
+                  <button onclick="setCollageMaterial('#CBD4C8', '#1C261E')" data-cpaper="#CBD4C8" class="collage-paper-btn w-5 h-5 rounded-full bg-[#CBD4C8] border border-black/30 shrink-0" title="Salvia Botánica"></button>
+                  <button onclick="setCollageMaterial('#141312', '#F5EFE6')" data-cpaper="#141312" class="collage-paper-btn w-5 h-5 rounded-full bg-[#141312] border border-white/35 shrink-0" title="Obsidiana"></button>
+                  <button onclick="setCollageMaterial('#1D2922', '#EFE8D8')" data-cpaper="#1D2922" class="collage-paper-btn w-5 h-5 rounded-full bg-[#1D2922] border border-white/35 shrink-0" title="Noche Oaxaca"></button>
+                  <button onclick="setCollageMaterial('#331A1E', '#F4E8DF')" data-cpaper="#331A1E" class="collage-paper-btn w-5 h-5 rounded-full bg-[#331A1E] border border-white/35 shrink-0" title="Burdeos Editorial"></button>
                 </div>
+
+                <!-- Foto de fondo + Cristal Blur -->
+                <div class="flex items-center justify-between gap-1.5 bg-black/[0.04] dark:bg-white/[0.05] px-2 py-1 rounded-xl">
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="text-[9.5px] font-semibold opacity-80">Cristal:</span>
+                    <button type="button" onclick="openBgPhotoPicker()" class="px-2 py-0.5 rounded-full bg-gold/25 border border-gold/45 text-gold-deep dark:text-gold-light text-[9.5px] font-bold">
+                      + Foto fondo
+                    </button>
+                    <button type="button" id="clear-bg-photo-btn" onclick="clearCollageBgPhoto()" class="hidden px-1.5 py-0.5 rounded-full bg-rose-600/15 text-rose-700 dark:text-rose-400 text-[9.5px] font-bold">✕</button>
+                  </div>
+                  <label class="flex items-center gap-1 text-[9.5px] flex-1 min-w-0">
+                    <span class="opacity-65 shrink-0">Blur:</span>
+                    <input id="collage-bg-blur-slider" type="range" min="0" max="36" step="2" value="18" oninput="updateCollageBgBlurSettings()" class="flex-1 min-w-[40px] accent-[#9E7B41]" />
+                  </label>
+                  <label class="flex items-center gap-1 text-[9.5px] flex-1 min-w-0">
+                    <span class="opacity-65 shrink-0">Velo:</span>
+                    <input id="collage-bg-tint-slider" type="range" min="15" max="85" step="5" value="46" oninput="updateCollageBgBlurSettings()" class="flex-1 min-w-[40px] accent-[#9E7B41]" />
+                  </label>
+                </div>
+
+                <!-- Marcos curados -->
                 <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
                   <span class="text-[10px] opacity-65 shrink-0">Marco:</span>
-                  <button onclick="setCollageFrame('clean')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Limpio</button>
-                  <button onclick="setCollageFrame('instant')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Polaroid</button>
-                  <button onclick="setCollageFrame('washi')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Washi</button>
-                  <button onclick="setCollageFrame('film')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Film</button>
-                  <button onclick="setCollageFrame('goldline')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Oro</button>
-                  <button onclick="setCollageFrame('brutalist')" class="px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">Brutalist</button>
+                  <button onclick="setCollageFrame('clean')" data-cframe="clean" class="collage-frame-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px] shrink-0">Limpio</button>
+                  <button onclick="setCollageFrame('instant')" data-cframe="instant" class="collage-frame-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px] shrink-0">Polaroid</button>
+                  <button onclick="setCollageFrame('passepartout')" data-cframe="passepartout" class="collage-frame-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px] shrink-0">Paspartú</button>
+                  <button onclick="setCollageFrame('washi')" data-cframe="washi" class="collage-frame-btn px-2 py-0.5 rounded-full border border-gold text-[10px] shrink-0">Washi</button>
+                  <button onclick="setCollageFrame('goldline')" data-cframe="goldline" class="collage-frame-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px] shrink-0">Filo Oro</button>
+                  <button onclick="setCollageFrame('heirloom')" data-cframe="heirloom" class="collage-frame-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px] shrink-0">Reliquia</button>
+                  <button onclick="setCollageFrame('film')" data-cframe="film" class="collage-frame-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px] shrink-0">35mm</button>
+                  <button onclick="setCollageFrame('stamp')" data-cframe="stamp" class="collage-frame-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px] shrink-0">Postal</button>
+                </div>
+
+                <!-- Sellos y variantes -->
+                <div class="flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="text-[10px] opacity-65">Sellos:</span>
+                    <button onclick="addOrCycleSticker('washi')" class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-[10px] font-medium shrink-0">+ Washi</button>
+                    <button onclick="addOrCycleSticker('star')" class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-[10px] font-medium shrink-0">+ Estrella</button>
+                    <button onclick="addOrCycleSticker('stamp')" class="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 border border-black/15 dark:border-white/15 text-[10px] font-medium shrink-0">+ 35mm</button>
+                    <button onclick="addOrCycleSticker('seal')" class="px-2 py-0.5 rounded-full bg-rose-800/15 border border-rose-700/35 text-[10px] font-medium shrink-0">+ Sello</button>
+                  </div>
+                  <button type="button" id="style-cycle-variant-btn" onclick="cycleActiveStickerVariant()" class="hidden px-2 py-0.5 rounded-full bg-gold text-black text-[10px] font-bold shrink-0">↻ Variante</button>
                 </div>
               </div>
 
-              <!-- TAB 4: TEXTO, COLOR Y POSICIÓN -->
+              <!-- TAB 4: TEXTO, ETIQUETAS Y COLISIÓN CON FOTOS -->
               <div id="collage-panel-text" class="collage-tool-panel hidden flex flex-col gap-1.5">
                 <div class="grid grid-cols-2 gap-1.5">
-                  <input id="collage-input-title" type="text" value="Dafne & Alan" oninput="updateCollageText()" placeholder="Título del póster" class="px-2.5 py-1 rounded-xl bg-white/60 dark:bg-black/30 border border-black/15 dark:border-white/10 text-xs focus:outline-none" />
-                  <input id="collage-input-sub" type="text" value="OAXACA · NUESTRA BODA" oninput="updateCollageText()" placeholder="Subtítulo o fecha" class="px-2.5 py-1 rounded-xl bg-white/60 dark:bg-black/30 border border-black/15 dark:border-white/10 text-xs focus:outline-none" />
+                  <input id="collage-input-title" type="text" value="Dafne & Alan" oninput="updateCollageText()" placeholder="Título principal" class="px-2.5 py-1 rounded-xl bg-white/60 dark:bg-black/30 border border-black/15 dark:border-white/10 text-xs focus:outline-none" />
+                  <input id="collage-input-sub" type="text" value="07 · XI · OAXACA" oninput="updateCollageText()" placeholder="Subtítulo o fecha" class="px-2.5 py-1 rounded-xl bg-white/60 dark:bg-black/30 border border-black/15 dark:border-white/10 text-xs focus:outline-none" />
                 </div>
 
-                <div class="flex items-center justify-between gap-2">
+                <!-- Tipo de etiqueta / resaltado -->
+                <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                  <span class="text-[9.5px] opacity-65 shrink-0">Etiqueta:</span>
+                  <button type="button" data-thl="none" onclick="setCollageTextHighlight('none')" class="collage-thl-btn collage-pill-active px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px] shrink-0">Sin fondo</button>
+                  <button type="button" data-thl="frosted" onclick="setCollageTextHighlight('frosted')" class="collage-thl-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px] shrink-0">Cristal Blur</button>
+                  <button type="button" data-thl="paper" onclick="setCollageTextHighlight('paper')" class="collage-thl-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px] shrink-0">Papel</button>
+                  <button type="button" data-thl="tape" onclick="setCollageTextHighlight('tape')" class="collage-thl-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px] shrink-0">Cinta Washi</button>
+                  <button type="button" data-thl="editorial" onclick="setCollageTextHighlight('editorial')" class="collage-thl-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px] shrink-0">Pleca Revista</button>
+                  <button type="button" data-thl="outline" onclick="setCollageTextHighlight('outline')" class="collage-thl-btn px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px] shrink-0">Halo Foto</button>
+                </div>
+
+                <!-- Tinta + Interacción con fotos -->
+                <div class="flex items-center justify-between gap-1 flex-wrap">
                   <div class="flex items-center gap-1">
-                    <span class="text-[10px] opacity-65">Tinta:</span>
+                    <span class="text-[9.5px] opacity-65">Tinta:</span>
                     <button type="button" onclick="setCollageTextColor('#1F1C18')" class="w-4 h-4 rounded-full bg-[#1F1C18] border border-white/40" title="Carbón"></button>
                     <button type="button" onclick="setCollageTextColor('#FAF6EE')" class="w-4 h-4 rounded-full bg-[#FAF6EE] border border-black/35" title="Marfil"></button>
                     <button type="button" onclick="setCollageTextColor('#C6A468')" class="w-4 h-4 rounded-full bg-[#C6A468] border border-black/25" title="Oro"></button>
-                    <button type="button" onclick="setCollageTextColor('#A64B35')" class="w-4 h-4 rounded-full bg-[#A64B35] border border-black/25" title="Terracota"></button>
-                    <button type="button" onclick="setCollageTextColor('#243B2E')" class="w-4 h-4 rounded-full bg-[#243B2E] border border-white/30" title="Verde Oaxaca"></button>
-                    <input id="collage-text-color-picker" type="color" value="#1F1C18" oninput="setCollageTextColor(this.value)" title="Color personalizado" class="w-5 h-5 rounded-full border-0 bg-transparent cursor-pointer p-0" />
+                    <button type="button" onclick="setCollageTextColor('#9B3D2E')" class="w-4 h-4 rounded-full bg-[#9B3D2E] border border-black/25" title="Terracota"></button>
+                    <input id="collage-text-color-picker" type="color" value="#1F1C18" oninput="setCollageTextColor(this.value)" title="Color libre" class="w-5 h-5 rounded-full border-0 bg-transparent cursor-pointer p-0" />
                   </div>
 
                   <div class="flex items-center gap-1">
-                    <span class="text-[10px] opacity-65">Pos:</span>
-                    <button type="button" onclick="setCollageTextPresetPos('top')" class="px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px]">Arriba</button>
-                    <button type="button" onclick="setCollageTextPresetPos('center')" class="px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px]">Centro</button>
-                    <button type="button" onclick="setCollageTextPresetPos('bottom')" class="px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[10px]">Abajo</button>
+                    <button type="button" id="collage-text-layer-btn" onclick="toggleCollageTextLayerOrder()" class="px-2 py-0.5 rounded-full border border-gold/45 bg-gold/15 text-gold-deep dark:text-gold-light text-[9.5px] font-semibold" title="Alternar texto encima o detrás de fotos">Capa: Encima</button>
+                    <button type="button" onclick="autoMakeSpaceForText()" class="px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px]" title="Reacomodar fotos para no chocar con el texto">Auto-espacio</button>
+                    <button type="button" onclick="setCollageTextPresetPos('top')" class="px-1.5 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px]">↑</button>
+                    <button type="button" onclick="setCollageTextPresetPos('bottom')" class="px-1.5 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[9.5px]">↓</button>
                   </div>
                 </div>
 
                 <div class="flex items-center gap-2">
-                  <select id="collage-font-select" onchange="setCollageFont(this.value)" class="px-2 py-1 rounded-xl bg-black/5 dark:bg-white/10 border border-black/15 dark:border-white/15 text-[10.5px] shrink-0">
-                    <option value="display">Playfair</option>
+                  <select id="collage-font-select" onchange="setCollageFont(this.value)" class="px-2 py-1 rounded-xl bg-black/5 dark:bg-white/10 border border-black/15 dark:border-white/15 text-[10.5px] shrink-0 max-w-[125px]">
+                    <option value="display">Playfair Italic</option>
+                    <option value="bodoni">Bodoni Vogue</option>
+                    <option value="italiana">Italiana Fina</option>
+                    <option value="instrument">Instrument Serif</option>
+                    <option value="cinzel">Cinzel Clásica</option>
                     <option value="serif">Cormorant</option>
-                    <option value="brutal">Syne</option>
-                    <option value="hand">Manuscrita</option>
-                    <option value="mono">35mm</option>
+                    <option value="lora">Lora Editorial</option>
+                    <option value="grotesk">Space Grotesk</option>
+                    <option value="bebas">Bebas Póster</option>
+                    <option value="brutal">Syne Display</option>
+                    <option value="hand">Caveat Carta</option>
+                    <option value="aurore">La Belle Aurore</option>
+                    <option value="mono">Courier 35mm</option>
+                    <option value="dmmono">DM Mono</option>
                   </select>
-                  <label class="flex items-center gap-1 text-[10.5px] flex-1">
+                  <label class="flex items-center gap-1 text-[10px] flex-1">
                     <span class="opacity-65">Tam:</span>
-                    <input id="collage-text-size" type="range" min="16" max="42" step="1" value="24" oninput="updateCollageText()" class="flex-1 accent-[#9E7B41]" />
+                    <input id="collage-text-size" type="range" min="14" max="54" step="1" value="24" oninput="updateCollageText()" class="flex-1 accent-[#9E7B41]" />
                   </label>
-                  <label class="flex items-center gap-1 text-[10.5px] flex-1">
+                  <label class="flex items-center gap-1 text-[10px] flex-1">
                     <span class="opacity-65">Giro:</span>
-                    <input id="collage-text-rot" type="range" min="-20" max="20" step="1" value="0" oninput="updateCollageText()" class="flex-1 accent-[#9E7B41]" />
+                    <input id="collage-text-rot" type="range" min="-45" max="45" step="1" value="0" oninput="updateCollageText()" class="flex-1 accent-[#9E7B41]" />
                   </label>
                 </div>
               </div>
 
-              <!-- TAB 5: GUARDAR Y COMPARTIR -->
-              <div id="collage-panel-export" class="collage-tool-panel hidden flex flex-col gap-2">
-                <p class="text-[10.5px] opacity-75">Exporta en alta definición listo para imprimir o publicar:</p>
-                <div class="grid grid-cols-3 gap-1.5">
-                  <button onclick="exportCollageHighRes('post', false)" class="py-2 px-2 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-white dark:text-black font-bold text-[11px] active:scale-[0.98] transition">
-                    ↓ Post 3:4
+              <!-- TAB 5: ANIMAR COLLAGE -->
+              <div id="collage-panel-animate" class="collage-tool-panel hidden flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] opacity-75">Movimiento cinematográfico en bucle (4s):</span>
+                  <button type="button" id="collage-anim-play-btn" onclick="toggleCollageAnimationPreview()" class="px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-bold text-[10px]">⏸ Pausar vista</button>
+                </div>
+                <div class="grid grid-cols-5 gap-1">
+                  <button type="button" onclick="setCollageAnimation('none')" data-canim="none" class="collage-anim-btn py-1.5 px-1 rounded-xl border border-black/15 dark:border-white/15 text-[9.5px] font-semibold text-center">Fijo</button>
+                  <button type="button" onclick="setCollageAnimation('breathe')" data-canim="breathe" class="collage-anim-btn collage-pill-active py-1.5 px-1 rounded-xl border border-gold text-[9.5px] font-semibold text-center">Respirar</button>
+                  <button type="button" onclick="setCollageAnimation('cascade')" data-canim="cascade" class="collage-anim-btn py-1.5 px-1 rounded-xl border border-black/15 dark:border-white/15 text-[9.5px] font-semibold text-center">Cascada</button>
+                  <button type="button" onclick="setCollageAnimation('film35')" data-canim="film35" class="collage-anim-btn py-1.5 px-1 rounded-xl border border-black/15 dark:border-white/15 text-[9.5px] font-semibold text-center">35mm</button>
+                  <button type="button" onclick="setCollageAnimation('drift')" data-canim="drift" class="collage-anim-btn py-1.5 px-1 rounded-xl border border-black/15 dark:border-white/15 text-[9.5px] font-semibold text-center">Postal</button>
+                </div>
+              </div>
+
+              <!-- TAB 6: GUARDAR FOTO, CARRUSEL IG O VIDEO -->
+              <div id="collage-panel-export" class="collage-tool-panel hidden flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-[10px] opacity-75">Exporta lámina HD, carrusel IG o video:</p>
+                  <button type="button" id="collage-last-preview-btn" onclick="openLastExportPreview()" class="hidden px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-semibold text-[10px] shrink-0">Ver último ↗</button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button onclick="exportCollageHighRes('story', false)" class="py-1.5 px-2 rounded-full bg-gold text-black font-bold text-[10.5px] active:scale-[0.98] transition">
+                    ↓ Foto 9:16 Story
                   </button>
-                  <button onclick="exportCollageHighRes('story', false)" class="py-2 px-2 rounded-full bg-gold text-black font-bold text-[11px] active:scale-[0.98] transition">
-                    ↓ Story 9:16
+                  <button onclick="openCarouselStudioModal()" class="py-1.5 px-2 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-white dark:text-black font-bold text-[10.5px] active:scale-[0.98] transition">
+                    ⧉ Carrusel IG (4:5)
                   </button>
-                  <button onclick="exportCollageHighRes(state.collageAspect, true)" class="py-2 px-2 rounded-full bg-emerald-800/90 text-white font-bold text-[11px] flex items-center justify-center gap-1 active:scale-[0.98] transition">
+                  <button id="collage-export-video-btn" onclick="exportCollageVideo()" class="py-1.5 px-2 rounded-full bg-amber-900/90 text-[#FAF6EE] border border-gold/40 font-bold text-[10.5px] active:scale-[0.98] transition">
+                    🎬 Exportar Video
+                  </button>
+                  <button onclick="exportCollageHighRes(state.collageAspect, true)" class="py-1.5 px-2 rounded-full bg-emerald-800/90 text-white font-bold text-[10.5px] flex items-center justify-center gap-1 active:scale-[0.98] transition">
                     <svg class="w-3.5 h-3.5"><use href="#ico-share"/></svg>
                     <span>Compartir</span>
                   </button>
@@ -1673,6 +1997,40 @@
         </div>
       </section>
 
+      <!-- MODAL GENERADOR DE CARRUSELES PARA INSTAGRAM -->
+      <div id="collage-carousel-modal" class="hidden fixed inset-0 z-[60] bg-black/82 backdrop-blur-xl flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closeModal('collage-carousel-modal')">
+        <div class="w-full max-w-lg rounded-3xl bg-[#EFECE6] dark:bg-[#181614] text-ink-light dark:text-ink-dark p-4 sm:p-5 shadow-2xl border border-gold/40 flex flex-col gap-3 max-h-[92dvh]">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[9px] uppercase tracking-[0.28em] text-gold-deep dark:text-gold-light font-bold block">Instagram · 1080 × 1350 px (4:5)</span>
+              <h3 class="font-display italic text-2xl leading-none mt-0.5">Carrusel Editorial</h3>
+            </div>
+            <button type="button" onclick="closeModal('collage-carousel-modal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-xs font-bold">✕</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 text-[11px] bg-black/[0.04] dark:bg-white/[0.05] px-3 py-1.5 rounded-2xl">
+            <span>Láminas generadas: <b id="carousel-slide-count-label">4 slides</b></span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="adjustCarouselSlideCount(-1)" class="w-6 h-6 rounded-full bg-black/10 dark:bg-white/15 font-bold">−</button>
+              <button type="button" onclick="adjustCarouselSlideCount(1)" class="w-6 h-6 rounded-full bg-black/10 dark:bg-white/15 font-bold">+</button>
+            </div>
+          </div>
+
+          <!-- Tira horizontal de láminas generadas -->
+          <div id="carousel-slides-strip" class="flex items-center gap-3 overflow-x-auto pb-2 pt-1 px-1 snap-x snap-mandatory">
+            <p class="text-xs opacity-70 py-10 text-center w-full">Generando secuencia...</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" id="carousel-dl-all-btn" onclick="downloadAllCarouselSlides()" class="py-2.5 px-3 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-white dark:text-black font-bold text-xs active:scale-95 transition">
+              ↓ Descargar Todas
+            </button>
+            <button type="button" id="carousel-share-all-btn" onclick="shareAllCarouselSlides()" class="py-2.5 px-3 rounded-full bg-gold text-black font-bold text-xs active:scale-95 transition">
+              Compartir Carrusel
+            </button>
+          </div>
+        </div>
+      </div>
     </main>
 
     <nav class="fixed bottom-0 inset-x-0 z-40 px-3 pb-[calc(var(--safe-bottom)+8px)] pt-2 pointer-events-none">
@@ -1873,53 +2231,27 @@
     </div>
   </div>
 
-  <div id="user-identity-modal" class="hidden fixed inset-0 z-[55] bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-[#E8DFD0]/95 dark:bg-paper-darkCard/95 backdrop-blur-2xl p-6 text-center shadow-2xl border border-gold/40 flex flex-col gap-3.5">
-      <svg class="w-7 h-7 text-gold mx-auto"><use href="#astro-star"/></svg>
-      <div>
-        <h3 class="font-display italic text-2xl">¿Quién está eligiendo?</h3>
-        <p class="text-xs opacity-75 mt-1">Así sabrás exactamente de quién es cada favorita en el archivo.</p>
+  <div id="collage-export-modal" class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-xl flex items-center justify-center p-4" onclick="if(event.target===this) closeModal('collage-export-modal')">
+    <div class="w-full max-w-sm rounded-3xl bg-[#EFECE6] dark:bg-[#191816] text-ink-light dark:text-ink-dark p-4 shadow-2xl border border-gold/40 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-display italic text-xl leading-none">Póster Listo en HD</h3>
+          <p id="collage-export-meta" class="text-[10.5px] opacity-70 mt-1">1500 × 2000 px · Alta Resolución</p>
+        </div>
+        <button type="button" onclick="closeModal('collage-export-modal')" class="w-7 h-7 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-xs font-bold">✕</button>
       </div>
+      <div class="w-full max-h-[58dvh] rounded-2xl overflow-hidden bg-black/10 flex items-center justify-center border border-black/10 dark:border-white/10">
+        <img id="collage-export-preview-img" src="" alt="Vista previa del póster exportado" class="max-h-[58dvh] w-auto object-contain" />
+      </div>
+      <p class="text-[10px] opacity-70 text-center">En iPhone puedes mantener presionada la imagen para guardarla directo en Fotos.</p>
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="confirmUserIdentity('Dafne')" class="py-2.5 px-3 rounded-2xl bg-gold/20 hover:bg-gold/30 border border-gold/40 font-display italic text-base font-bold text-gold-deep dark:text-gold-light active:scale-95 transition">
-          Dafne
+        <button type="button" id="collage-export-modal-dl" class="py-2.5 px-3 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-white dark:text-black font-bold text-xs active:scale-95 transition">
+          ↓ Descargar JPG
         </button>
-        <button type="button" onclick="confirmUserIdentity('Alan')" class="py-2.5 px-3 rounded-2xl bg-gold/20 hover:bg-gold/30 border border-gold/40 font-display italic text-base font-bold text-gold-deep dark:text-gold-light active:scale-95 transition">
-          Alan
-        </button>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <input id="custom-user-name-input" type="text" maxlength="32" placeholder="Otro nombre (ej. Mamá, Invitado)..." class="flex-1 px-3 py-2 rounded-xl bg-white/70 dark:bg-black/35 border border-black/15 dark:border-white/15 text-xs focus:outline-none" />
-        <button type="button" onclick="confirmUserIdentity(document.getElementById('custom-user-name-input').value)" class="px-3.5 py-2 rounded-xl bg-ink-light text-[#EFEAE0] dark:bg-gold dark:text-black text-xs font-bold active:scale-95">
-          Guardar
+        <button type="button" id="collage-export-modal-share" class="py-2.5 px-3 rounded-full bg-gold text-black font-bold text-xs active:scale-95 transition">
+          Compartir
         </button>
       </div>
-      <button type="button" onclick="closeModal('user-identity-modal')" class="text-[11px] opacity-60 hover:opacity-100">Cerrar</button>
-    </div>
-  </div>
-
-  <div id="user-identity-modal" class="hidden fixed inset-0 z-[55] bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-[#E8DFD0]/95 dark:bg-paper-darkCard/95 backdrop-blur-2xl p-6 text-center shadow-2xl border border-gold/40 flex flex-col gap-3.5">
-      <svg class="w-7 h-7 text-gold mx-auto"><use href="#astro-star"/></svg>
-      <div>
-        <h3 class="font-display italic text-2xl">¿Quién está eligiendo?</h3>
-        <p class="text-xs opacity-75 mt-1">Así sabrás exactamente de quién es cada favorita en el archivo.</p>
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="confirmUserIdentity('Dafne')" class="py-2.5 px-3 rounded-2xl bg-gold/20 hover:bg-gold/30 border border-gold/40 font-display italic text-base font-bold text-gold-deep dark:text-gold-light active:scale-95 transition">
-          Dafne
-        </button>
-        <button type="button" onclick="confirmUserIdentity('Alan')" class="py-2.5 px-3 rounded-2xl bg-gold/20 hover:bg-gold/30 border border-gold/40 font-display italic text-base font-bold text-gold-deep dark:text-gold-light active:scale-95 transition">
-          Alan
-        </button>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <input id="custom-user-name-input" type="text" maxlength="32" placeholder="Otro nombre (ej. Mamá, Invitado)..." class="flex-1 px-3 py-2 rounded-xl bg-white/70 dark:bg-black/35 border border-black/15 dark:border-white/15 text-xs focus:outline-none" />
-        <button type="button" onclick="confirmUserIdentity(document.getElementById('custom-user-name-input').value)" class="px-3.5 py-2 rounded-xl bg-ink-light text-[#EFEAE0] dark:bg-gold dark:text-black text-xs font-bold active:scale-95">
-          Guardar
-        </button>
-      </div>
-      <button type="button" onclick="closeModal('user-identity-modal')" class="text-[11px] opacity-60 hover:opacity-100">Cerrar</button>
     </div>
   </div>
 
@@ -3320,19 +3652,185 @@
     }
 
     // =========================================================================
-    // ESTUDIO PÓSTER & COLLAGE
     // =========================================================================
+        // =========================================================================
+    // ESTUDIO PÓSTER & COLLAGE (CURADO + 2 DEDOS TOTAL + CRISTAL BLUR + CARRUSEL)
+    // =========================================================================
+    state.collageAspect = 'story'; // Inicia en 9:16 por defecto
+    state.collagePreset = 'carta';
+    state.collageBg = '#F4EFE6';
+    state.collageInk = '#1F1C18';
+    state.collageBgPhoto = null;
+    state.collageBgBlur = 18;
+    state.collageBgTint = 0.46;
+    state.collageFrame = 'washi';
+    state.collageFont = 'display';
+    state.collageTextHighlight = 'none';
+    state.collageTextOnTop = true;
+    state.collageAnimation = 'breathe';
+    state.collageAnimPlaying = true;
+    state.activeStickerIdx = -1;
+    state.slotGestureMode = 'card';
+    state.collageTextPos = { x: 50, y: 83, align: 'center', rot: 0, size: 24 };
+    state.lastExportBlobUrl = null;
+    state.lastExportFilename = 'DafneYAlan_Poster_ElAstro.jpg';
+    state.lastExportFile = null;
+    state.lastExportIsVideo = false;
+    state.pickerTargetMode = 'collage'; // 'collage' | 'bgPhoto'
+    state.carouselDesiredSlides = 4;
+    state.carouselGeneratedSlides = [];
+
+    const STICKER_VARIANTS = {
+      washi: [
+        { id: 'crema', label: 'Washi Crema', bg: 'rgba(228, 213, 183, 0.90)', border: 'rgba(110, 95, 72, 0.45)', stripe: false },
+        { id: 'oro', label: 'Washi Oro', bg: 'rgba(208, 173, 108, 0.88)', border: 'rgba(125, 92, 34, 0.5)', stripe: false },
+        { id: 'salvia', label: 'Washi Salvia', bg: 'rgba(184, 198, 180, 0.90)', border: 'rgba(72, 92, 68, 0.45)', stripe: false },
+        { id: 'terracota', label: 'Washi Terracota', bg: 'rgba(206, 152, 136, 0.90)', border: 'rgba(128, 68, 54, 0.45)', stripe: false },
+        { id: 'lino', label: 'Washi Lino Rayado', bg: 'rgba(238, 231, 218, 0.92)', border: 'rgba(95, 84, 68, 0.45)', stripe: true }
+      ],
+      star: [
+        { id: 'oro', label: 'Estrella Oro', color: '#9E7B41', double: false },
+        { id: 'tinta', label: 'Estrella Tinta', color: '#1F1C18', double: false },
+        { id: 'marfil', label: 'Estrella Marfil', color: '#FAF6EE', double: false },
+        { id: 'doble', label: 'Constelación Doble', color: '#C6A468', double: true }
+      ],
+      stamp: [
+        { id: 'portra', label: '35MM · KODAK PORTRA 400' },
+        { id: 'hp5', label: '35MM · ILFORD HP5 PLUS' },
+        { id: 'cinestill', label: '35MM · CINESTILL 800T' },
+        { id: 'super8', label: 'SUPER 8 · 24FPS OAXACA' }
+      ],
+      seal: [
+        { id: 'oaxaca', label: 'Oaxaca · 07.11.2026', style: 'paper' },
+        { id: 'archivo', label: 'Archivo Vivo · Vol. I', style: 'paper' },
+        { id: 'privada', label: 'Edición Privada · El Astro', style: 'dark' },
+        { id: 'lacre', label: '✦ D & A ✦', style: 'wax' }
+      ]
+    };
+
+    const FONT_CLASS_MAP = {
+      display: 'font-display italic font-bold',
+      bodoni: 'font-bodoni italic font-bold',
+      italiana: 'font-italiana font-normal tracking-wide',
+      instrument: 'font-instrument italic font-normal',
+      cinzel: 'font-cinzel font-semibold tracking-wider',
+      serif: 'font-serif italic font-semibold',
+      lora: 'font-lora italic font-semibold',
+      grotesk: 'font-grotesk font-bold tracking-tight',
+      bebas: 'font-bebas font-normal uppercase',
+      brutal: 'font-brutal font-extrabold uppercase tracking-tighter',
+      hand: 'font-hand font-bold',
+      aurore: 'font-aurore font-normal',
+      mono: 'font-mono font-bold tracking-wider',
+      dmmono: 'font-dmmono font-medium tracking-wider'
+    };
+
+    const CANVAS_FONT_MAP = {
+      display: (px) => `italic bold ${px}px "Playfair Display", Georgia, serif`,
+      bodoni: (px) => `italic bold ${px}px "Bodoni Moda", Georgia, serif`,
+      italiana: (px) => `400 ${Math.round(px * 1.06)}px "Italiana", Georgia, serif`,
+      instrument: (px) => `italic 400 ${Math.round(px * 1.12)}px "Instrument Serif", Georgia, serif`,
+      cinzel: (px) => `600 ${Math.round(px * 0.9)}px "Cinzel", Georgia, serif`,
+      serif: (px) => `italic 600 ${px}px "Cormorant Garamond", Georgia, serif`,
+      lora: (px) => `italic 600 ${Math.round(px * 0.95)}px "Lora", Georgia, serif`,
+      grotesk: (px) => `700 ${Math.round(px * 0.92)}px "Space Grotesk", sans-serif`,
+      bebas: (px) => `400 ${Math.round(px * 1.18)}px "Bebas Neue", sans-serif`,
+      brutal: (px) => `800 ${Math.round(px * 0.9)}px "Syne", sans-serif`,
+      hand: (px) => `700 ${Math.round(px * 1.16)}px "Caveat", cursive`,
+      aurore: (px) => `400 ${Math.round(px * 1.12)}px "La Belle Aurore", cursive`,
+      mono: (px) => `700 ${Math.round(px * 0.78)}px "Courier Prime", monospace`,
+      dmmono: (px) => `500 ${Math.round(px * 0.78)}px "DM Mono", monospace`
+    };
+
+    function isDarkHex(hex) {
+      if (!hex || !hex.startsWith('#') || hex.length < 7) return false;
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return (r * 0.299 + g * 0.587 + b * 0.114) < 120;
+    }
+
     function pushCollageUndoState() {
       const snapshot = JSON.stringify({
+        photos: state.collagePhotos,
         slots: state.collageSlots,
         stickers: state.collageStickers,
         bg: state.collageBg,
         ink: state.collageInk,
+        bgPhoto: state.collageBgPhoto,
+        bgBlur: state.collageBgBlur,
+        bgTint: state.collageBgTint,
         frame: state.collageFrame,
-        font: state.collageFont
+        font: state.collageFont,
+        preset: state.collagePreset,
+        aspect: state.collageAspect,
+        textPos: state.collageTextPos,
+        textHighlight: state.collageTextHighlight,
+        textOnTop: state.collageTextOnTop,
+        animation: state.collageAnimation,
+        title: document.getElementById('collage-input-title')?.value || '',
+        sub: document.getElementById('collage-input-sub')?.value || '',
+        textSize: document.getElementById('collage-text-size')?.value || '24',
+        textRot: document.getElementById('collage-text-rot')?.value || '0',
+        margin: document.getElementById('collage-margin-slider')?.value || '5',
+        gutter: document.getElementById('collage-gutter-slider')?.value || '2'
       });
+      if (state.collageHistory.length > 0 && state.collageHistory[state.collageHistory.length - 1] === snapshot) {
+        return;
+      }
       state.collageHistory.push(snapshot);
       if (state.collageHistory.length > 25) state.collageHistory.shift();
+    }
+
+    function syncCollageAspectUI() {
+      const stage = document.getElementById('collage-stage');
+      const btn = document.getElementById('collage-aspect-btn');
+      if (!stage || !btn) return;
+      stage.classList.remove('aspect-[9/16]', 'aspect-[4/5]', 'aspect-[3/4]');
+      if (state.collageAspect === 'story') {
+        stage.classList.add('aspect-[9/16]');
+        btn.textContent = '9:16 Story';
+      } else if (state.collageAspect === 'carousel') {
+        stage.classList.add('aspect-[4/5]');
+        btn.textContent = '4:5 Carrusel';
+      } else {
+        stage.classList.add('aspect-[3/4]');
+        btn.textContent = '3:4 Post';
+      }
+    }
+
+    function syncCollageStyleBadges() {
+      document.querySelectorAll('.collage-preset-btn').forEach(btn => {
+        const active = btn.dataset.cpreset === state.collagePreset;
+        btn.classList.toggle('border-gold', active);
+        btn.classList.toggle('bg-gold/15', active);
+      });
+      document.querySelectorAll('.collage-frame-btn').forEach(btn => {
+        const active = btn.dataset.cframe === state.collageFrame;
+        btn.classList.toggle('collage-pill-active', active);
+      });
+      document.querySelectorAll('.collage-paper-btn').forEach(btn => {
+        const active = (btn.dataset.cpaper || '').toLowerCase() === (state.collageBg || '').toLowerCase();
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-gold', active);
+        btn.classList.toggle('scale-110', active);
+      });
+      document.querySelectorAll('.collage-anim-btn').forEach(btn => {
+        const active = btn.dataset.canim === state.collageAnimation;
+        btn.classList.toggle('collage-pill-active', active);
+      });
+      document.querySelectorAll('.collage-thl-btn').forEach(btn => {
+        const active = btn.dataset.thl === state.collageTextHighlight;
+        btn.classList.toggle('collage-pill-active', active);
+      });
+      const layerBtn = document.getElementById('collage-text-layer-btn');
+      if (layerBtn) {
+        layerBtn.textContent = state.collageTextOnTop ? 'Capa: Encima' : 'Capa: Entre fotos';
+      }
+      const clearBgBtn = document.getElementById('clear-bg-photo-btn');
+      if (clearBgBtn) {
+        clearBgBtn.classList.toggle('hidden', !state.collageBgPhoto);
+      }
     }
 
     function undoCollageAction() {
@@ -3342,15 +3840,62 @@
       }
       playFoley('click');
       const prev = JSON.parse(state.collageHistory.pop());
+      if (Array.isArray(prev.photos) && prev.photos.length >= 2) {
+        state.collagePhotos = prev.photos;
+      }
       state.collageSlots = prev.slots || [];
       state.collageStickers = prev.stickers || [];
-      state.collageBg = prev.bg;
-      state.collageInk = prev.ink;
-      state.collageFrame = prev.frame;
-      state.collageFont = prev.font;
+      state.collageBg = prev.bg || '#F4EFE6';
+      state.collageInk = prev.ink || '#1F1C18';
+      state.collageBgPhoto = prev.bgPhoto || null;
+      state.collageBgBlur = prev.bgBlur ?? 18;
+      state.collageBgTint = prev.bgTint ?? 0.46;
+      state.collageFrame = prev.frame || 'washi';
+      state.collageFont = prev.font || 'display';
+      state.collagePreset = prev.preset || 'carta';
+      state.collageAspect = prev.aspect || 'story';
+      state.collageTextPos = prev.textPos || { x: 50, y: 83, align: 'center', rot: 0, size: 24 };
+      state.collageTextHighlight = prev.textHighlight || 'none';
+      state.collageTextOnTop = prev.textOnTop !== false;
+      state.collageAnimation = prev.animation || 'breathe';
+      state.activeStickerIdx = -1;
+      state.activeSlotIdx = Math.min(state.activeSlotIdx, Math.max(0, state.collageSlots.length - 1));
+
+      if (typeof prev.title === 'string' && document.getElementById('collage-input-title')) {
+        document.getElementById('collage-input-title').value = prev.title;
+      }
+      if (typeof prev.sub === 'string' && document.getElementById('collage-input-sub')) {
+        document.getElementById('collage-input-sub').value = prev.sub;
+      }
+      if (prev.textSize && document.getElementById('collage-text-size')) {
+        document.getElementById('collage-text-size').value = prev.textSize;
+      }
+      if (prev.textRot && document.getElementById('collage-text-rot')) {
+        document.getElementById('collage-text-rot').value = prev.textRot;
+      }
+      if (prev.margin && document.getElementById('collage-margin-slider')) {
+        document.getElementById('collage-margin-slider').value = prev.margin;
+      }
+      if (prev.gutter && document.getElementById('collage-gutter-slider')) {
+        document.getElementById('collage-gutter-slider').value = prev.gutter;
+      }
+      if (document.getElementById('collage-font-select')) {
+        document.getElementById('collage-font-select').value = state.collageFont;
+      }
+      if (document.getElementById('collage-bg-blur-slider')) {
+        document.getElementById('collage-bg-blur-slider').value = state.collageBgBlur;
+      }
+      if (document.getElementById('collage-bg-tint-slider')) {
+        document.getElementById('collage-bg-tint-slider').value = Math.round(state.collageBgTint * 100);
+      }
+
       document.getElementById('collage-count-pill').textContent = state.collageSlots.length;
+      syncCollageAspectUI();
+      syncCollageStyleBadges();
       renderCollageStage();
       renderCollageStickers();
+      updateCollageText();
+      syncLayerTabUI();
       showToast('↶ Acción deshecha');
     }
 
@@ -3365,35 +3910,35 @@
 
     function deleteActiveCollageLayer() {
       if (state.collageSlots.length <= 1) {
-        showToast('Debe quedar al menos 1 foto en el póster');
+        showToast('Debe quedar al menos 1 foto en el collage');
         return;
       }
       pushCollageUndoState();
       playFoley('click');
-      state.collageSlots.splice(state.activeSlotIdx, 1);
-      state.collagePhotos.splice(state.activeSlotIdx, 1);
-      state.activeSlotIdx = 0;
+      const idx = Math.max(0, Math.min(state.activeSlotIdx, state.collageSlots.length - 1));
+      state.collageSlots.splice(idx, 1);
+      state.collagePhotos.splice(idx, 1);
+      state.activeSlotIdx = Math.max(0, Math.min(idx, state.collageSlots.length - 1));
       document.getElementById('collage-active-photo-bar').classList.add('hidden');
       document.getElementById('collage-count-pill').textContent = state.collageSlots.length;
       renderCollageStage();
-      showToast('Capa eliminada');
+      syncLayerTabUI();
+      showToast('Foto quitada del collage');
     }
 
     function initCollageDefaultPhotos() {
       const map = getAllPhotosMap();
       const favs = state.favorites.map(id => map.get(id)).filter(Boolean);
       const fallback = [
-        ...(state.moments.iglesia || []).slice(0, 2),
         ...(state.moments.mirador || []).slice(0, 2),
+        ...(state.moments.iglesia || []).slice(0, 2),
         ...(state.moments.fiesta || []).slice(0, 2)
       ];
       state.collagePhotos = (favs.length >= 2 ? favs : fallback).slice(0, 4);
-      buildCollageSlots();
-      state.collageStickers = [
-        { type: 'washi', x: 14, y: 4, rot: -6 },
-        { type: 'star', x: 76, y: 12, rot: 12 }
-      ];
-      renderCollageStickers();
+      state.collageAspect = 'story';
+      syncCollageAspectUI();
+      setCollagePreset('carta', true);
+      startCollageAnimationLoop();
     }
 
     function switchCollageToolTab(tabKey) {
@@ -3409,43 +3954,173 @@
     }
 
     function updateCollageSpacing() {
+      pushCollageUndoState();
       buildCollageSlots();
     }
 
     function toggleCollageAspect() {
+      pushCollageUndoState();
       playFoley('click');
-      state.collageAspect = state.collageAspect === 'post' ? 'story' : 'post';
-      const stage = document.getElementById('collage-stage');
-      const btn = document.getElementById('collage-aspect-btn');
-      if (state.collageAspect === 'story') {
-        stage.classList.remove('aspect-[3/4]');
-        stage.classList.add('aspect-[9/16]');
-        btn.textContent = '9:16 Story';
-      } else {
-        stage.classList.remove('aspect-[9/16]');
-        stage.classList.add('aspect-[3/4]');
-        btn.textContent = '3:4 Post';
-      }
+      const cycle = ['story', 'carousel', 'post'];
+      const nextIdx = (cycle.indexOf(state.collageAspect) + 1) % cycle.length;
+      state.collageAspect = cycle[nextIdx];
+      syncCollageAspectUI();
       buildCollageSlots();
     }
 
-    state.activeStickerIdx = -1;
-    state.collageTextPos = { x: 6, y: 81, align: 'left' };
+    function setSlotGestureMode(mode) {
+      state.slotGestureMode = mode === 'pan' ? 'pan' : 'card';
+      const cardBtn = document.getElementById('mode-move-card-btn');
+      const panBtn = document.getElementById('mode-pan-photo-btn');
+      if (cardBtn && panBtn) {
+        const isCard = state.slotGestureMode === 'card';
+        cardBtn.className = isCard
+          ? 'py-0.5 px-2 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-gold dark:text-black transition'
+          : 'py-0.5 px-2 rounded-full opacity-75 transition';
+        panBtn.className = !isCard
+          ? 'py-0.5 px-2 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-gold dark:text-black transition'
+          : 'py-0.5 px-2 rounded-full opacity-75 transition';
+      }
+      syncLayerTabUI();
+    }
 
-    function selectCollageSticker(idx) {
-      state.activeStickerIdx = idx;
-      const st = state.collageStickers[idx];
-      if (!st) return;
+    function syncLayerTabUI() {
       const label = document.getElementById('active-slot-label');
       const hint = document.getElementById('collage-layer-hint');
+      const scaleLabel = document.getElementById('slot-scale-label');
       const scaleSl = document.getElementById('slot-scale-slider');
+      const cardScaleWrap = document.getElementById('card-scale-wrap');
+      const cardScaleSl = document.getElementById('card-scale-slider');
       const rotSl = document.getElementById('slot-rot-slider');
-      if (label) label.textContent = `Adorno #${idx + 1}`;
-      if (hint) hint.textContent = `Editando adorno #${idx + 1} · ajusta tamaño o ángulo`;
-      if (scaleSl) scaleSl.value = st.scale || 1;
-      if (rotSl) rotSl.value = st.rot || 0;
-      switchCollageToolTab('layer');
-      renderCollageStickers();
+      const modeRow = document.getElementById('slot-gesture-mode-row');
+      const resetBtn = document.getElementById('slot-reset-btn');
+      const variantBtn = document.getElementById('sticker-variant-cycle-btn');
+      const styleVariantBtn = document.getElementById('style-cycle-variant-btn');
+
+      if (state.activeStickerIdx >= 0 && state.collageStickers[state.activeStickerIdx]) {
+        const st = state.collageStickers[state.activeStickerIdx];
+        const variants = STICKER_VARIANTS[st.type] || [];
+        const vObj = variants[(st.variant || 0) % Math.max(1, variants.length)];
+        if (label) label.textContent = `Sello`;
+        if (hint) hint.textContent = `${vObj ? vObj.label : 'Sello'} · 2 dedos escalan/giran`;
+        if (scaleLabel) scaleLabel.textContent = 'Tamaño';
+        if (scaleSl) scaleSl.value = st.scale || 1;
+        if (rotSl) rotSl.value = Math.max(-90, Math.min(90, st.rot || 0));
+        if (cardScaleWrap) cardScaleWrap.classList.add('hidden');
+        if (modeRow) modeRow.classList.add('hidden');
+        if (resetBtn) resetBtn.classList.add('hidden');
+        if (variantBtn) variantBtn.classList.remove('hidden');
+        if (styleVariantBtn) styleVariantBtn.classList.remove('hidden');
+        return;
+      }
+
+      if (cardScaleWrap) cardScaleWrap.classList.remove('hidden');
+      if (modeRow) modeRow.classList.remove('hidden');
+      if (resetBtn) resetBtn.classList.remove('hidden');
+      if (variantBtn) variantBtn.classList.add('hidden');
+      if (styleVariantBtn) styleVariantBtn.classList.add('hidden');
+      if (scaleLabel) scaleLabel.textContent = 'Zoom foto';
+
+      if (state.activeSlotIdx >= 0 && state.collageSlots[state.activeSlotIdx]) {
+        const slot = state.collageSlots[state.activeSlotIdx];
+        if (label) label.textContent = `#${state.activeSlotIdx + 1}`;
+        if (hint) {
+          hint.textContent = state.slotGestureMode === 'pan'
+            ? `Encuadrando foto #${state.activeSlotIdx + 1} · arrastra adentro`
+            : `Foto #${state.activeSlotIdx + 1} · 2 dedos escalan/giran con marco`;
+        }
+        if (cardScaleSl) {
+          const baseW = slot.baseW || slot.w || 40;
+          cardScaleSl.value = Math.max(0.5, Math.min(1.8, (slot.w / baseW))).toFixed(2);
+        }
+        if (scaleSl) scaleSl.value = slot.imgScale || 1;
+        if (rotSl) rotSl.value = Math.max(-90, Math.min(90, slot.rot || 0));
+      } else {
+        if (label) label.textContent = '—';
+        if (hint) hint.textContent = 'Toca una foto, sello o texto en el lienzo';
+      }
+    }
+
+    function updateSelectionHighlightsDOM() {
+      document.querySelectorAll('#collage-layers .collage-slot').forEach((el) => {
+        const idx = parseInt(el.dataset.slot, 10);
+        const isSel = state.activeStickerIdx < 0 && idx === state.activeSlotIdx;
+        el.classList.toggle('collage-slot-selected', isSel);
+      });
+      document.querySelectorAll('#collage-stickers-layer [data-sticker-idx]').forEach((el) => {
+        const idx = parseInt(el.dataset.stickerIdx, 10);
+        el.classList.toggle('sticker-selected', idx === state.activeStickerIdx);
+      });
+      const textEl = document.getElementById('collage-text-overlay');
+      if (textEl) {
+        textEl.classList.toggle('text-active-ring', state.activeSlotIdx === -1 && state.activeStickerIdx === -1);
+      }
+    }
+
+    function handleCollageStageBackgroundTap(e) {
+      if (e.target.id === 'collage-stage' || e.target.id === 'collage-layers') {
+        state.activeStickerIdx = -1;
+        state.activeSlotIdx = -1;
+        updateSelectionHighlightsDOM();
+        syncLayerTabUI();
+      }
+    }
+
+    function selectCollageSlot(idx, openLayerTab = false) {
+      if (!state.collageSlots[idx]) return;
+      state.activeStickerIdx = -1;
+      state.activeSlotIdx = idx;
+      updateSelectionHighlightsDOM();
+      syncLayerTabUI();
+      if (openLayerTab) switchCollageToolTab('layer');
+    }
+
+    function selectCollageSticker(idx) {
+      const st = state.collageStickers[idx];
+      if (!st) return;
+      state.activeSlotIdx = -1;
+      state.activeStickerIdx = idx;
+      updateSelectionHighlightsDOM();
+      syncLayerTabUI();
+    }
+
+    function resetActiveSlotTransform() {
+      const idx = state.activeSlotIdx;
+      const slot = state.collageSlots[idx];
+      if (!slot) return;
+      pushCollageUndoState();
+      playFoley('click');
+      slot.imgScale = 1;
+      slot.imgX = 0;
+      slot.imgY = 0;
+      slot.rot = 0;
+      if (slot.baseW && slot.baseH) {
+        const cx = slot.x + slot.w / 2;
+        const cy = slot.y + slot.h / 2;
+        slot.w = slot.baseW;
+        slot.h = slot.baseH;
+        slot.x = cx - slot.w / 2;
+        slot.y = cy - slot.h / 2;
+      }
+      applySlotTransformDOM(idx);
+      syncLayerTabUI();
+      showToast('Tarjeta y foto centradas');
+    }
+
+    function setActiveCardScale(val) {
+      const idx = state.activeSlotIdx;
+      const slot = state.collageSlots[idx];
+      if (!slot) return;
+      const factor = Math.max(0.45, Math.min(1.9, parseFloat(val) || 1));
+      const baseW = slot.baseW || slot.w;
+      const baseH = slot.baseH || slot.h;
+      const cx = slot.x + slot.w / 2;
+      const cy = slot.y + slot.h / 2;
+      slot.w = baseW * factor;
+      slot.h = baseH * factor;
+      slot.x = cx - slot.w / 2;
+      slot.y = cy - slot.h / 2;
+      applySlotTransformDOM(idx);
     }
 
     function setActiveLayerOrStickerScale(val) {
@@ -3470,10 +4145,12 @@
 
     function bringActiveLayerOrStickerFront() {
       if (state.activeStickerIdx >= 0 && state.collageStickers[state.activeStickerIdx]) {
+        pushCollageUndoState();
         const [item] = state.collageStickers.splice(state.activeStickerIdx, 1);
         state.collageStickers.push(item);
         state.activeStickerIdx = state.collageStickers.length - 1;
         renderCollageStickers();
+        syncLayerTabUI();
         return;
       }
       bringActiveSlotFront();
@@ -3483,22 +4160,50 @@
       if (state.activeStickerIdx >= 0 && state.collageStickers[state.activeStickerIdx]) {
         removeCollageSticker(state.activeStickerIdx);
         state.activeStickerIdx = -1;
+        syncLayerTabUI();
         return;
       }
       deleteActiveCollageLayer();
     }
 
-    function addCollageSticker(type) {
+    function addOrCycleSticker(type) {
       pushCollageUndoState();
       playFoley('click');
+      if (state.activeStickerIdx >= 0 && state.collageStickers[state.activeStickerIdx]?.type === type) {
+        cycleActiveStickerVariant();
+        return;
+      }
+      const variants = STICKER_VARIANTS[type] || [];
+      const nextVar = Math.floor(Math.random() * Math.max(1, variants.length));
       state.collageStickers.push({
         type,
-        x: 24 + Math.random() * 44,
-        y: 18 + Math.random() * 48,
-        rot: Math.round((Math.random() * 20) - 10),
+        variant: nextVar,
+        x: 24 + Math.random() * 40,
+        y: 18 + Math.random() * 46,
+        rot: Math.round((Math.random() * 16) - 8),
         scale: 1
       });
       selectCollageSticker(state.collageStickers.length - 1);
+      renderCollageStickers();
+      const vObj = variants[nextVar];
+      if (vObj) showToast(`✦ ${vObj.label} (2 dedos escalan/giran)`);
+    }
+
+    function cycleActiveStickerVariant() {
+      if (state.activeStickerIdx < 0 || !state.collageStickers[state.activeStickerIdx]) return;
+      pushCollageUndoState();
+      playFoley('click');
+      const st = state.collageStickers[state.activeStickerIdx];
+      const variants = STICKER_VARIANTS[st.type] || [];
+      if (variants.length <= 1) return;
+      st.variant = ((st.variant || 0) + 1) % variants.length;
+      renderCollageStickers();
+      syncLayerTabUI();
+      showToast(`↻ ${variants[st.variant].label}`);
+    }
+
+    function addCollageSticker(type) {
+      addOrCycleSticker(type);
     }
 
     function renderCollageStickers() {
@@ -3507,18 +4212,37 @@
       layer.innerHTML = state.collageStickers.map((st, i) => {
         const sc = st.scale || 1;
         const selected = i === state.activeStickerIdx ? 'sticker-selected' : '';
+        const variants = STICKER_VARIANTS[st.type] || [];
+        const vIdx = (st.variant || 0) % Math.max(1, variants.length);
+        const vObj = variants[vIdx] || {};
         let content = '';
+
         if (st.type === 'washi') {
-          content = `<div class="w-20 h-5 bg-[#E4D5B7]/85 border-x border-dashed border-stone-500/40 shadow-sm"></div>`;
+          const stripeCss = vObj.stripe
+            ? 'background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(95,84,68,0.14) 4px, rgba(95,84,68,0.14) 6px);'
+            : '';
+          content = `<div style="background-color:${vObj.bg || 'rgba(228,213,183,0.9)'}; border-color:${vObj.border || 'rgba(110,95,72,0.45)'}; ${stripeCss}" class="w-20 h-5 border-x border-dashed shadow-sm"></div>`;
         } else if (st.type === 'star') {
-          content = `<svg class="w-9 h-9 text-gold drop-shadow"><use href="#astro-star"/></svg>`;
-        } else if (st.type === 'scrap') {
-          content = `<div class="px-3 py-1.5 bg-[#FAF6EE] text-[#231F1A] font-serif italic text-[11px] shadow-md border border-black/10">Archivo Vivo · Oaxaca</div>`;
+          const col = vObj.color || '#9E7B41';
+          if (vObj.double) {
+            content = `<div class="relative w-11 h-10" style="color:${col}"><svg class="w-8 h-8 drop-shadow"><use href="#astro-star"/></svg><svg class="w-4 h-4 absolute bottom-0 right-0 opacity-85"><use href="#astro-star"/></svg></div>`;
+          } else {
+            content = `<svg class="w-9 h-9 drop-shadow" style="color:${col}"><use href="#astro-star"/></svg>`;
+          }
+        } else if (st.type === 'seal') {
+          if (vObj.style === 'wax') {
+            content = `<div class="w-11 h-11 rounded-full bg-[#8B3228] text-[#F6E4C8] border-2 border-[#D4B075]/70 shadow-lg flex items-center justify-center font-cinzel text-[8.5px] font-bold tracking-wider">${vObj.label || 'D & A'}</div>`;
+          } else if (vObj.style === 'dark') {
+            content = `<div class="px-3 py-1 bg-[#141312] text-[#E6C78E] font-cinzel text-[8.5px] tracking-[0.18em] uppercase shadow-md border border-[#C6A468]/60 whitespace-nowrap">${vObj.label || 'Edición Privada'}</div>`;
+          } else {
+            content = `<div class="px-3 py-1 bg-[#FAF6EE] text-[#231F1A] font-serif italic text-[11px] shadow-md border border-black/15 whitespace-nowrap">${vObj.label || 'Oaxaca · 07.11.2026'}</div>`;
+          }
         } else {
-          content = `<div class="px-2.5 py-1 border border-current font-mono text-[9px] uppercase tracking-widest opacity-85">35MM · KODAK PORTRA</div>`;
+          content = `<div class="px-2.5 py-1 border border-current font-dmmono text-[8.5px] uppercase tracking-widest opacity-85 whitespace-nowrap" style="color:${state.collageInk}">${vObj.label || '35MM · KODAK PORTRA 400'}</div>`;
         }
+
         return `
-          <div data-sticker-idx="${i}" onpointerdown="dragCollageSticker(event, ${i})" ondblclick="removeCollageSticker(${i})" title="Arrastra o ajusta abajo" style="left:${st.x}%; top:${st.y}%; transform:rotate(${st.rot}deg) scale(${sc}); transform-origin:center; touch-action:none;" class="absolute z-40 pointer-events-auto cursor-grab active:cursor-grabbing select-none ${selected}">
+          <div data-sticker-idx="${i}" onpointerdown="startStickerGesture(event, ${i})" ondblclick="cycleActiveStickerVariant()" title="1 dedo mueve · 2 dedos escalan y giran" style="left:${st.x}%; top:${st.y}%; transform:rotate(${st.rot}deg) scale(${sc}); transform-origin:center; touch-action:none;" class="absolute z-40 pointer-events-auto cursor-grab active:cursor-grabbing select-none ${selected}">
             ${content}
           </div>
         `;
@@ -3530,49 +4254,138 @@
       state.collageStickers.splice(idx, 1);
       if (state.activeStickerIdx === idx) state.activeStickerIdx = -1;
       renderCollageStickers();
-      showToast('Elemento eliminado');
+      syncLayerTabUI();
+      showToast('Sello eliminado');
     }
 
-    function dragCollageSticker(e, idx) {
+    // Multi-touch 1 y 2 dedos para Sellos (escala + rotación + arrastre)
+    let activeStickerGesture = null;
+    function startStickerGesture(e, idx) {
       e.stopPropagation();
       if (e.cancelable) e.preventDefault();
-      const targetEl = e.currentTarget;
-      const pointerId = e.pointerId;
-      selectCollageSticker(idx);
-      pushCollageUndoState();
+      const st = state.collageStickers[idx];
+      if (!st) return;
 
-      // Re-obtener el nodo tras selectCollageSticker para no perder la referencia
-      const activeEl = document.querySelector(`[data-sticker-idx="${idx}"]`) || targetEl;
-      if (activeEl && activeEl.setPointerCapture) {
-        try { activeEl.setPointerCapture(pointerId); } catch (_) {}
+      if (activeStickerGesture && activeStickerGesture.idx !== idx) {
+        activeStickerGesture.cleanup();
       }
 
-      const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
-      let prevX = e.clientX;
-      let prevY = e.clientY;
+      const wasAlreadySelected = (state.activeStickerIdx === idx);
+      selectCollageSticker(idx);
 
-      const onMove = (ev) => {
-        const dx = ev.clientX - prevX;
-        const dy = ev.clientY - prevY;
-        prevX = ev.clientX;
-        prevY = ev.clientY;
-        const st = state.collageStickers[idx];
-        if (!st) return;
-        st.x = Math.max(-5, Math.min(92, st.x + (dx / stageRect.width) * 100));
-        st.y = Math.max(-5, Math.min(92, st.y + (dy / stageRect.height) * 100));
-        if (activeEl) {
-          activeEl.style.left = `${st.x}%`;
-          activeEl.style.top = `${st.y}%`;
+      const el = document.querySelector(`[data-sticker-idx="${idx}"]`) || e.currentTarget;
+      if (el && el.setPointerCapture) {
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+
+      if (!activeStickerGesture) {
+        const pointers = new Map();
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
+        const initialSnapshot = JSON.stringify(st);
+        let undoCommitted = false;
+        let moved = false;
+
+        const commitUndoOnce = () => {
+          if (undoCommitted) return;
+          undoCommitted = true;
+          const prevSt = JSON.parse(initialSnapshot);
+          const curSt = { ...state.collageStickers[idx] };
+          state.collageStickers[idx] = prevSt;
+          pushCollageUndoState();
+          state.collageStickers[idx] = curSt;
+        };
+
+        const box = {
+          idx,
+          pointers,
+          initialDist: 0,
+          initialAngle: 0,
+          initialScale: st.scale || 1,
+          initialRot: st.rot || 0,
+          cleanup: null
+        };
+
+        const onMove = (ev) => {
+          const prev = box.pointers.get(ev.pointerId);
+          if (!prev) return;
+          const dx = ev.clientX - prev.x;
+          const dy = ev.clientY - prev.y;
+          box.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+          const cur = state.collageStickers[idx];
+          if (!cur) return;
+
+          if (box.pointers.size >= 2) {
+            moved = true;
+            const pts = Array.from(box.pointers.values());
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
+
+            if (box.initialDist > 8) {
+              commitUndoOnce();
+              cur.scale = Math.max(0.4, Math.min(3.2, Number((box.initialScale * (dist / box.initialDist)).toFixed(2))));
+              const scaleSl = document.getElementById('slot-scale-slider');
+              if (scaleSl && state.activeStickerIdx === idx) scaleSl.value = cur.scale;
+            }
+            let dAng = angle - box.initialAngle;
+            while (dAng > 180) dAng -= 360;
+            while (dAng < -180) dAng += 360;
+            if (Math.abs(dAng) > 0.4) {
+              commitUndoOnce();
+              cur.rot = Math.round(box.initialRot + dAng);
+              const rotSl = document.getElementById('slot-rot-slider');
+              if (rotSl && state.activeStickerIdx === idx) rotSl.value = Math.max(-90, Math.min(90, cur.rot));
+            }
+          } else if (Math.hypot(dx, dy) > 2) {
+            moved = true;
+            commitUndoOnce();
+            cur.x = Math.max(-8, Math.min(92, cur.x + (dx / stageRect.width) * 100));
+            cur.y = Math.max(-8, Math.min(92, cur.y + (dy / stageRect.height) * 100));
+          }
+
+          const domEl = document.querySelector(`[data-sticker-idx="${idx}"]`);
+          if (domEl) {
+            domEl.style.left = `${cur.x}%`;
+            domEl.style.top = `${cur.y}%`;
+            domEl.style.transform = `rotate(${cur.rot || 0}deg) scale(${cur.scale || 1})`;
+          }
+        };
+
+        const cleanup = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          activeStickerGesture = null;
+        };
+
+        const onUp = (ev) => {
+          box.pointers.delete(ev.pointerId);
+          if (box.pointers.size === 1) {
+            box.initialDist = 0;
+          } else if (box.pointers.size === 0) {
+            cleanup();
+            if (!moved && wasAlreadySelected) {
+              cycleActiveStickerVariant();
+            }
+          }
+        };
+
+        box.cleanup = cleanup;
+        activeStickerGesture = box;
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      } else {
+        activeStickerGesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeStickerGesture.pointers.size === 2) {
+          const pts = Array.from(activeStickerGesture.pointers.values());
+          activeStickerGesture.initialDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          activeStickerGesture.initialAngle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
+          activeStickerGesture.initialScale = st.scale || 1;
+          activeStickerGesture.initialRot = st.rot || 0;
         }
-      };
-      const onUp = () => {
-        window.removeEventListener('pointermove', onMove);
-        window.removeEventListener('pointerup', onUp);
-        window.removeEventListener('pointercancel', onUp);
-      };
-      window.addEventListener('pointermove', onMove);
-      window.addEventListener('pointerup', onUp);
-      window.addEventListener('pointercancel', onUp);
+      }
     }
 
     function buildCollageSlots() {
@@ -3583,65 +4396,38 @@
       state.collageSlots = state.collagePhotos.slice(0, count).map((photo, idx) => ({
         photo,
         ...layouts[idx],
+        baseW: layouts[idx].w,
+        baseH: layouts[idx].h,
         imgX: 0,
         imgY: 0,
         imgScale: 1,
-        zIndex: idx + 1
+        zIndex: idx + 2
       }));
+      if (state.activeStickerIdx < 0) {
+        state.activeSlotIdx = Math.min(Math.max(0, state.activeSlotIdx), count - 1);
+      }
       renderCollageStage();
+      syncLayerTabUI();
     }
 
     function getAdaptivePresetGeometry(count, preset) {
       const m = parseFloat(document.getElementById('collage-margin-slider')?.value ?? 5);
       const g = parseFloat(document.getElementById('collage-gutter-slider')?.value ?? 2);
-      const safeBottom = 17; // Reserva limpia para tipografía del póster
+      const ty = state.collageTextPos?.y ?? 83;
+      const isTopText = ty < 26;
+      const isBottomText = ty > 72;
+      const topOffset = isTopText ? Math.max(m + 13, 18) : m;
+      const bottomReserve = isBottomText ? 17 : m;
       const usableW = 100 - m * 2;
-      const usableH = 100 - m - safeBottom;
+      const usableH = 100 - topOffset - bottomReserve;
       const geometries = [];
 
-      // Motor paramétrico editorial (Proporción Áurea, Galería, Bento, Portada Hero, Wabi-Sabi, Contacto 35mm)
-      if (preset === 'editorial') {
-        // Editorial Suizo: Retrato principal 60% izq + columna derecha curada (máx 3 apiladas) + tira inferior si hay más de 4 fotos
-        const rightCount = Math.min(3, count - 1);
-        const bottomCount = Math.max(0, count - 1 - rightCount);
-        const mainH = bottomCount > 0 ? usableH * 0.68 - g / 2 : usableH;
-        const heroW = usableW * 0.60 - g / 2;
-        const sideW = usableW - heroW - g;
-
-        geometries.push({ x: m, y: m, w: heroW, h: mainH, rot: 0 });
-        const sideCellH = (mainH - g * (rightCount - 1)) / rightCount;
-        for (let i = 0; i < rightCount; i++) {
-          geometries.push({
-            x: m + heroW + g,
-            y: m + i * (sideCellH + g),
-            w: sideW,
-            h: sideCellH,
-            rot: 0
-          });
-        }
-        if (bottomCount > 0) {
-          const botH = usableH - mainH - g;
-          const botW = (usableW - g * (bottomCount - 1)) / bottomCount;
-          for (let j = 0; j < bottomCount; j++) {
-            geometries.push({
-              x: m + j * (botW + g),
-              y: m + mainH + g,
-              w: botW,
-              h: botH,
-              rot: 0
-            });
-          }
-        }
-        return geometries;
-      }
-
-      if (preset === 'velooro') {
-        // Portada Hero: Gran panorámica superior (58% altura) + cuadrícula equilibrada inferior (máx 4 por fila)
-        const heroH = usableH * 0.58 - g / 2;
+      if (preset === 'vogue') {
+        const heroH = count <= 3 ? usableH * 0.62 : usableH * 0.54;
         const lowerH = usableH - heroH - g;
-        geometries.push({ x: m, y: m, w: usableW, h: heroH, rot: 0 });
+        geometries.push({ x: m, y: topOffset, w: usableW, h: heroH, rot: 0 });
         const subCount = count - 1;
-        const cols = subCount <= 4 ? subCount : Math.ceil(subCount / 2);
+        const cols = subCount <= 3 ? subCount : Math.ceil(subCount / 2);
         const rows = Math.ceil(subCount / cols);
         const cellH = (lowerH - g * (rows - 1)) / rows;
         for (let i = 0; i < subCount; i++) {
@@ -3651,7 +4437,7 @@
           const cellW = (usableW - g * (inRow - 1)) / inRow;
           geometries.push({
             x: m + c * (cellW + g),
-            y: m + heroH + g + r * (cellH + g),
+            y: topOffset + heroH + g + r * (cellH + g),
             w: cellW,
             h: cellH,
             rot: 0
@@ -3660,24 +4446,66 @@
         return geometries;
       }
 
-      if (preset === 'gallery') {
-        // Pasepartout de museo: márgenes generosos y alineación centrada
+      if (preset === 'carta') {
+        const curated = [
+          { x: m + 2, y: topOffset + 1, w: 56, h: usableH * 0.54, rot: -1.6 },
+          { x: 43, y: topOffset + usableH * 0.28, w: 50, h: usableH * 0.48, rot: 1.9 },
+          { x: m + 4, y: topOffset + usableH * 0.51, w: 48, h: usableH * 0.45, rot: -1.3 },
+          { x: 47, y: topOffset + 2, w: 45, h: usableH * 0.34, rot: 1.2 },
+          { x: 24, y: topOffset + usableH * 0.25, w: 48, h: usableH * 0.46, rot: -0.6 },
+          { x: m + 2, y: topOffset + usableH * 0.24, w: 40, h: usableH * 0.4, rot: 1.5 },
+          { x: 50, y: topOffset + usableH * 0.54, w: 42, h: usableH * 0.4, rot: -1.1 },
+          { x: 20, y: topOffset + 4, w: 42, h: usableH * 0.36, rot: 0.9 },
+          { x: 28, y: topOffset + usableH * 0.55, w: 42, h: usableH * 0.38, rot: -1.0 }
+        ];
+        for (let i = 0; i < count; i++) {
+          geometries.push({ ...curated[i % curated.length] });
+        }
+        return geometries;
+      }
+
+      if (preset === 'gala') {
+        const mainH = usableH * 0.56;
+        const subH = usableH - mainH - g;
+        geometries.push({ x: m + 2.5, y: topOffset, w: usableW - 5, h: mainH, rot: 0 });
+        const subCount = count - 1;
+        const cols = Math.min(3, subCount);
+        const rows = Math.ceil(subCount / cols);
+        const cellH = (subH - g * (rows - 1)) / rows;
+        for (let i = 0; i < subCount; i++) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const inRow = (r === rows - 1 && subCount % cols !== 0) ? (subCount % cols) : cols;
+          const rowW = usableW - 5;
+          const cellW = (rowW - g * (inRow - 1)) / inRow;
+          geometries.push({
+            x: m + 2.5 + c * (cellW + g),
+            y: topOffset + mainH + g + r * (cellH + g),
+            w: cellW,
+            h: cellH,
+            rot: 0
+          });
+        }
+        return geometries;
+      }
+
+      if (preset === 'museo') {
         const pad = Math.max(m + 4, 9);
         const galW = 100 - pad * 2;
-        const galH = 100 - pad - safeBottom - 2;
-        const cols = count <= 2 ? 1 : (count <= 6 ? 2 : 3);
+        const galH = 100 - Math.max(pad, topOffset) - bottomReserve;
+        const cols = count <= 2 ? 1 : 2;
         const rows = Math.ceil(count / cols);
-        const cellW = (galW - g * 1.4 * (cols - 1)) / cols;
-        const cellH = (galH - g * 1.4 * (rows - 1)) / rows;
+        const cellW = (galW - g * 1.6 * (cols - 1)) / cols;
+        const cellH = (galH - g * 1.6 * (rows - 1)) / rows;
         for (let i = 0; i < count; i++) {
           const r = Math.floor(i / cols);
           const c = i % cols;
           const itemsInRow = (r === rows - 1 && count % cols !== 0) ? (count % cols) : cols;
-          const rowW = itemsInRow * cellW + (itemsInRow - 1) * g * 1.4;
+          const rowW = itemsInRow * cellW + (itemsInRow - 1) * g * 1.6;
           const offsetX = pad + (galW - rowW) / 2;
           geometries.push({
-            x: offsetX + c * (cellW + g * 1.4),
-            y: pad + r * (cellH + g * 1.4),
+            x: offsetX + c * (cellW + g * 1.6),
+            y: Math.max(pad, topOffset) + r * (cellH + g * 1.6),
             w: cellW,
             h: cellH,
             rot: 0
@@ -3686,48 +4514,25 @@
         return geometries;
       }
 
-      if (preset === 'bento') {
-        // Mosaico Bento sin huecos muertos: última fila se expande al 100% del ancho
-        const cols = count <= 3 ? 2 : (count <= 6 ? 2 : 3);
-        const rows = Math.ceil(count / cols);
-        const cellH = (usableH - g * (rows - 1)) / rows;
-        for (let i = 0; i < count; i++) {
-          const r = Math.floor(i / cols);
-          const c = i % cols;
-          const isLastRow = r === rows - 1;
-          const itemsInRow = (isLastRow && count % cols !== 0) ? (count % cols) : cols;
-          const cellW = (usableW - g * (itemsInRow - 1)) / itemsInRow;
-          geometries.push({
-            x: m + c * (cellW + g),
-            y: m + r * (cellH + g),
-            w: cellW,
-            h: cellH,
-            rot: 0
-          });
-        }
-        return geometries;
-      }
-
-      if (preset === 'wabisabi') {
-        // Composición orgánica con aire y superposición controlada
-        const golden = [
-          { x: m + 2, y: m + 1, w: 56, h: 46, rot: -1.4 },
-          { x: 46, y: m + 26, w: 46, h: 38, rot: 1.8 },
-          { x: m + 4, y: 46, w: 44, h: 32, rot: -1.8 },
-          { x: 48, y: m + 2, w: 42, h: 24, rot: 1.2 },
-          { x: 26, y: 24, w: 46, h: 36, rot: -0.6 },
-          { x: m + 2, y: 22, w: 38, h: 32, rot: 1.5 },
-          { x: 52, y: 48, w: 40, h: 30, rot: -1.3 },
-          { x: 22, y: m + 4, w: 42, h: 28, rot: 0.9 },
-          { x: 30, y: 48, w: 42, h: 30, rot: -1.1 }
+      if (preset === 'postal') {
+        const postalCards = [
+          { x: m + 3, y: topOffset + 3, w: 54, h: usableH * 0.52, rot: -2.0 },
+          { x: 43, y: topOffset + usableH * 0.22, w: 49, h: usableH * 0.50, rot: 1.8 },
+          { x: m + 6, y: topOffset + usableH * 0.48, w: 52, h: usableH * 0.46, rot: -1.1 },
+          { x: 48, y: topOffset + usableH * 0.55, w: 44, h: usableH * 0.38, rot: 1.4 },
+          { x: 24, y: topOffset + usableH * 0.16, w: 48, h: usableH * 0.48, rot: 0.4 },
+          { x: m + 3, y: topOffset + usableH * 0.28, w: 44, h: usableH * 0.44, rot: -1.6 },
+          { x: 46, y: topOffset + usableH * 0.40, w: 45, h: usableH * 0.44, rot: 1.2 },
+          { x: 18, y: topOffset + usableH * 0.52, w: 46, h: usableH * 0.40, rot: -0.9 },
+          { x: 32, y: topOffset + 8, w: 44, h: usableH * 0.40, rot: 1.5 }
         ];
         for (let i = 0; i < count; i++) {
-          geometries.push({ ...golden[i % golden.length] });
+          geometries.push({ ...postalCards[i % postalCards.length] });
         }
         return geometries;
       }
 
-      // Default: 'contact' (Hoja de Contacto 35mm con perforación uniforme)
+      // rollo35 (hoja de contacto estructurada)
       const cols = count <= 4 ? 2 : 3;
       const rows = Math.ceil(count / cols);
       const cellW = (usableW - g * (cols - 1)) / cols;
@@ -3737,7 +4542,7 @@
         const row = Math.floor(i / cols);
         geometries.push({
           x: m + col * (cellW + g),
-          y: m + row * (cellH + g),
+          y: topOffset + row * (cellH + g),
           w: cellW,
           h: cellH,
           rot: 0
@@ -3746,37 +4551,106 @@
       return geometries;
     }
 
+    function applySlotTransformDOM(idx) {
+      const slot = state.collageSlots[idx];
+      const slotEl = document.querySelector(`#collage-layers .collage-slot[data-slot="${idx}"]`);
+      if (!slot || !slotEl) return;
+      slotEl.style.left = `${slot.x}%`;
+      slotEl.style.top = `${slot.y}%`;
+      slotEl.style.width = `${slot.w}%`;
+      slotEl.style.height = `${slot.h}%`;
+      slotEl.style.zIndex = `${slot.zIndex}`;
+      slotEl.style.transform = `rotate(${slot.rot}deg)`;
+      const imgEl = slotEl.querySelector('img');
+      if (imgEl) {
+        const ix = slot.imgX || 0;
+        const iy = slot.imgY || 0;
+        const isc = slot.imgScale || 1;
+        imgEl.style.transform = `translate3d(${ix}%, ${iy}%, 0) scale(${isc})`;
+      }
+    }
+
+    function renderCollageBgPhotoDOM() {
+      const wrap = document.getElementById('collage-bg-photo-wrap');
+      const img = document.getElementById('collage-bg-photo-img');
+      const tint = document.getElementById('collage-bg-tint-layer');
+      if (!wrap || !img || !tint) return;
+
+      if (!state.collageBgPhoto) {
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      const targetSrc = fastPhotoUrl(state.collageBgPhoto, 720);
+      if (img.dataset.bgId !== state.collageBgPhoto.id) {
+        img.dataset.bgId = state.collageBgPhoto.id;
+        img.src = targetSrc;
+      }
+      img.style.filter = `blur(${state.collageBgBlur}px)`;
+      tint.style.backgroundColor = state.collageBg;
+      tint.style.opacity = String(state.collageBgTint);
+    }
+
+    function updateCollageBgBlurSettings() {
+      const blurSl = document.getElementById('collage-bg-blur-slider');
+      const tintSl = document.getElementById('collage-bg-tint-slider');
+      if (blurSl) state.collageBgBlur = parseFloat(blurSl.value) || 0;
+      if (tintSl) state.collageBgTint = (parseFloat(tintSl.value) || 46) / 100;
+      if (!state.collageBgPhoto && state.collagePhotos.length > 0) {
+        state.collageBgPhoto = state.collagePhotos[0];
+        syncCollageStyleBadges();
+      }
+      renderCollageBgPhotoDOM();
+    }
+
+    function openBgPhotoPicker() {
+      state.pickerTargetMode = 'bgPhoto';
+      openCollagePhotoPicker();
+    }
+
+    function clearCollageBgPhoto() {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageBgPhoto = null;
+      syncCollageStyleBadges();
+      renderCollageBgPhotoDOM();
+      showToast('Foto de fondo quitada');
+    }
+
     function renderCollageStage() {
       const stage = document.getElementById('collage-stage');
+      if (!stage) return;
       stage.style.backgroundColor = state.collageBg;
+      renderCollageBgPhotoDOM();
 
       const headEl = document.getElementById('collage-headline-render');
       const subEl = document.getElementById('collage-subline-render');
-      headEl.style.color = state.collageInk;
-      subEl.style.color = state.collageInk;
+      if (headEl) headEl.style.color = state.collageInk;
+      if (subEl) subEl.style.color = state.collageInk;
+      if (headEl) headEl.className = `${FONT_CLASS_MAP[state.collageFont] || FONT_CLASS_MAP.display} leading-none`;
 
-      const fontClasses = {
-        display: 'font-display italic font-bold',
-        brutal: 'font-brutal font-extrabold uppercase tracking-tighter',
-        serif: 'font-serif font-semibold',
-        hand: 'font-hand font-bold',
-        mono: 'font-mono font-bold tracking-wider'
+      const frameMap = {
+        clean: 'frame-clean',
+        instant: 'frame-instant',
+        passepartout: 'frame-passepartout',
+        washi: 'frame-washi',
+        goldline: 'frame-goldline',
+        heirloom: 'frame-heirloom',
+        film: 'frame-film',
+        stamp: 'frame-stamp'
       };
-      headEl.className = `${fontClasses[state.collageFont] || fontClasses.display} leading-none`;
+      const frameClass = frameMap[state.collageFrame] || 'frame-clean';
 
       const layers = document.getElementById('collage-layers');
+      if (!layers) return;
       layers.innerHTML = state.collageSlots.map((slot, idx) => {
-        const frameClass =
-          state.collageFrame === 'instant' ? 'bg-[#FCFBF7] p-1.5 pb-4 shadow-xl border border-black/10' :
-          state.collageFrame === 'washi' ? 'frame-washi' :
-          state.collageFrame === 'brutalist' ? 'frame-brutalist' :
-          state.collageFrame === 'film' ? 'bg-[#121110] p-1.5 shadow-xl border border-amber-400/30' :
-          state.collageFrame === 'deckle' ? 'frame-deckle' :
-          state.collageFrame === 'goldline' ? 'frame-goldline' :
-          'shadow-lg';
-
+        const selectedClass = (state.activeStickerIdx < 0 && idx === state.activeSlotIdx) ? 'collage-slot-selected' : '';
         const src = fastPhotoUrl(slot.photo, 900);
         const fb = fallbackPhotoUrl(slot.photo, 900);
+        const ix = slot.imgX || 0;
+        const iy = slot.imgY || 0;
+        const isc = slot.imgScale || 1;
 
         return `
           <div
@@ -3790,16 +4664,17 @@
               z-index:${slot.zIndex};
               transform: rotate(${slot.rot}deg);
             "
-            class="collage-slot absolute ${frameClass} overflow-hidden cursor-grab active:cursor-grabbing select-none"
+            class="collage-slot absolute ${frameClass} ${selectedClass} overflow-hidden cursor-grab active:cursor-grabbing select-none"
           >
+            <span class="collage-slot-badge">#${idx + 1}</span>
             <div class="w-full h-full overflow-hidden relative bg-stone-300/40">
               <img
                 src="${src}"
                 data-fallback="${fb}"
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src=this.dataset.fallback;}"
                 draggable="false"
-                style="transform: scale(${slot.imgScale});"
-                class="w-full h-full object-cover pointer-events-none origin-center"
+                style="transform: translate3d(${ix}%, ${iy}%, 0) scale(${isc});"
+                class="w-full h-full object-cover pointer-events-none origin-center will-change-transform"
               />
             </div>
           </div>
@@ -3807,140 +4682,284 @@
       }).join('');
     }
 
-    let activePointers = new Map();
-    let initialPinchDist = 0;
-    let initialPinchAngle = 0;
-    let initialSlotScale = 1;
-    let initialSlotRot = 0;
+    let activeSlotGesture = null;
 
     function startSlotGesture(e, idx) {
       e.stopPropagation();
-      pushCollageUndoState();
-      state.activeSlotIdx = idx;
+      if (e.cancelable) e.preventDefault();
       const slot = state.collageSlots[idx];
-      document.getElementById('collage-active-photo-bar').classList.remove('hidden');
-      document.getElementById('active-slot-label').textContent = `#${idx + 1}`;
-      document.getElementById('slot-scale-slider').value = slot.imgScale;
-      document.getElementById('slot-rot-slider').value = slot.rot;
+      if (!slot) return;
 
-      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      e.currentTarget.setPointerCapture(e.pointerId);
-
-      const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
-
-      if (activePointers.size === 2) {
-        const pts = Array.from(activePointers.values());
-        initialPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-        initialPinchAngle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
-        initialSlotScale = slot.imgScale;
-        initialSlotRot = slot.rot;
+      if (activeSlotGesture && activeSlotGesture.slotIdx !== idx) {
+        activeSlotGesture.cleanup();
       }
 
-      const onMove = (ev) => {
-        const prev = activePointers.get(ev.pointerId);
-        if (!prev) return;
-        const dx = ev.clientX - prev.x;
-        const dy = ev.clientY - prev.y;
-        activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      selectCollageSlot(idx, false);
+      document.getElementById('collage-active-photo-bar').classList.remove('hidden');
 
-        if (activePointers.size === 2) {
-          const pts = Array.from(activePointers.values());
-          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-          const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
-          if (initialPinchDist > 0) {
-            slot.imgScale = Math.max(0.5, Math.min(2.5, initialSlotScale * (dist / initialPinchDist)));
-            document.getElementById('slot-scale-slider').value = slot.imgScale;
+      const slotEl = e.currentTarget;
+      if (slotEl && slotEl.setPointerCapture) {
+        try { slotEl.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+
+      if (!activeSlotGesture) {
+        const pointers = new Map();
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
+        const initialSnapshot = JSON.stringify(slot);
+        let undoCommitted = false;
+
+        const commitUndoOnce = () => {
+          if (undoCommitted) return;
+          undoCommitted = true;
+          const prevSlot = JSON.parse(initialSnapshot);
+          const curSlot = { ...state.collageSlots[idx] };
+          state.collageSlots[idx] = prevSlot;
+          pushCollageUndoState();
+          state.collageSlots[idx] = curSlot;
+        };
+
+        const stateBox = {
+          slotIdx: idx,
+          pointers,
+          initialPinchDist: 0,
+          initialPinchAngle: 0,
+          initialCardW: slot.w,
+          initialCardH: slot.h,
+          initialCenterX: slot.x + slot.w / 2,
+          initialCenterY: slot.y + slot.h / 2,
+          initialSlotRot: slot.rot || 0,
+          cleanup: null
+        };
+
+        const onMove = (ev) => {
+          const prev = stateBox.pointers.get(ev.pointerId);
+          if (!prev) return;
+          const dx = ev.clientX - prev.x;
+          const dy = ev.clientY - prev.y;
+          stateBox.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+          const s = state.collageSlots[idx];
+          if (!s) return;
+
+          if (stateBox.pointers.size >= 2) {
+            const pts = Array.from(stateBox.pointers.values());
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
+
+            if (stateBox.initialPinchDist > 8) {
+              commitUndoOnce();
+              const ratio = dist / stateBox.initialPinchDist;
+              const newW = Math.max(14, Math.min(96, stateBox.initialCardW * ratio));
+              const appliedRatio = newW / Math.max(1, stateBox.initialCardW);
+              const newH = stateBox.initialCardH * appliedRatio;
+              s.w = newW;
+              s.h = newH;
+              s.x = stateBox.initialCenterX - newW / 2;
+              s.y = stateBox.initialCenterY - newH / 2;
+
+              const cardSl = document.getElementById('card-scale-slider');
+              if (cardSl) {
+                const baseW = s.baseW || newW;
+                cardSl.value = Math.max(0.5, Math.min(1.8, newW / baseW)).toFixed(2);
+              }
+            }
+
+            let deltaAngle = angle - stateBox.initialPinchAngle;
+            while (deltaAngle > 180) deltaAngle -= 360;
+            while (deltaAngle < -180) deltaAngle += 360;
+            if (Math.abs(deltaAngle) > 0.4) {
+              commitUndoOnce();
+              s.rot = Math.max(-90, Math.min(90, Math.round(stateBox.initialSlotRot + deltaAngle)));
+              const rotSl = document.getElementById('slot-rot-slider');
+              if (rotSl) rotSl.value = s.rot;
+            }
+          } else if (Math.hypot(dx, dy) > 0.5) {
+            commitUndoOnce();
+            if (state.slotGestureMode === 'pan') {
+              const slotRect = slotEl.getBoundingClientRect();
+              const maxPan = Math.max(35, ((s.imgScale || 1) - 1) * 55 + 30);
+              s.imgX = Math.max(-maxPan, Math.min(maxPan, (s.imgX || 0) + (dx / Math.max(40, slotRect.width)) * 100));
+              s.imgY = Math.max(-maxPan, Math.min(maxPan, (s.imgY || 0) + (dy / Math.max(40, slotRect.height)) * 100));
+            } else {
+              s.x = Math.max(-35, Math.min(92, s.x + (dx / stageRect.width) * 100));
+              s.y = Math.max(-35, Math.min(92, s.y + (dy / stageRect.height) * 100));
+            }
           }
-          slot.rot = Math.round(initialSlotRot + (angle - initialPinchAngle));
-          document.getElementById('slot-rot-slider').value = Math.max(-45, Math.min(45, slot.rot));
-        } else {
-          slot.x += (dx / stageRect.width) * 100;
-          slot.y += (dy / stageRect.height) * 100;
-        }
-        renderCollageStage();
-      };
+          applySlotTransformDOM(idx);
+        };
 
-      const onUp = (ev) => {
-        activePointers.delete(ev.pointerId);
-        if (activePointers.size === 0) {
+        const cleanup = () => {
           window.removeEventListener('pointermove', onMove);
           window.removeEventListener('pointerup', onUp);
-        }
-      };
+          window.removeEventListener('pointercancel', onUp);
+          activeSlotGesture = null;
+        };
 
-      window.addEventListener('pointermove', onMove);
-      window.addEventListener('pointerup', onUp);
+        const onUp = (ev) => {
+          stateBox.pointers.delete(ev.pointerId);
+          if (stateBox.pointers.size === 1) {
+            stateBox.initialPinchDist = 0;
+          } else if (stateBox.pointers.size === 0) {
+            cleanup();
+          }
+        };
+
+        stateBox.cleanup = cleanup;
+        activeSlotGesture = stateBox;
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      } else {
+        activeSlotGesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeSlotGesture.pointers.size === 2) {
+          const pts = Array.from(activeSlotGesture.pointers.values());
+          activeSlotGesture.initialPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          activeSlotGesture.initialPinchAngle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
+          activeSlotGesture.initialCardW = slot.w;
+          activeSlotGesture.initialCardH = slot.h;
+          activeSlotGesture.initialCenterX = slot.x + slot.w / 2;
+          activeSlotGesture.initialCenterY = slot.y + slot.h / 2;
+          activeSlotGesture.initialSlotRot = slot.rot || 0;
+        }
+      }
     }
 
     function setActiveSlotScale(val) {
-      const slot = state.collageSlots[state.activeSlotIdx];
+      const idx = state.activeSlotIdx;
+      const slot = state.collageSlots[idx];
       if (!slot) return;
-      slot.imgScale = parseFloat(val);
-      renderCollageStage();
+      slot.imgScale = parseFloat(val) || 1;
+      applySlotTransformDOM(idx);
     }
 
     function setActiveSlotRot(val) {
-      const slot = state.collageSlots[state.activeSlotIdx];
+      const idx = state.activeSlotIdx;
+      const slot = state.collageSlots[idx];
       if (!slot) return;
-      slot.rot = parseFloat(val);
-      renderCollageStage();
+      slot.rot = parseFloat(val) || 0;
+      applySlotTransformDOM(idx);
     }
 
     function bringActiveSlotFront() {
-      pushCollageUndoState();
-      const slot = state.collageSlots[state.activeSlotIdx];
+      const idx = state.activeSlotIdx;
+      const slot = state.collageSlots[idx];
       if (!slot) return;
+      pushCollageUndoState();
       const maxZ = Math.max(...state.collageSlots.map(s => s.zIndex));
       slot.zIndex = maxZ + 1;
-      renderCollageStage();
+      applySlotTransformDOM(idx);
     }
 
-    function setCollagePreset(preset) {
-      pushCollageUndoState();
-      playFoley('click');
+    function setCollagePreset(preset, silentInit = false) {
+      if (!silentInit) {
+        pushCollageUndoState();
+        playFoley('click');
+      }
       state.collagePreset = preset;
+      state.activeStickerIdx = -1;
+      const sizeEl = document.getElementById('collage-text-size');
+      const rotEl = document.getElementById('collage-text-rot');
 
-      if (preset === 'bento') {
+      if (preset === 'vogue') {
         state.collageFrame = 'clean';
-        state.collageFont = 'brutal';
-        state.collageBg = '#EFECE6';
-        state.collageInk = '#121212';
-        state.collageStickers = [{ type: 'star', x: 82, y: 82, rot: 10 }];
-      } else if (preset === 'gallery') {
-        state.collageFrame = 'clean';
-        state.collageFont = 'serif';
-        state.collageBg = '#FAF7F2';
-        state.collageInk = '#1F1C18';
-        state.collageStickers = [];
-      } else if (preset === 'wabisabi') {
+        state.collageFont = 'bodoni';
+        state.collageBg = '#FAF6EE';
+        state.collageInk = '#1A1714';
+        state.collageBgPhoto = null;
+        state.collageTextHighlight = 'none';
+        state.collageTextOnTop = true;
+        state.collageTextPos = { x: 50, y: 5, align: 'center', rot: 0, size: 28 };
+        if (sizeEl) sizeEl.value = 28;
+        if (rotEl) rotEl.value = 0;
+        state.collageStickers = [
+          { type: 'seal', variant: 1, x: 56, y: 90, rot: 0, scale: 0.95 }
+        ];
+      } else if (preset === 'carta') {
         state.collageFrame = 'washi';
         state.collageFont = 'display';
-        state.collageBg = '#EAE4D7';
+        state.collageBg = '#F4EFE6';
         state.collageInk = '#1F1C18';
-        state.collageStickers = [{ type: 'washi', x: 14, y: 4, rot: -5 }];
-      } else if (preset === 'velooro') {
+        state.collageBgPhoto = null;
+        state.collageTextHighlight = 'paper';
+        state.collageTextOnTop = true;
+        state.collageTextPos = { x: 50, y: 83, align: 'center', rot: -1, size: 25 };
+        if (sizeEl) sizeEl.value = 25;
+        if (rotEl) rotEl.value = -1;
+        state.collageStickers = [
+          { type: 'washi', variant: 0, x: 14, y: 4, rot: -6, scale: 1 },
+          { type: 'star', variant: 0, x: 76, y: 12, rot: 12, scale: 0.95 }
+        ];
+      } else if (preset === 'gala') {
         state.collageFrame = 'goldline';
-        state.collageFont = 'display';
+        state.collageFont = 'cinzel';
         state.collageBg = '#141312';
         state.collageInk = '#E6C78E';
-        state.collageStickers = [{ type: 'star', x: 80, y: 5, rot: 10 }];
-      } else if (preset === 'contact') {
+        state.collageBgPhoto = null;
+        state.collageTextHighlight = 'frosted';
+        state.collageTextOnTop = true;
+        state.collageTextPos = { x: 50, y: 83, align: 'center', rot: 0, size: 22 };
+        if (sizeEl) sizeEl.value = 22;
+        if (rotEl) rotEl.value = 0;
+        state.collageStickers = [
+          { type: 'star', variant: 3, x: 79, y: 5, rot: 8, scale: 1 },
+          { type: 'seal', variant: 2, x: 8, y: 5, rot: 0, scale: 0.9 }
+        ];
+      } else if (preset === 'museo') {
+        state.collageFrame = 'passepartout';
+        state.collageFont = 'instrument';
+        state.collageBg = '#E5DCCB';
+        state.collageInk = '#231C14';
+        state.collageBgPhoto = null;
+        state.collageTextHighlight = 'none';
+        state.collageTextOnTop = true;
+        state.collageTextPos = { x: 50, y: 84, align: 'center', rot: 0, size: 27 };
+        if (sizeEl) sizeEl.value = 27;
+        if (rotEl) rotEl.value = 0;
+        state.collageStickers = [];
+      } else if (preset === 'rollo35') {
         state.collageFrame = 'film';
-        state.collageFont = 'mono';
+        state.collageFont = 'dmmono';
         state.collageBg = '#141312';
         state.collageInk = '#F5EFE6';
-        state.collageStickers = [{ type: 'stamp', x: 62, y: 86, rot: 0 }];
+        state.collageBgPhoto = null;
+        state.collageTextHighlight = 'editorial';
+        state.collageTextOnTop = true;
+        state.collageTextPos = { x: 50, y: 84, align: 'center', rot: 0, size: 20 };
+        if (sizeEl) sizeEl.value = 20;
+        if (rotEl) rotEl.value = 0;
+        state.collageStickers = [
+          { type: 'stamp', variant: 0, x: 46, y: 90, rot: 0, scale: 0.95 }
+        ];
       } else {
-        state.collageFrame = 'clean';
-        state.collageFont = 'display';
-        state.collageBg = '#EFECE6';
-        state.collageInk = '#1F1C18';
-        state.collageStickers = [];
+        // postal / Cristal Blur
+        state.collageFrame = 'stamp';
+        state.collageFont = 'italiana';
+        state.collageBg = '#DEC2B8';
+        state.collageInk = '#2B1916';
+        state.collageBgPhoto = state.collagePhotos[0] || null;
+        state.collageBgBlur = 20;
+        state.collageBgTint = 0.42;
+        state.collageTextHighlight = 'frosted';
+        state.collageTextOnTop = true;
+        state.collageTextPos = { x: 50, y: 83, align: 'center', rot: 0, size: 26 };
+        if (sizeEl) sizeEl.value = 26;
+        if (rotEl) rotEl.value = 0;
+        if (document.getElementById('collage-bg-blur-slider')) document.getElementById('collage-bg-blur-slider').value = 20;
+        if (document.getElementById('collage-bg-tint-slider')) document.getElementById('collage-bg-tint-slider').value = 42;
+        state.collageStickers = [
+          { type: 'seal', variant: 3, x: 73, y: 6, rot: 10, scale: 1 },
+          { type: 'washi', variant: 2, x: 10, y: 5, rot: -8, scale: 0.95 }
+        ];
       }
 
-      document.getElementById('collage-font-select').value = state.collageFont;
+      if (document.getElementById('collage-font-select')) {
+        document.getElementById('collage-font-select').value = state.collageFont;
+      }
+      syncCollageStyleBadges();
       buildCollageSlots();
       renderCollageStickers();
+      updateCollageText();
     }
 
     function shuffleCollageOrder() {
@@ -3955,13 +4974,19 @@
       playFoley('click');
       state.collageBg = bg;
       state.collageInk = ink;
+      const picker = document.getElementById('collage-text-color-picker');
+      if (picker && /^#[0-9A-Fa-f]{6}$/.test(ink)) picker.value = ink;
+      syncCollageStyleBadges();
       renderCollageStage();
+      renderCollageStickers();
+      updateCollageText();
     }
 
     function setCollageFrame(frame) {
       pushCollageUndoState();
       playFoley('click');
       state.collageFrame = frame;
+      syncCollageStyleBadges();
       renderCollageStage();
     }
 
@@ -3970,75 +4995,225 @@
       playFoley('click');
       state.collageFont = fontKey;
       renderCollageStage();
+      updateCollageText();
     }
 
     function setCollageTextColor(hex) {
       state.collageInk = hex;
       const picker = document.getElementById('collage-text-color-picker');
       if (picker && /^#[0-9A-Fa-f]{6}$/.test(hex)) picker.value = hex;
+      renderCollageStickers();
       updateCollageText();
+    }
+
+    function setCollageTextHighlight(type) {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageTextHighlight = type;
+      syncCollageStyleBadges();
+      updateCollageText();
+    }
+
+    function toggleCollageTextLayerOrder() {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageTextOnTop = !state.collageTextOnTop;
+      syncCollageStyleBadges();
+      updateCollageText();
+      showToast(state.collageTextOnTop ? 'Texto encima de las fotos' : 'Texto intercalado detrás de fotos');
+    }
+
+    function autoMakeSpaceForText() {
+      pushCollageUndoState();
+      playFoley('click');
+      buildCollageSlots();
+      showToast('Fotos reacomodadas alrededor del texto');
     }
 
     function setCollageTextPresetPos(pos) {
+      pushCollageUndoState();
       if (pos === 'top') {
-        state.collageTextPos = { x: 6, y: 6, align: 'left' };
-      } else if (pos === 'center') {
-        state.collageTextPos = { x: 50, y: 46, align: 'center' };
+        state.collageTextPos = { ...state.collageTextPos, x: 50, y: 5, align: 'center' };
       } else {
-        state.collageTextPos = { x: 6, y: 81, align: 'left' };
+        state.collageTextPos = { ...state.collageTextPos, x: 50, y: 83, align: 'center' };
       }
+      buildCollageSlots();
       updateCollageText();
     }
 
-    function dragCollageText(e) {
+    // Multi-touch 1 y 2 dedos para el Texto (1 dedo mueve con guías magnéticas, 2 dedos escalan tamaño y giran)
+    let activeTextGesture = null;
+    function startTextGesture(e) {
       e.stopPropagation();
+      if (e.cancelable) e.preventDefault();
+      state.activeSlotIdx = -1;
+      state.activeStickerIdx = -1;
+      updateSelectionHighlightsDOM();
       switchCollageToolTab('text');
-      const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
-      let prevX = e.clientX;
-      let prevY = e.clientY;
-      e.currentTarget.setPointerCapture(e.pointerId);
 
-      const onMove = (ev) => {
-        const dx = ev.clientX - prevX;
-        const dy = ev.clientY - prevY;
-        prevX = ev.clientX;
-        prevY = ev.clientY;
-        state.collageTextPos.x = Math.max(2, Math.min(92, state.collageTextPos.x + (dx / stageRect.width) * 100));
-        state.collageTextPos.y = Math.max(2, Math.min(90, state.collageTextPos.y + (dy / stageRect.height) * 100));
-        updateCollageText();
-      };
-      const onUp = () => {
-        window.removeEventListener('pointermove', onMove);
-        window.removeEventListener('pointerup', onUp);
-      };
-      window.addEventListener('pointermove', onMove);
-      window.addEventListener('pointerup', onUp);
+      const overlayBox = document.getElementById('collage-text-overlay');
+      if (overlayBox && overlayBox.setPointerCapture) {
+        try { overlayBox.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+
+      const sizeInput = document.getElementById('collage-text-size');
+      const rotInput = document.getElementById('collage-text-rot');
+
+      if (!activeTextGesture) {
+        const pointers = new Map();
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const stageRect = document.getElementById('collage-stage').getBoundingClientRect();
+        let undoCommitted = false;
+
+        const commitUndoOnce = () => {
+          if (undoCommitted) return;
+          undoCommitted = true;
+          pushCollageUndoState();
+        };
+
+        const box = {
+          pointers,
+          initialDist: 0,
+          initialAngle: 0,
+          initialSize: parseFloat(sizeInput?.value || 24),
+          initialRot: parseFloat(rotInput?.value || 0),
+          cleanup: null
+        };
+
+        const onMove = (ev) => {
+          const prev = box.pointers.get(ev.pointerId);
+          if (!prev) return;
+          const dx = ev.clientX - prev.x;
+          const dy = ev.clientY - prev.y;
+          box.pointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+
+          if (box.pointers.size >= 2) {
+            const pts = Array.from(box.pointers.values());
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            const angle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
+
+            if (box.initialDist > 8 && sizeInput) {
+              commitUndoOnce();
+              const nextSize = Math.max(14, Math.min(54, Math.round(box.initialSize * (dist / box.initialDist))));
+              sizeInput.value = nextSize;
+            }
+            let dAng = angle - box.initialAngle;
+            while (dAng > 180) dAng -= 360;
+            while (dAng < -180) dAng += 360;
+            if (Math.abs(dAng) > 0.4 && rotInput) {
+              commitUndoOnce();
+              const nextRot = Math.max(-45, Math.min(45, Math.round(box.initialRot + dAng)));
+              rotInput.value = nextRot;
+            }
+            updateCollageText();
+          } else if (Math.hypot(dx, dy) > 1.5) {
+            commitUndoOnce();
+            let nx = state.collageTextPos.x + (dx / stageRect.width) * 100;
+            let ny = state.collageTextPos.y + (dy / stageRect.height) * 100;
+
+            // Guía magnética al centro horizontal/vertical
+            const snapV = document.getElementById('collage-snap-v');
+            const snapH = document.getElementById('collage-snap-h');
+            if (Math.abs(nx - 50) < 2.2) {
+              nx = 50;
+              if (snapV) snapV.classList.remove('hidden');
+            } else if (snapV) {
+              snapV.classList.add('hidden');
+            }
+            if (Math.abs(ny - 50) < 2.2) {
+              ny = 50;
+              if (snapH) snapH.classList.remove('hidden');
+            } else if (snapH) {
+              snapH.classList.add('hidden');
+            }
+
+            state.collageTextPos.x = Math.max(8, Math.min(92, nx));
+            state.collageTextPos.y = Math.max(4, Math.min(91, ny));
+            updateCollageText();
+          }
+        };
+
+        const cleanup = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          document.getElementById('collage-snap-v')?.classList.add('hidden');
+          document.getElementById('collage-snap-h')?.classList.add('hidden');
+          activeTextGesture = null;
+        };
+
+        const onUp = (ev) => {
+          box.pointers.delete(ev.pointerId);
+          if (box.pointers.size === 1) {
+            box.initialDist = 0;
+          } else if (box.pointers.size === 0) {
+            cleanup();
+          }
+        };
+
+        box.cleanup = cleanup;
+        activeTextGesture = box;
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+      } else {
+        activeTextGesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeTextGesture.pointers.size === 2) {
+          const pts = Array.from(activeTextGesture.pointers.values());
+          activeTextGesture.initialDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          activeTextGesture.initialAngle = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x) * (180 / Math.PI);
+          activeTextGesture.initialSize = parseFloat(sizeInput?.value || 24);
+          activeTextGesture.initialRot = parseFloat(rotInput?.value || 0);
+        }
+      }
     }
 
     function updateCollageText() {
       const headEl = document.getElementById('collage-headline-render');
       const subEl = document.getElementById('collage-subline-render');
       const overlayBox = document.getElementById('collage-text-overlay');
+      if (!headEl || !subEl || !overlayBox) return;
+
       const sizeVal = document.getElementById('collage-text-size').value;
       const rotVal = document.getElementById('collage-text-rot').value;
-      const pos = state.collageTextPos || { x: 6, y: 81, align: 'left' };
+      const pos = state.collageTextPos || { x: 50, y: 83, align: 'center' };
+      const darkPaper = isDarkHex(state.collageBg);
 
       headEl.textContent = document.getElementById('collage-input-title').value;
       subEl.textContent = document.getElementById('collage-input-sub').value;
       headEl.style.fontSize = `${sizeVal}px`;
-      headEl.style.color = state.collageInk;
-      subEl.style.color = state.collageInk;
 
+      // Aplicar clase de etiqueta/resaltado
+      overlayBox.classList.remove('text-hl-none', 'text-hl-frosted', 'text-hl-paper', 'text-hl-tape', 'text-hl-editorial', 'text-hl-outline', 'hl-dark');
+      const hl = state.collageTextHighlight || 'none';
+      overlayBox.classList.add(`text-hl-${hl}`);
+      if (darkPaper) overlayBox.classList.add('hl-dark');
+
+      // En pleca editorial sólida invertimos color de texto para contraste garantizado
+      if (hl === 'editorial') {
+        const editorialInk = darkPaper ? '#1C1915' : '#FAF6EE';
+        headEl.style.color = editorialInk;
+        subEl.style.color = editorialInk;
+      } else {
+        headEl.style.color = state.collageInk;
+        subEl.style.color = state.collageInk;
+      }
+
+      overlayBox.style.zIndex = state.collageTextOnTop ? '30' : '3';
       overlayBox.style.left = `${pos.x}%`;
       overlayBox.style.top = `${pos.y}%`;
-      overlayBox.style.textAlign = pos.align || 'left';
+      overlayBox.style.textAlign = pos.align || 'center';
       const centerShift = pos.align === 'center' ? 'translateX(-50%) ' : '';
       overlayBox.style.transform = `${centerShift}rotate(${rotVal}deg)`;
     }
 
     function openCollagePhotoPicker() {
       playFoley('click');
-      state.collageTempSelection = new Set(state.collagePhotos.map(p => p.id));
+      if (state.pickerTargetMode === 'bgPhoto') {
+        state.collageTempSelection = new Set(state.collageBgPhoto ? [state.collageBgPhoto.id] : []);
+      } else {
+        state.collageTempSelection = new Set(state.collagePhotos.map(p => p.id));
+      }
       renderCollagePickerGrid();
       document.getElementById('collage-picker-modal').classList.remove('hidden');
     }
@@ -4049,7 +5224,10 @@
         ...(state.moments.mirador || []),
         ...(state.moments.fiesta || [])
       ];
-      document.getElementById('picker-selected-count').textContent = `${state.collageTempSelection.size} de 9 seleccionadas`;
+      const isBgMode = state.pickerTargetMode === 'bgPhoto';
+      document.getElementById('picker-selected-count').textContent = isBgMode
+        ? 'Elige 1 foto para fondo Cristal Blur'
+        : `${state.collageTempSelection.size} de 9 seleccionadas`;
 
       document.getElementById('collage-picker-grid').innerHTML = all.map(p => {
         const active = state.collageTempSelection.has(p.id);
@@ -4064,6 +5242,12 @@
 
     function togglePickerPhoto(id) {
       playFoley('click');
+      if (state.pickerTargetMode === 'bgPhoto') {
+        state.collageTempSelection.clear();
+        state.collageTempSelection.add(id);
+        renderCollagePickerGrid();
+        return;
+      }
       if (state.collageTempSelection.has(id)) {
         state.collageTempSelection.delete(id);
       } else {
@@ -4077,125 +5261,522 @@
     }
 
     function confirmCollageSelection() {
+      const map = getAllPhotosMap();
+      if (state.pickerTargetMode === 'bgPhoto') {
+        const chosenId = Array.from(state.collageTempSelection)[0];
+        state.pickerTargetMode = 'collage';
+        closeModal('collage-picker-modal');
+        if (chosenId && map.get(chosenId)) {
+          pushCollageUndoState();
+          state.collageBgPhoto = map.get(chosenId);
+          syncCollageStyleBadges();
+          renderCollageBgPhotoDOM();
+          showToast('✦ Fondo Cristal Blur actualizado');
+        }
+        return;
+      }
+
       if (state.collageTempSelection.size < 2) {
         showToast('Elige al menos 2 fotos');
         return;
       }
       pushCollageUndoState();
-      const map = getAllPhotosMap();
       state.collagePhotos = Array.from(state.collageTempSelection).map(id => map.get(id)).filter(Boolean);
       closeModal('collage-picker-modal');
       buildCollageSlots();
     }
 
-    async function exportCollageHighRes(format = 'post', shareMode = false) {
+    // =========================================================================
+    // MOTOR DE ANIMACIÓN EN VIVO + RENDER UNIFICADO (FOTO HD, VIDEO Y CARRUSEL)
+    // =========================================================================
+    let collageAnimRaf = null;
+    let collageAnimStartMs = performance.now();
+
+    function setCollageAnimation(mode) {
+      pushCollageUndoState();
       playFoley('click');
-      const isStory = format === 'story';
-      showToast(shareMode ? 'Preparando póster para compartir...' : (isStory ? 'Exportando Story IG (1080×1920)...' : 'Exportando Post (1500×2000)...'));
+      state.collageAnimation = mode;
+      state.collageAnimPlaying = mode !== 'none';
+      collageAnimStartMs = performance.now();
+      syncCollageStyleBadges();
+      const btn = document.getElementById('collage-anim-play-btn');
+      if (btn) btn.textContent = state.collageAnimPlaying ? '⏸ Pausar vista' : '▶ Reproducir';
+      if (mode === 'none') {
+        resetLiveAnimationDOM();
+      }
+    }
 
-      const W = isStory ? 1080 : 1500;
-      const H = isStory ? 1920 : 2000;
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
+    function toggleCollageAnimationPreview() {
+      if (state.collageAnimation === 'none') {
+        setCollageAnimation('breathe');
+        return;
+      }
+      state.collageAnimPlaying = !state.collageAnimPlaying;
+      collageAnimStartMs = performance.now();
+      const btn = document.getElementById('collage-anim-play-btn');
+      if (btn) btn.textContent = state.collageAnimPlaying ? '⏸ Pausar vista' : '▶ Reproducir';
+      if (!state.collageAnimPlaying) resetLiveAnimationDOM();
+    }
 
-      ctx.fillStyle = state.collageBg;
+    function resetLiveAnimationDOM() {
+      document.querySelectorAll('#collage-layers .collage-slot').forEach((el) => {
+        const idx = parseInt(el.dataset.slot, 10);
+        const slot = state.collageSlots[idx];
+        if (!slot) return;
+        el.style.opacity = '1';
+        el.style.transform = `rotate(${slot.rot || 0}deg)`;
+        const img = el.querySelector('img');
+        if (img) {
+          img.style.transform = `translate3d(${slot.imgX || 0}%, ${slot.imgY || 0}%, 0) scale(${slot.imgScale || 1})`;
+        }
+      });
+    }
+
+    function computeSlotAnimState(mode, tNorm, idx) {
+      const phase = tNorm * Math.PI * 2;
+      if (mode === 'breathe') {
+        const wave = Math.sin(phase + idx * 0.9);
+        return {
+          dxPct: 0,
+          dyPct: wave * 0.45,
+          dRot: wave * 0.6,
+          zoomMul: 1 + (0.5 + 0.5 * Math.sin(phase + idx * 0.7)) * 0.06,
+          alpha: 1
+        };
+      }
+      if (mode === 'cascade') {
+        const delay = Math.min(0.45, idx * 0.09);
+        const local = Math.max(0, Math.min(1, (tNorm - delay) / 0.32));
+        const ease = 1 - Math.pow(1 - local, 3);
+        return {
+          dxPct: 0,
+          dyPct: (1 - ease) * 4.5,
+          dRot: (1 - ease) * (idx % 2 === 0 ? -2.5 : 2.5),
+          zoomMul: 1 + tNorm * 0.04,
+          alpha: ease
+        };
+      }
+      if (mode === 'film35') {
+        const jitterX = Math.sin(phase * 6 + idx * 2.1) * 0.28;
+        const jitterY = Math.cos(phase * 5 + idx * 1.7) * 0.35;
+        return {
+          dxPct: jitterX,
+          dyPct: jitterY,
+          dRot: Math.sin(phase * 3 + idx) * 0.35,
+          zoomMul: 1.02 + Math.sin(phase + idx) * 0.02,
+          alpha: 0.96 + 0.04 * Math.sin(phase * 8)
+        };
+      }
+      if (mode === 'drift') {
+        const w1 = Math.sin(phase + idx * 1.3);
+        const w2 = Math.cos(phase + idx * 0.8);
+        return {
+          dxPct: w1 * 0.8,
+          dyPct: w2 * 0.8,
+          dRot: w1 * 1.4,
+          zoomMul: 1.02,
+          alpha: 1
+        };
+      }
+      return { dxPct: 0, dyPct: 0, dRot: 0, zoomMul: 1, alpha: 1 };
+    }
+
+    function startCollageAnimationLoop() {
+      if (collageAnimRaf) cancelAnimationFrame(collageAnimRaf);
+      const tick = (now) => {
+        const inCollage = document.getElementById('view-collage')?.classList.contains('scene-active');
+        if (inCollage && state.collageAnimPlaying && state.collageAnimation !== 'none' && !activeSlotGesture) {
+          const tNorm = ((now - collageAnimStartMs) % 4000) / 4000;
+          document.querySelectorAll('#collage-layers .collage-slot').forEach((el) => {
+            const idx = parseInt(el.dataset.slot, 10);
+            const slot = state.collageSlots[idx];
+            if (!slot) return;
+            const a = computeSlotAnimState(state.collageAnimation, tNorm, idx);
+            el.style.opacity = a.alpha.toFixed(3);
+            el.style.transform = `translate3d(${a.dxPct * 3}px, ${a.dyPct * 4}px, 0) rotate(${(slot.rot || 0) + a.dRot}deg)`;
+            const img = el.querySelector('img');
+            if (img) {
+              img.style.transform = `translate3d(${slot.imgX || 0}%, ${slot.imgY || 0}%, 0) scale(${(slot.imgScale || 1) * a.zoomMul})`;
+            }
+          });
+        }
+        collageAnimRaf = requestAnimationFrame(tick);
+      };
+      collageAnimRaf = requestAnimationFrame(tick);
+    }
+
+    function drawWrappedCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      if (!text) return 0;
+      const words = String(text).split(/\s+/);
+      let line = '';
+      let offsetY = 0;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line ? (line + ' ' + words[n]) : words[n];
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && line) {
+          ctx.fillText(line, x, y + offsetY);
+          line = words[n];
+          offsetY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y + offsetY);
+        offsetY += lineHeight;
+      }
+      return offsetY;
+    }
+
+    function paintCanvasPaperGrain(ctx, W, H, bgHex) {
+      try {
+        const tile = document.createElement('canvas');
+        tile.width = 96;
+        tile.height = 96;
+        const tctx = tile.getContext('2d');
+        const imgData = tctx.createImageData(96, 96);
+        const data = imgData.data;
+        const dark = isDarkHex(bgHex);
+        for (let i = 0; i < data.length; i += 4) {
+          const v = Math.random() * 255;
+          data[i] = v;
+          data[i + 1] = v;
+          data[i + 2] = v;
+          data[i + 3] = dark ? 10 : 12;
+        }
+        tctx.putImageData(imgData, 0, 0);
+        const pat = ctx.createPattern(tile, 'repeat');
+        if (pat) {
+          ctx.save();
+          ctx.fillStyle = pat;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
+      } catch (_) {}
+    }
+
+    function drawBlurredBackgroundOnCanvas(ctx, W, H, bgImg, blurPx, tintHex, tintAlpha) {
+      if (!bgImg) return;
+      ctx.save();
+      const overscan = 1.18;
+      const ratio = Math.max((W * overscan) / bgImg.width, (H * overscan) / bgImg.height);
+      const dw = bgImg.width * ratio;
+      const dh = bgImg.height * ratio;
+      const dx = (W - dw) / 2;
+      const dy = (H - dh) / 2;
+
+      if ('filter' in ctx && blurPx > 0) {
+        ctx.filter = `blur(${Math.round(blurPx)}px)`;
+        ctx.drawImage(bgImg, dx, dy, dw, dh);
+        ctx.filter = 'none';
+      } else {
+        // Fallback universal compatible con iOS Safari
+        const down = document.createElement('canvas');
+        const factor = Math.max(4, Math.round(blurPx * 0.8));
+        down.width = Math.max(24, Math.round(W / factor));
+        down.height = Math.max(24, Math.round(H / factor));
+        const dctx = down.getContext('2d');
+        dctx.imageSmoothingEnabled = true;
+        dctx.drawImage(bgImg, 0, 0, down.width, down.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.drawImage(down, -W * 0.08, -H * 0.08, W * 1.16, H * 1.16);
+      }
+
+      ctx.globalAlpha = Math.max(0.1, Math.min(0.92, tintAlpha));
+      ctx.fillStyle = tintHex;
       ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
 
-      const sortedSlots = [...state.collageSlots].sort((a, b) => a.zIndex - b.zIndex);
+    function drawCanvasTypographyBlock(ctx, W, H, uiScale, opts) {
+      const {
+        headline,
+        subline,
+        headPx,
+        textRot,
+        tPos,
+        highlight,
+        inkHex,
+        bgHex,
+        fontKey
+      } = opts;
 
-      for (const slot of sortedSlots) {
-        const sx = (slot.x / 100) * W;
-        const sy = (slot.y / 100) * H;
-        const sw = (slot.w / 100) * W;
-        const sh = (slot.h / 100) * H;
+      const subPx = Math.max(18, Math.round(9.5 * uiScale));
+      const maxTextW = W * 0.86;
+      const darkPaper = isDarkHex(bgHex);
 
-        ctx.save();
-        ctx.translate(sx + sw / 2, sy + sh / 2);
-        ctx.rotate((slot.rot * Math.PI) / 180);
+      ctx.save();
+      ctx.translate((tPos.x / 100) * W, (tPos.y / 100) * H + headPx * 0.85);
+      ctx.rotate((textRot * Math.PI) / 180);
+      ctx.textAlign = tPos.align === 'center' ? 'center' : 'left';
 
-        ctx.shadowColor = 'rgba(0,0,0,0.22)';
-        ctx.shadowBlur = 28;
-        ctx.shadowOffsetY = 12;
+      const fontBuilder = CANVAS_FONT_MAP[fontKey] || CANVAS_FONT_MAP.display;
+      ctx.font = fontBuilder(headPx);
+      const measuredW = Math.min(maxTextW, Math.max(240 * uiScale, ctx.measureText(headline || ' ').width + 52 * uiScale));
+      const boxH = headPx * (subline && subline.trim() ? 2.18 : 1.55);
+      const boxX = tPos.align === 'center' ? -measuredW / 2 : -16 * uiScale;
+      const boxY = -headPx * 0.94;
 
-        let pad = 0;
-        let bottomPad = 0;
-        if (state.collageFrame === 'instant') {
-          pad = 16; bottomPad = 50;
-          ctx.fillStyle = '#FCFBF7';
-          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
-        } else if (state.collageFrame === 'washi' || state.collageFrame === 'deckle') {
-          pad = 18; bottomPad = 18;
-          ctx.fillStyle = '#FAF6EE';
-          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
-        } else if (state.collageFrame === 'brutalist') {
-          pad = 12; bottomPad = 12;
-          ctx.fillStyle = '#121212';
-          ctx.fillRect(-sw / 2 + 12, -sh / 2 + 12, sw, sh);
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
-        } else if (state.collageFrame === 'goldline') {
-          pad = 14; bottomPad = 14;
-          ctx.fillStyle = '#141312';
-          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
-          ctx.strokeStyle = '#C6A468';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
-        } else if (state.collageFrame === 'film') {
-          pad = 14; bottomPad = 14;
-          ctx.fillStyle = '#121110';
-          ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
-        }
-
-        ctx.shadowColor = 'transparent';
-        const innerW = sw - pad * 2;
-        const innerH = sh - pad - bottomPad;
-
+      if (highlight === 'frosted') {
+        ctx.fillStyle = darkPaper ? 'rgba(18, 17, 16, 0.72)' : 'rgba(250, 246, 238, 0.76)';
+        ctx.fillRect(boxX, boxY, measuredW, boxH);
+        ctx.strokeStyle = 'rgba(158, 123, 65, 0.45)';
+        ctx.lineWidth = Math.max(1.5, 1.2 * uiScale);
+        ctx.strokeRect(boxX, boxY, measuredW, boxH);
+      } else if (highlight === 'paper') {
+        ctx.fillStyle = darkPaper ? '#161513' : '#FAF6EE';
+        ctx.fillRect(boxX, boxY, measuredW, boxH);
+        ctx.strokeStyle = '#9E7B41';
+        ctx.lineWidth = Math.max(1.5, 1.3 * uiScale);
+        ctx.strokeRect(boxX, boxY, measuredW, boxH);
+      } else if (highlight === 'tape') {
+        ctx.fillStyle = darkPaper ? 'rgba(198, 164, 104, 0.34)' : 'rgba(232, 216, 184, 0.90)';
+        ctx.fillRect(boxX, boxY, measuredW, boxH);
+      } else if (highlight === 'editorial') {
+        ctx.fillStyle = darkPaper ? '#FAF6EE' : '#1C1915';
+        ctx.fillRect(boxX, boxY, measuredW, boxH);
+        ctx.strokeStyle = '#C6A468';
+        ctx.lineWidth = Math.max(2, 1.6 * uiScale);
         ctx.beginPath();
-        ctx.rect(-sw / 2 + pad, -sh / 2 + pad, innerW, innerH);
-        ctx.clip();
+        ctx.moveTo(boxX, boxY); ctx.lineTo(boxX + measuredW, boxY);
+        ctx.moveTo(boxX, boxY + boxH); ctx.lineTo(boxX + measuredW, boxY + boxH);
+        ctx.stroke();
+      } else if (highlight === 'outline') {
+        ctx.shadowColor = darkPaper ? 'rgba(12, 11, 10, 0.96)' : 'rgba(250, 246, 238, 0.96)';
+        ctx.shadowBlur = Math.round(14 * uiScale);
+      }
 
-        try {
-          const img = await loadCorsImage(fallbackPhotoUrl(slot.photo, 1400));
-          const ratio = Math.max(innerW / img.width, innerH / img.height) * slot.imgScale;
-          const drawW = img.width * ratio;
-          const drawH = img.height * ratio;
-          ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-        } catch (e) {
-          ctx.fillStyle = '#D6CFC2';
-          ctx.fillRect(-sw / 2 + pad, -sh / 2 + pad, innerW, innerH);
-        }
+      const activeInk = highlight === 'editorial'
+        ? (darkPaper ? '#1C1915' : '#FAF6EE')
+        : inkHex;
 
+      ctx.fillStyle = activeInk;
+      ctx.font = fontBuilder(headPx);
+      const usedHeadH = drawWrappedCanvasText(ctx, headline, 0, 0, maxTextW, Math.round(headPx * 1.04));
+
+      if (subline && subline.trim()) {
+        ctx.globalAlpha = 0.85;
+        ctx.font = `600 ${subPx}px "Plus Jakarta Sans", sans-serif`;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(subPx * 0.22)}px`;
+        const subStartY = usedHeadH > 0 ? usedHeadH - Math.round(headPx * 0.72) : 0;
+        drawWrappedCanvasText(ctx, subline.toUpperCase(), tPos.align === 'center' ? 0 : 2, subStartY, maxTextW, Math.round(subPx * 1.35));
+      }
+      ctx.restore();
+    }
+
+    function drawSingleSlotOnCanvas(ctx, W, H, uiScale, slot, img, frameStyle, anim = { dxPct: 0, dyPct: 0, dRot: 0, zoomMul: 1, alpha: 1 }) {
+      const sx = ((slot.x + anim.dxPct) / 100) * W;
+      const sy = ((slot.y + anim.dyPct) / 100) * H;
+      const sw = (slot.w / 100) * W;
+      const sh = (slot.h / 100) * H;
+
+      ctx.save();
+      ctx.globalAlpha = anim.alpha;
+      ctx.translate(sx + sw / 2, sy + sh / 2);
+      ctx.rotate((((slot.rot || 0) + anim.dRot) * Math.PI) / 180);
+
+      ctx.shadowColor = 'rgba(0,0,0,0.22)';
+      ctx.shadowBlur = Math.round(6 * uiScale);
+      ctx.shadowOffsetY = Math.round(3 * uiScale);
+
+      let pad = 0;
+      let bottomPad = 0;
+      if (frameStyle === 'instant') {
+        pad = Math.round(5 * uiScale);
+        bottomPad = Math.round(15 * uiScale);
+        ctx.fillStyle = '#FCFBF7';
+        ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+      } else if (frameStyle === 'passepartout') {
+        pad = Math.round(10 * uiScale);
+        bottomPad = pad;
+        ctx.fillStyle = '#FAF6EE';
+        ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        ctx.strokeStyle = 'rgba(158, 123, 65, 0.35)';
+        ctx.lineWidth = Math.max(1.5, Math.round(1 * uiScale));
+        ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
+      } else if (frameStyle === 'washi') {
+        pad = Math.round(6 * uiScale);
+        bottomPad = pad;
+        ctx.fillStyle = '#FCFBF7';
+        ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+      } else if (frameStyle === 'goldline') {
+        pad = Math.round(5 * uiScale);
+        bottomPad = pad;
+        ctx.fillStyle = '#141312';
+        ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        ctx.strokeStyle = '#C6A468';
+        ctx.lineWidth = Math.max(2, Math.round(1.5 * uiScale));
+        ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
+      } else if (frameStyle === 'heirloom') {
+        pad = Math.round(7 * uiScale);
+        bottomPad = pad;
+        ctx.fillStyle = '#EFE7D8';
+        ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        ctx.strokeStyle = '#9E7B41';
+        ctx.lineWidth = Math.max(2, Math.round(1.4 * uiScale));
+        ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
+      } else if (frameStyle === 'film') {
+        pad = Math.round(6 * uiScale);
+        bottomPad = pad;
+        ctx.fillStyle = '#121110';
+        ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        ctx.strokeStyle = 'rgba(217, 176, 102, 0.38)';
+        ctx.lineWidth = Math.max(1.5, Math.round(1 * uiScale));
+        ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
+      } else if (frameStyle === 'stamp') {
+        pad = Math.round(7 * uiScale);
+        bottomPad = pad;
+        ctx.fillStyle = '#FBF8F1';
+        ctx.fillRect(-sw / 2, -sh / 2, sw, sh);
+        ctx.save();
+        ctx.setLineDash([Math.round(3 * uiScale), Math.round(3 * uiScale)]);
+        ctx.strokeStyle = 'rgba(82, 68, 50, 0.55)';
+        ctx.lineWidth = Math.max(2, Math.round(1.8 * uiScale));
+        ctx.strokeRect(-sw / 2, -sh / 2, sw, sh);
         ctx.restore();
       }
 
+      ctx.shadowColor = 'transparent';
+      const innerW = Math.max(10, sw - pad * 2);
+      const innerH = Math.max(10, sh - pad - bottomPad);
+      const innerCenterY = (pad - bottomPad) / 2;
+
+      ctx.beginPath();
+      ctx.rect(-sw / 2 + pad, -sh / 2 + pad, innerW, innerH);
+      ctx.clip();
+
+      if (img) {
+        const scale = (slot.imgScale || 1) * anim.zoomMul;
+        const ratio = Math.max(innerW / img.width, innerH / img.height) * scale;
+        const drawW = img.width * ratio;
+        const drawH = img.height * ratio;
+        const panPxX = ((slot.imgX || 0) / 100) * innerW;
+        const panPxY = ((slot.imgY || 0) / 100) * innerH;
+        ctx.drawImage(img, panPxX - drawW / 2, innerCenterY + panPxY - drawH / 2, drawW, drawH);
+      } else {
+        ctx.fillStyle = '#D6CFC2';
+        ctx.fillRect(-sw / 2 + pad, -sh / 2 + pad, innerW, innerH);
+      }
+
+      ctx.restore();
+    }
+
+    function renderCollageSceneToCanvas(ctx, W, H, uiScale, imgMap, animMode = 'none', tNorm = 0) {
+      ctx.fillStyle = state.collageBg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (state.collageBgPhoto && imgMap.get(state.collageBgPhoto.id)) {
+        drawBlurredBackgroundOnCanvas(
+          ctx,
+          W,
+          H,
+          imgMap.get(state.collageBgPhoto.id),
+          state.collageBgBlur * uiScale,
+          state.collageBg,
+          state.collageBgTint
+        );
+      }
+      paintCanvasPaperGrain(ctx, W, H, state.collageBg);
+
+      const headline = document.getElementById('collage-input-title').value;
+      const subline = document.getElementById('collage-input-sub').value;
+      const rawPx = parseFloat(document.getElementById('collage-text-size').value) || 24;
+      const headPx = Math.round(rawPx * uiScale);
+      const textRot = parseFloat(document.getElementById('collage-text-rot').value) || 0;
+      const tPos = state.collageTextPos || { x: 50, y: 83, align: 'center' };
+      const typoOpts = {
+        headline,
+        subline,
+        headPx,
+        textRot,
+        tPos,
+        highlight: state.collageTextHighlight || 'none',
+        inkHex: state.collageInk,
+        bgHex: state.collageBg,
+        fontKey: state.collageFont
+      };
+
+      // Si el usuario puso "Capa: Entre fotos", dibujamos el texto detrás de las fotos
+      if (!state.collageTextOnTop) {
+        drawCanvasTypographyBlock(ctx, W, H, uiScale, typoOpts);
+      }
+
+      const sortedSlots = [...state.collageSlots].sort((a, b) => a.zIndex - b.zIndex);
+      sortedSlots.forEach((slot, orderIdx) => {
+        const anim = computeSlotAnimState(animMode, tNorm, orderIdx);
+        drawSingleSlotOnCanvas(ctx, W, H, uiScale, slot, imgMap.get(slot.photo.id), state.collageFrame, anim);
+      });
+
+      // Sellos
       for (const st of state.collageStickers) {
         const stX = (st.x / 100) * W;
         const stY = (st.y / 100) * H;
         const stScale = st.scale || 1;
+        const variants = STICKER_VARIANTS[st.type] || [];
+        const vObj = variants[(st.variant || 0) % Math.max(1, variants.length)] || {};
+
         ctx.save();
-        ctx.translate(stX, stY);
-        ctx.rotate((st.rot * Math.PI) / 180);
-        ctx.scale(stScale, stScale);
         if (st.type === 'washi') {
-          ctx.fillStyle = 'rgba(228, 213, 183, 0.85)';
-          ctx.fillRect(0, 0, 260, 64);
-        } else if (st.type === 'scrap') {
-          ctx.fillStyle = '#FAF6EE';
-          ctx.fillRect(0, 0, 340, 72);
-          ctx.fillStyle = '#231F1A';
-          ctx.font = 'italic 32px "Cormorant Garamond", serif';
-          ctx.fillText('Archivo Vivo · Oaxaca', 24, 46);
+          const bw = 80 * uiScale;
+          const bh = 20 * uiScale;
+          ctx.translate(stX + bw / 2, stY + bh / 2);
+          ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+          ctx.scale(stScale, stScale);
+          ctx.fillStyle = vObj.bg || 'rgba(228, 213, 183, 0.90)';
+          ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+        } else if (st.type === 'seal') {
+          if (vObj.style === 'wax') {
+            const r = 22 * uiScale;
+            ctx.translate(stX + r, stY + r);
+            ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+            ctx.scale(stScale, stScale);
+            ctx.fillStyle = '#8B3228';
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(212, 176, 117, 0.75)';
+            ctx.lineWidth = Math.max(1.5, 1.5 * uiScale);
+            ctx.stroke();
+            ctx.fillStyle = '#F6E4C8';
+            ctx.font = `bold ${Math.round(8.5 * uiScale)}px "Cinzel", Georgia, serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(vObj.label || 'D & A', 0, 0);
+          } else {
+            const bw = 138 * uiScale;
+            const bh = 26 * uiScale;
+            ctx.translate(stX + bw / 2, stY + bh / 2);
+            ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+            ctx.scale(stScale, stScale);
+            ctx.fillStyle = vObj.style === 'dark' ? '#141312' : '#FAF6EE';
+            ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+            ctx.fillStyle = vObj.style === 'dark' ? '#E6C78E' : '#231F1A';
+            ctx.font = `italic ${Math.round(10.5 * uiScale)}px "Cormorant Garamond", Georgia, serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(vObj.label || 'Oaxaca · 07.11.2026', 0, 0);
+          }
         } else if (st.type === 'stamp') {
+          const bw = 148 * uiScale;
+          const bh = 23 * uiScale;
+          ctx.translate(stX + bw / 2, stY + bh / 2);
+          ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+          ctx.scale(stScale, stScale);
           ctx.strokeStyle = state.collageInk;
-          ctx.lineWidth = 3;
-          ctx.strokeRect(0, 0, 320, 56);
+          ctx.lineWidth = Math.max(1.5, Math.round(1.2 * uiScale));
+          ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
           ctx.fillStyle = state.collageInk;
-          ctx.font = 'bold 24px "Courier Prime", monospace';
-          ctx.fillText('35MM · KODAK PORTRA', 20, 36);
+          ctx.font = `bold ${Math.round(8.5 * uiScale)}px "DM Mono", monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(vObj.label || '35MM · KODAK PORTRA 400', 0, 0);
         } else if (st.type === 'star') {
-          ctx.fillStyle = '#9E7B41';
+          const bs = 36 * uiScale;
+          ctx.translate(stX + bs / 2, stY + bs / 2);
+          ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+          ctx.scale(stScale * (bs / 100), stScale * (bs / 100));
+          ctx.translate(-50, -50);
+          ctx.fillStyle = vObj.color || '#9E7B41';
           ctx.beginPath();
           ctx.moveTo(48, 10); ctx.lineTo(58, 36); ctx.lineTo(80, 30);
           ctx.lineTo(72, 51); ctx.lineTo(83, 60); ctx.lineTo(63, 65);
@@ -4207,63 +5788,443 @@
         ctx.restore();
       }
 
-      const headline = document.getElementById('collage-input-title').value;
-      const subline = document.getElementById('collage-input-sub').value;
-      const sizeScale = (parseFloat(document.getElementById('collage-text-size').value) || 24) / 24;
-      const textRot = parseFloat(document.getElementById('collage-text-rot').value) || 0;
-      const tPos = state.collageTextPos || { x: 6, y: 81, align: 'left' };
-
+      // Estrella discreta El Astro en esquina
       ctx.save();
-      ctx.translate((tPos.x / 100) * W, (tPos.y / 100) * H + 72 * sizeScale);
-      ctx.rotate((textRot * Math.PI) / 180);
-      ctx.textAlign = tPos.align === 'center' ? 'center' : 'left';
+      const cornerSize = 16 * uiScale;
+      ctx.translate(W - 10 * uiScale - cornerSize, 10 * uiScale);
+      ctx.scale(cornerSize / 100, cornerSize / 100);
+      ctx.globalAlpha = 0.65;
       ctx.fillStyle = state.collageInk;
-      const fontMap = {
-        display: `italic bold ${Math.round(72 * sizeScale)}px "Playfair Display", Georgia, serif`,
-        brutal: `800 ${Math.round(58 * sizeScale)}px "Syne", sans-serif`,
-        serif: `600 ${Math.round(72 * sizeScale)}px "Cormorant Garamond", Georgia, serif`,
-        hand: `700 ${Math.round(84 * sizeScale)}px "Caveat", cursive`,
-        mono: `700 ${Math.round(48 * sizeScale)}px "Courier Prime", monospace`
-      };
-      ctx.font = fontMap[state.collageFont] || fontMap.display;
-      ctx.fillText(headline, 0, 0);
-      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(subline.toUpperCase(), 4, 48);
+      ctx.beginPath();
+      ctx.moveTo(48, 10); ctx.lineTo(58, 36); ctx.lineTo(80, 30);
+      ctx.lineTo(72, 51); ctx.lineTo(83, 60); ctx.lineTo(63, 65);
+      ctx.lineTo(61, 87); ctx.lineTo(45, 68); ctx.lineTo(16, 86);
+      ctx.lineTo(35, 52); ctx.lineTo(3, 35); ctx.lineTo(47, 35);
+      ctx.closePath();
+      ctx.fill();
       ctx.restore();
 
+      if (state.collageTextOnTop) {
+        drawCanvasTypographyBlock(ctx, W, H, uiScale, typoOpts);
+      }
+    }
+
+    function openLastExportPreview() {
+      if (!state.lastExportBlobUrl) return;
+      const img = document.getElementById('collage-export-preview-img');
+      const container = img?.parentElement;
+      if (container) {
+        const existingVid = document.getElementById('collage-export-preview-vid');
+        if (existingVid) existingVid.remove();
+        if (state.lastExportIsVideo) {
+          img.classList.add('hidden');
+          const vid = document.createElement('video');
+          vid.id = 'collage-export-preview-vid';
+          vid.src = state.lastExportBlobUrl;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.className = 'max-h-[58dvh] w-auto object-contain rounded-xl';
+          container.appendChild(vid);
+        } else {
+          img.classList.remove('hidden');
+          img.src = state.lastExportBlobUrl;
+        }
+      }
+      const dlBtn = document.getElementById('collage-export-modal-dl');
+      if (dlBtn) {
+        dlBtn.textContent = state.lastExportIsVideo ? '↓ Descargar Video' : '↓ Descargar JPG';
+        dlBtn.onclick = () => triggerSafeDownload(state.lastExportBlobUrl, state.lastExportFilename);
+      }
+      const shBtn = document.getElementById('collage-export-modal-share');
+      if (shBtn) {
+        shBtn.onclick = async () => {
+          if (state.lastExportFile && navigator.canShare && navigator.canShare({ files: [state.lastExportFile] })) {
+            try {
+              await navigator.share({
+                title: `${state.albumTitle} · Estudio El Astro`,
+                text: 'Recuerdo creado en nuestra galería de boda',
+                files: [state.lastExportFile]
+              });
+              return;
+            } catch (_) {}
+          }
+          triggerSafeDownload(state.lastExportBlobUrl, state.lastExportFilename);
+        };
+      }
+      document.getElementById('collage-export-modal').classList.remove('hidden');
+    }
+
+    async function preloadCollageImagesMap(widthPx = 1800) {
+      const imgMap = new Map();
+      const allToLoad = [...state.collageSlots.map(s => s.photo)];
+      if (state.collageBgPhoto) allToLoad.push(state.collageBgPhoto);
+
+      await Promise.all(allToLoad.map(async (photo) => {
+        if (!photo || imgMap.has(photo.id)) return;
+        try {
+          const im = await loadExportPhoto(photo, widthPx);
+          imgMap.set(photo.id, im);
+        } catch (_) {}
+      }));
+      return imgMap;
+    }
+
+    async function exportCollageHighRes(format = 'story', shareMode = false) {
+      playFoley('click');
+      const isStory = format === 'story';
+      const isCarousel = format === 'carousel';
+      showToast(shareMode ? 'Preparando diseño HD...' : (isStory ? 'Generando Story 9:16 HD...' : (isCarousel ? 'Generando 4:5 HD...' : 'Generando Post 3:4 HD...')));
+
+      try {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      } catch (_) {}
+
+      const W = isStory ? 1080 : (isCarousel ? 1080 : 1500);
+      const H = isStory ? 1920 : (isCarousel ? 1350 : 2000);
+      const stageEl = document.getElementById('collage-stage');
+      const measuredStageW = stageEl ? stageEl.getBoundingClientRect().width : 0;
+      const refStageW = measuredStageW > 120 ? measuredStageW : (isStory ? 240 : 320);
+      const uiScale = W / refStageW;
+
+      const imgMap = await preloadCollageImagesMap(1800);
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      renderCollageSceneToCanvas(ctx, W, H, uiScale, imgMap, 'none', 0);
+
       canvas.toBlob(async blob => {
-        if (!blob) return;
-        const suffix = isStory ? 'StoryIG' : 'Post';
-        const filename = `DafneYAlan_Poster_${suffix}_ElAstro.jpg`;
+        if (!blob) {
+          showToast('No se pudo generar la imagen');
+          return;
+        }
+        if (state.lastExportBlobUrl) {
+          try { URL.revokeObjectURL(state.lastExportBlobUrl); } catch (_) {}
+        }
+        const suffix = isStory ? 'Story9x16' : (isCarousel ? 'Carrusel4x5' : 'Post3x4');
+        const filename = `DafneYAlan_${suffix}_ElAstro.jpg`;
+        const file = new File([blob], filename, { type: 'image/jpeg' });
+        const url = URL.createObjectURL(blob);
+
+        state.lastExportBlobUrl = url;
+        state.lastExportFilename = filename;
+        state.lastExportFile = file;
+        state.lastExportIsVideo = false;
+
+        const metaEl = document.getElementById('collage-export-meta');
+        if (metaEl) metaEl.textContent = `${W} × ${H} px · Alta Resolución`;
+        const lastBtn = document.getElementById('collage-last-preview-btn');
+        if (lastBtn) lastBtn.classList.remove('hidden');
 
         if (shareMode) {
-          const file = new File([blob], filename, { type: 'image/jpeg' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             try {
               await navigator.share({
-                title: `${state.albumTitle} · Póster El Astro`,
-                text: 'Póster creado en nuestra galería de boda',
+                title: `${state.albumTitle} · El Astro`,
+                text: 'Collage creado en nuestra galería de boda',
                 files: [file]
               });
               return;
-            } catch (e) {}
+            } catch (_) {}
           }
+          openLastExportPreview();
+          return;
         }
 
-        const url = URL.createObjectURL(blob);
         triggerSafeDownload(url, filename);
-        showToast(isStory ? '¡Story IG guardada!' : '¡Póster guardado!');
+        openLastExportPreview();
+        showToast('¡Imagen lista en HD!');
       }, 'image/jpeg', 0.94);
     }
 
-    function loadCorsImage(src) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = reject;
-        img.src = src;
+    async function exportCollageVideo() {
+      playFoley('click');
+      if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
+        showToast('Tu navegador no soporta grabación directa de video');
+        return;
+      }
+
+      const btn = document.getElementById('collage-export-video-btn');
+      if (btn) btn.disabled = true;
+
+      try {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        const animMode = state.collageAnimation === 'none' ? 'breathe' : state.collageAnimation;
+        const isStory = state.collageAspect === 'story';
+        const isCarousel = state.collageAspect === 'carousel';
+        const W = isStory ? 720 : (isCarousel ? 720 : 900);
+        const H = isStory ? 1280 : (isCarousel ? 900 : 1200);
+        const stageEl = document.getElementById('collage-stage');
+        const measuredStageW = stageEl ? stageEl.getBoundingClientRect().width : 0;
+        const refStageW = measuredStageW > 120 ? measuredStageW : (isStory ? 240 : 320);
+        const uiScale = W / refStageW;
+
+        showToast('Preparando fotos para video...');
+        const imgMap = await preloadCollageImagesMap(1200);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const mimeCandidates = [
+          'video/mp4;codecs=avc1',
+          'video/mp4',
+          'video/webm;codecs=vp9',
+          'video/webm'
+        ];
+        const chosenMime = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+        const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
+
+        const stream = canvas.captureStream(30);
+        const recorder = chosenMime
+          ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: 5500000 })
+          : new MediaRecorder(stream);
+
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        const totalFrames = 120;
+        let frame = 0;
+        recorder.start();
+
+        await new Promise((resolve) => {
+          const step = () => {
+            const tNorm = frame / totalFrames;
+            renderCollageSceneToCanvas(ctx, W, H, uiScale, imgMap, animMode, tNorm);
+            if (btn && frame % 15 === 0) {
+              btn.textContent = `🎬 Render ${Math.round(tNorm * 100)}%`;
+            }
+            frame++;
+            if (frame <= totalFrames) {
+              setTimeout(step, 1000 / 30);
+            } else {
+              recorder.stop();
+              resolve();
+            }
+          };
+          step();
+        });
+
+        await new Promise((resolve) => { recorder.onstop = resolve; });
+
+        const blob = new Blob(chunks, { type: chosenMime || 'video/webm' });
+        if (state.lastExportBlobUrl) {
+          try { URL.revokeObjectURL(state.lastExportBlobUrl); } catch (_) {}
+        }
+        const filename = `DafneYAlan_CollageAnimado_ElAstro.${ext}`;
+        const file = new File([blob], filename, { type: blob.type });
+        const url = URL.createObjectURL(blob);
+
+        state.lastExportBlobUrl = url;
+        state.lastExportFilename = filename;
+        state.lastExportFile = file;
+        state.lastExportIsVideo = true;
+
+        const metaEl = document.getElementById('collage-export-meta');
+        if (metaEl) metaEl.textContent = `${W} × ${H} px · Video 4s (${ext.toUpperCase()})`;
+        const lastBtn = document.getElementById('collage-last-preview-btn');
+        if (lastBtn) lastBtn.classList.remove('hidden');
+
+        triggerSafeDownload(url, filename);
+        openLastExportPreview();
+        showToast('¡Video animado listo!');
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo exportar el video en este dispositivo');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🎬 Exportar Video';
+        }
+      }
+    }
+
+    // =========================================================================
+    // GENERADOR DE CARRUSELES PARA INSTAGRAM (4:5 · 1080 × 1350 PX)
+    // =========================================================================
+    function openCarouselStudioModal() {
+      playFoley('click');
+      const totalPhotos = state.collagePhotos.length;
+      state.carouselDesiredSlides = Math.max(3, Math.min(6, Math.max(3, totalPhotos)));
+      document.getElementById('collage-carousel-modal').classList.remove('hidden');
+      generateInstagramCarouselSlides();
+    }
+
+    function adjustCarouselSlideCount(delta) {
+      playFoley('click');
+      state.carouselDesiredSlides = Math.max(2, Math.min(8, state.carouselDesiredSlides + delta));
+      generateInstagramCarouselSlides();
+    }
+
+    async function generateInstagramCarouselSlides() {
+      const strip = document.getElementById('carousel-slides-strip');
+      const label = document.getElementById('carousel-slide-count-label');
+      const numSlides = state.carouselDesiredSlides;
+      if (label) label.textContent = `${numSlides} láminas (4:5)`;
+      if (strip) {
+        strip.innerHTML = `<div class="w-full py-12 text-center text-xs opacity-75">Maquetando ${numSlides} láminas en alta resolución...</div>`;
+      }
+
+      try {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      } catch (_) {}
+
+      const pool = [...state.collagePhotos];
+      if (pool.length === 0) return;
+      const imgMap = await preloadCollageImagesMap(1600);
+
+      const W = 1080;
+      const H = 1350;
+      const uiScale = W / 320;
+      const headline = document.getElementById('collage-input-title')?.value || state.albumTitle;
+      const subline = document.getElementById('collage-input-sub')?.value || '07 · XI · OAXACA';
+      const generated = [];
+
+      for (let sIdx = 0; sIdx < numSlides; sIdx++) {
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Fondo base + Cristal Blur con foto distinta por slide
+        ctx.fillStyle = state.collageBg;
+        ctx.fillRect(0, 0, W, H);
+        const bgCandidate = state.collageBgPhoto || pool[sIdx % pool.length];
+        if (bgCandidate && imgMap.get(bgCandidate.id)) {
+          drawBlurredBackgroundOnCanvas(
+            ctx,
+            W,
+            H,
+            imgMap.get(bgCandidate.id),
+            (state.collageBgPhoto ? state.collageBgBlur : 24) * uiScale,
+            state.collageBg,
+            state.collageBgPhoto ? state.collageBgTint : 0.68
+          );
+        }
+        paintCanvasPaperGrain(ctx, W, H, state.collageBg);
+
+        if (sIdx === 0) {
+          // LÁMINA 1: PORTADA EDITORIAL
+          const p0 = pool[0];
+          const p1 = pool[1 % pool.length];
+          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 8, y: 17, w: 66, h: 56, rot: -1.4, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(p0.id), state.collageFrame);
+          if (pool.length > 1) {
+            drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 52, y: 42, w: 41, h: 35, rot: 2.1, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(p1.id), state.collageFrame);
+          }
+          drawCanvasTypographyBlock(ctx, W, H, uiScale, {
+            headline,
+            subline,
+            headPx: Math.round(28 * uiScale),
+            textRot: 0,
+            tPos: { x: 50, y: 4, align: 'center' },
+            highlight: state.collageTextHighlight === 'none' ? 'frosted' : state.collageTextHighlight,
+            inkHex: state.collageInk,
+            bgHex: state.collageBg,
+            fontKey: state.collageFont
+          });
+        } else if (sIdx === numSlides - 1) {
+          // LÁMINA FINAL: CIERRE + COLOFÓN
+          const pLast = pool[sIdx % pool.length];
+          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 14, y: 10, w: 72, h: 58, rot: 0, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(pLast.id), state.collageFrame);
+          drawCanvasTypographyBlock(ctx, W, H, uiScale, {
+            headline,
+            subline: `${subline} · ARCHIVO VIVO`,
+            headPx: Math.round(25 * uiScale),
+            textRot: 0,
+            tPos: { x: 50, y: 74, align: 'center' },
+            highlight: state.collageTextHighlight === 'none' ? 'paper' : state.collageTextHighlight,
+            inkHex: state.collageInk,
+            bgHex: state.collageBg,
+            fontKey: state.collageFont
+          });
+        } else if (sIdx % 2 === 1) {
+          // LÁMINA IMPAR: DÍPTICO ASIMÉTRICO CON CONTINUIDAD
+          const pa = pool[(sIdx * 2 - 1) % pool.length];
+          const pb = pool[(sIdx * 2) % pool.length];
+          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 7, y: 11, w: 46, h: 66, rot: -1.1, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(pa.id), state.collageFrame);
+          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 48, y: 21, w: 45, h: 64, rot: 1.3, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(pb.id), state.collageFrame);
+        } else {
+          // LÁMINA PAR: RETRATO PROTAGÓNICO CENTRADO
+          const pm = pool[sIdx % pool.length];
+          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 10, y: 9, w: 80, h: 78, rot: 0, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(pm.id), state.collageFrame);
+        }
+
+        // Foliado editorial discreto en esquina inferior
+        ctx.save();
+        ctx.fillStyle = state.collageInk;
+        ctx.globalAlpha = 0.72;
+        ctx.font = `600 ${Math.round(9 * uiScale)}px "DM Mono", monospace`;
+        ctx.textAlign = 'right';
+        ctx.fillText(`${String(sIdx + 1).padStart(2, '0')} / ${String(numSlides).padStart(2, '0')} · EL ASTRO`, W - 22 * uiScale, H - 16 * uiScale);
+        ctx.restore();
+
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.93));
+        if (blob) {
+          const filename = `DafneYAlan_Carrusel_${String(sIdx + 1).padStart(2, '0')}.jpg`;
+          const url = URL.createObjectURL(blob);
+          const file = new File([blob], filename, { type: 'image/jpeg' });
+          generated.push({ url, filename, file, index: sIdx + 1 });
+        }
+      }
+
+      // Liberar URLs previas
+      state.carouselGeneratedSlides.forEach(s => { try { URL.revokeObjectURL(s.url); } catch (_) {} });
+      state.carouselGeneratedSlides = generated;
+
+      if (strip) {
+        strip.innerHTML = generated.map((sl, i) => `
+          <div class="shrink-0 w-[185px] sm:w-[205px] snap-center flex flex-col gap-1.5 bg-black/[0.04] dark:bg-white/[0.05] p-2 rounded-2xl border border-black/10 dark:border-white/10">
+            <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-md bg-stone-300">
+              <img src="${sl.url}" alt="Lámina ${sl.index}" class="w-full h-full object-cover" />
+              <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/75 text-gold-light text-[9px] font-bold">0${sl.index}</span>
+            </div>
+            <button type="button" onclick="downloadSingleCarouselSlide(${i})" class="w-full py-1.5 rounded-full bg-gold/25 hover:bg-gold/40 text-gold-deep dark:text-gold-light text-[10.5px] font-bold transition">
+              ↓ Guardar 0${sl.index}
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function downloadSingleCarouselSlide(idx) {
+      const sl = state.carouselGeneratedSlides[idx];
+      if (!sl) return;
+      playFoley('click');
+      triggerSafeDownload(sl.url, sl.filename);
+      showToast(`Descargando ${sl.filename}`);
+    }
+
+    function downloadAllCarouselSlides() {
+      if (!state.carouselGeneratedSlides.length) return;
+      playFoley('click');
+      state.carouselGeneratedSlides.forEach((sl, i) => {
+        setTimeout(() => triggerSafeDownload(sl.url, sl.filename), i * 380);
       });
+      showToast(`Descargando ${state.carouselGeneratedSlides.length} láminas del carrusel...`);
+    }
+
+    async function shareAllCarouselSlides() {
+      if (!state.carouselGeneratedSlides.length) return;
+      playFoley('click');
+      const files = state.carouselGeneratedSlides.map(s => s.file);
+      if (navigator.canShare && navigator.canShare({ files })) {
+        try {
+          await navigator.share({
+            title: `${state.albumTitle} · Carrusel IG`,
+            text: 'Carrusel creado en Estudio El Astro',
+            files
+          });
+          return;
+        } catch (_) {}
+      }
+      downloadAllCarouselSlides();
     }
 
     function openHelpModal() {
