@@ -1402,14 +1402,17 @@
 
                 <div class="relative z-10 flex-1 min-h-0 flex flex-col justify-between my-1.5 gap-1.5">
 
-                  <div class="text-center pt-3 sm:pt-1.5 px-0.5">
-                    <h1 id="book-cover-title" class="font-display italic font-bold text-[2.55rem] sm:text-[3.15rem] tracking-[-0.02em] deboss-title leading-[0.94]">
+                  <div class="text-center pt-6 sm:pt-4 pb-1 px-1">
+                    <span class="block font-['Cinzel'] text-[8px] sm:text-[8.5px] uppercase tracking-[0.34em] text-gold-deep dark:text-gold-light font-bold mb-1 opacity-90">
+                      ✦ Edición de Colección ✦
+                    </span>
+                    <h1 id="book-cover-title" class="font-display italic font-bold text-[2.85rem] sm:text-[3.45rem] tracking-[-0.015em] deboss-title leading-[0.95] drop-shadow-[0_2px_10px_rgba(158,123,65,0.22)]">
                       Dafne y Alan
                     </h1>
-                    <div class="flex items-center justify-center gap-2 mt-2">
-                      <span class="w-5 sm:w-7 h-[1px] bg-gold-deep/75 dark:bg-gold-light/75"></span>
-                      <p class="font-serif italic text-[12px] sm:text-[13.5px] font-medium opacity-90 tracking-[0.02em] truncate">Memoria Fotográfica &amp; Cine</p>
-                      <span class="w-5 sm:w-7 h-[1px] bg-gold-deep/75 dark:bg-gold-light/75"></span>
+                    <div class="flex items-center justify-center gap-2 mt-2.5">
+                      <span class="w-6 sm:w-9 h-[1px] bg-gradient-to-r from-transparent to-gold-deep dark:to-gold-light"></span>
+                      <p class="font-serif italic text-[12.5px] sm:text-[14px] font-semibold opacity-95 tracking-[0.03em] truncate">Memoria Fotográfica &amp; Cine</p>
+                      <span class="w-6 sm:w-9 h-[1px] bg-gradient-to-l from-transparent to-gold-deep dark:to-gold-light"></span>
                     </div>
                   </div>
 
@@ -1999,29 +2002,41 @@
 
       <!-- MODAL GENERADOR DE CARRUSELES PARA INSTAGRAM -->
       <div id="collage-carousel-modal" class="hidden fixed inset-0 z-[60] bg-black/82 backdrop-blur-xl flex items-center justify-center p-3 sm:p-5" onclick="if(event.target===this) closeModal('collage-carousel-modal')">
-        <div class="w-full max-w-lg rounded-3xl bg-[#EFECE6] dark:bg-[#181614] text-ink-light dark:text-ink-dark p-4 sm:p-5 shadow-2xl border border-gold/40 flex flex-col gap-3 max-h-[92dvh]">
+        <div class="w-full max-w-lg rounded-3xl bg-[#EFECE6] dark:bg-[#181614] text-ink-light dark:text-ink-dark p-4 sm:p-5 shadow-2xl border border-gold/40 flex flex-col gap-2.5 max-h-[92dvh]">
           <div class="flex items-center justify-between gap-2">
             <div>
               <span class="text-[9px] uppercase tracking-[0.28em] text-gold-deep dark:text-gold-light font-bold block">Instagram · 1080 × 1350 px (4:5)</span>
-              <h3 class="font-display italic text-2xl leading-none mt-0.5">Carrusel Editorial</h3>
+              <h3 class="font-display italic text-2xl leading-none mt-0.5">Carrusel Deslizable IG</h3>
             </div>
             <button type="button" onclick="closeModal('collage-carousel-modal')" class="w-8 h-8 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center text-xs font-bold">✕</button>
           </div>
 
+          <div class="p-2.5 rounded-2xl bg-gold/12 border border-gold/30 text-[11px] leading-snug space-y-1">
+            <div class="font-semibold text-gold-deep dark:text-gold-light">¿Cómo funciona este carrusel?</div>
+            <p class="opacity-85">
+              Divide tus fotos elegidas en una <b>secuencia de láminas 4:5</b> (Portada + Pliegos editoriales + Cierre) con tu paleta y tipografía actual. Desliza a los lados para revisar cada lámina o guárdalas todas.
+            </p>
+          </div>
+
           <div class="flex items-center justify-between gap-2 text-[11px] bg-black/[0.04] dark:bg-white/[0.05] px-3 py-1.5 rounded-2xl">
-            <span>Láminas generadas: <b id="carousel-slide-count-label">4 slides</b></span>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="adjustCarouselSlideCount(-1)" class="w-6 h-6 rounded-full bg-black/10 dark:bg-white/15 font-bold">−</button>
-              <button type="button" onclick="adjustCarouselSlideCount(1)" class="w-6 h-6 rounded-full bg-black/10 dark:bg-white/15 font-bold">+</button>
+            <div class="flex items-center gap-2">
+              <span>Láminas: <b id="carousel-slide-count-label">4 láminas</b></span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="adjustCarouselSlideCount(-1)" class="w-6 h-6 rounded-full bg-black/10 dark:bg-white/15 font-bold active:scale-90">−</button>
+                <button type="button" onclick="adjustCarouselSlideCount(1)" class="w-6 h-6 rounded-full bg-black/10 dark:bg-white/15 font-bold active:scale-90">+</button>
+              </div>
             </div>
+            <button type="button" onclick="closeModal('collage-carousel-modal'); openCollagePhotoPicker();" class="px-2.5 py-1 rounded-full bg-gold/25 border border-gold/45 text-gold-deep dark:text-gold-light font-bold text-[10px] active:scale-95">
+              + Elegir fotos (<span id="carousel-photo-pool-count">4</span>)
+            </button>
           </div>
 
           <!-- Tira horizontal de láminas generadas -->
-          <div id="carousel-slides-strip" class="flex items-center gap-3 overflow-x-auto pb-2 pt-1 px-1 snap-x snap-mandatory">
-            <p class="text-xs opacity-70 py-10 text-center w-full">Generando secuencia...</p>
+          <div id="carousel-slides-strip" class="flex items-center gap-3 overflow-x-auto pb-2 pt-1 px-1 snap-x snap-mandatory min-h-[235px]">
+            <p class="text-xs opacity-70 py-10 text-center w-full">Revelando secuencia...</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 pt-1">
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
             <button type="button" id="carousel-dl-all-btn" onclick="downloadAllCarouselSlides()" class="py-2.5 px-3 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-white dark:text-black font-bold text-xs active:scale-95 transition">
               ↓ Descargar Todas
             </button>
@@ -3701,10 +3716,11 @@
         { id: 'super8', label: 'SUPER 8 · 24FPS OAXACA' }
       ],
       seal: [
-        { id: 'oaxaca', label: 'Oaxaca · 07.11.2026', style: 'paper' },
-        { id: 'archivo', label: 'Archivo Vivo · Vol. I', style: 'paper' },
-        { id: 'privada', label: 'Edición Privada · El Astro', style: 'dark' },
-        { id: 'lacre', label: '✦ D & A ✦', style: 'wax' }
+        { id: 'lacre', label: 'Lacre Carmesí · D & A', style: 'wax' },
+        { id: 'postal', label: 'Matasellos Oaxaca · 07.11', style: 'postmark' },
+        { id: 'archivo', label: 'Placa Archivo · El Astro', style: 'plate' },
+        { id: 'lacredorado', label: 'Lacre Dorado · Estrella', style: 'goldwax' },
+        { id: 'sello35', label: 'Sello Tinta · Edición 01', style: 'inkstamp' }
       ]
     };
 
@@ -4231,11 +4247,72 @@
           }
         } else if (st.type === 'seal') {
           if (vObj.style === 'wax') {
-            content = `<div class="w-11 h-11 rounded-full bg-[#8B3228] text-[#F6E4C8] border-2 border-[#D4B075]/70 shadow-lg flex items-center justify-center font-cinzel text-[8.5px] font-bold tracking-wider">${vObj.label || 'D & A'}</div>`;
-          } else if (vObj.style === 'dark') {
-            content = `<div class="px-3 py-1 bg-[#141312] text-[#E6C78E] font-cinzel text-[8.5px] tracking-[0.18em] uppercase shadow-md border border-[#C6A468]/60 whitespace-nowrap">${vObj.label || 'Edición Privada'}</div>`;
+            content = `
+              <div class="relative w-14 h-14 flex items-center justify-center drop-shadow-[0_6px_12px_rgba(38,10,8,0.45)]">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <defs>
+                    <radialGradient id="waxRedGrad_${i}" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#B84335"/>
+                      <stop offset="55%" stop-color="#86261D"/>
+                      <stop offset="100%" stop-color="#58150F"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M50 4 C61 3,72 8,81 15 C90 22,96 34,96 46 C97 58,92 71,84 80 C76 89,64 95,51 96 C38 97,25 92,16 83 C7 74,3 61,4 48 C5 35,10 22,19 14 C28 6,39 5,50 4 Z" fill="url(#waxRedGrad_${i})"/>
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="#E5C585" stroke-width="1.8" stroke-opacity="0.72"/>
+                  <circle cx="50" cy="50" r="29" fill="none" stroke="#450F0A" stroke-width="1.2" stroke-opacity="0.55"/>
+                </svg>
+                <span class="absolute font-cinzel text-[10px] font-bold tracking-[0.14em] text-[#F8E7C8] drop-shadow">D&amp;A</span>
+              </div>`;
+          } else if (vObj.style === 'goldwax') {
+            content = `
+              <div class="relative w-14 h-14 flex items-center justify-center drop-shadow-[0_6px_12px_rgba(48,34,10,0.42)]">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                  <defs>
+                    <radialGradient id="waxGoldGrad_${i}" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#DFC184"/>
+                      <stop offset="58%" stop-color="#A8823E"/>
+                      <stop offset="100%" stop-color="#735521"/>
+                    </radialGradient>
+                  </defs>
+                  <path d="M50 5 C63 4,74 9,83 18 C91 27,96 38,95 51 C94 64,89 75,80 84 C71 92,59 96,46 95 C33 94,22 89,14 80 C6 71,3 59,5 46 C7 33,12 21,21 13 C30 6,39 6,50 5 Z" fill="url(#waxGoldGrad_${i})"/>
+                  <circle cx="50" cy="50" r="33" fill="none" stroke="#FFF4D6" stroke-width="1.6" stroke-opacity="0.75"/>
+                </svg>
+                <svg class="absolute w-6 h-6 text-[#FFF6DF] opacity-90"><use href="#astro-star"/></svg>
+              </div>`;
+          } else if (vObj.style === 'postmark') {
+            content = `
+              <div class="relative flex items-center gap-1 select-none" style="color:${state.collageInk}">
+                <div class="w-14 h-14 rounded-full border-[1.5px] border-current flex flex-col items-center justify-center p-1 relative opacity-85">
+                  <div class="w-11 h-11 rounded-full border border-dashed border-current flex flex-col items-center justify-center">
+                    <span class="font-cinzel text-[6.5px] font-bold tracking-[0.18em]">OAXACA</span>
+                    <span class="w-8 h-[1px] bg-current my-0.5"></span>
+                    <span class="font-dmmono text-[7px] font-bold">07·11·26</span>
+                    <span class="font-cinzel text-[5.5px] tracking-[0.16em] opacity-80">MÉXICO</span>
+                  </div>
+                </div>
+                <svg viewBox="0 0 44 28" class="w-9 h-6 opacity-75" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M0 5 Q 7 1, 14 5 T 28 5 T 42 5"/>
+                  <path d="M0 11 Q 7 7, 14 11 T 28 11 T 42 11"/>
+                  <path d="M0 17 Q 7 13, 14 17 T 28 17 T 42 17"/>
+                  <path d="M0 23 Q 7 19, 14 23 T 28 23 T 42 23"/>
+                </svg>
+              </div>`;
+          } else if (vObj.style === 'plate') {
+            content = `
+              <div class="px-3 py-1.5 bg-[#151412] text-[#E6C78E] border border-[#C6A468]/75 shadow-lg relative">
+                <div class="border border-[#C6A468]/30 px-2 py-0.5 flex flex-col items-center">
+                  <span class="font-cinzel text-[7px] tracking-[0.26em] uppercase text-[#C6A468]">ARCHIVO EL ASTRO</span>
+                  <span class="font-serif italic text-[10.5px] text-[#FAF6EE] leading-tight">Edición Privada · N° 01</span>
+                </div>
+              </div>`;
           } else {
-            content = `<div class="px-3 py-1 bg-[#FAF6EE] text-[#231F1A] font-serif italic text-[11px] shadow-md border border-black/15 whitespace-nowrap">${vObj.label || 'Oaxaca · 07.11.2026'}</div>`;
+            content = `
+              <div class="px-2.5 py-1 border-[1.5px] border-current rounded-[2px] opacity-85" style="color:${state.collageInk}">
+                <div class="border border-current/50 px-2 py-0.5 text-center">
+                  <span class="block font-cinzel text-[7px] font-bold tracking-[0.24em]">REVELADO A MANO</span>
+                  <span class="block font-dmmono text-[7.5px] tracking-[0.14em]">OAXACA · 35MM</span>
+                </div>
+              </div>`;
           }
         } else {
           content = `<div class="px-2.5 py-1 border border-current font-dmmono text-[8.5px] uppercase tracking-widest opacity-85 whitespace-nowrap" style="color:${state.collageInk}">${vObj.label || '35MM · KODAK PORTRA 400'}</div>`;
@@ -4416,14 +4493,14 @@
       const ty = state.collageTextPos?.y ?? 83;
       const isTopText = ty < 26;
       const isBottomText = ty > 72;
-      const topOffset = isTopText ? Math.max(m + 13, 18) : m;
-      const bottomReserve = isBottomText ? 17 : m;
+      const topOffset = isTopText ? Math.max(m + 14, 19) : m;
+      const bottomReserve = isBottomText ? 18 : m;
       const usableW = 100 - m * 2;
       const usableH = 100 - topOffset - bottomReserve;
       const geometries = [];
 
       if (preset === 'vogue') {
-        const heroH = count <= 3 ? usableH * 0.62 : usableH * 0.54;
+        const heroH = count <= 3 ? usableH * 0.64 : usableH * 0.56;
         const lowerH = usableH - heroH - g;
         geometries.push({ x: m, y: topOffset, w: usableW, h: heroH, rot: 0 });
         const subCount = count - 1;
@@ -4447,16 +4524,27 @@
       }
 
       if (preset === 'carta') {
+        if (count === 2) {
+          geometries.push({ x: m + 2, y: topOffset + 1, w: 62, h: usableH * 0.56, rot: -1.8 });
+          geometries.push({ x: 34, y: topOffset + usableH * 0.40, w: 60, h: usableH * 0.56, rot: 1.8 });
+          return geometries;
+        }
+        if (count === 3) {
+          geometries.push({ x: m + 2, y: topOffset + 1, w: 56, h: usableH * 0.52, rot: -1.6 });
+          geometries.push({ x: 43, y: topOffset + usableH * 0.16, w: 51, h: usableH * 0.46, rot: 1.9 });
+          geometries.push({ x: 16, y: topOffset + usableH * 0.50, w: 58, h: usableH * 0.47, rot: -0.9 });
+          return geometries;
+        }
         const curated = [
-          { x: m + 2, y: topOffset + 1, w: 56, h: usableH * 0.54, rot: -1.6 },
-          { x: 43, y: topOffset + usableH * 0.28, w: 50, h: usableH * 0.48, rot: 1.9 },
-          { x: m + 4, y: topOffset + usableH * 0.51, w: 48, h: usableH * 0.45, rot: -1.3 },
-          { x: 47, y: topOffset + 2, w: 45, h: usableH * 0.34, rot: 1.2 },
-          { x: 24, y: topOffset + usableH * 0.25, w: 48, h: usableH * 0.46, rot: -0.6 },
-          { x: m + 2, y: topOffset + usableH * 0.24, w: 40, h: usableH * 0.4, rot: 1.5 },
-          { x: 50, y: topOffset + usableH * 0.54, w: 42, h: usableH * 0.4, rot: -1.1 },
-          { x: 20, y: topOffset + 4, w: 42, h: usableH * 0.36, rot: 0.9 },
-          { x: 28, y: topOffset + usableH * 0.55, w: 42, h: usableH * 0.38, rot: -1.0 }
+          { x: m + 2, y: topOffset + 1, w: 52, h: usableH * 0.48, rot: -1.6 },
+          { x: 45, y: topOffset + 4, w: 49, h: usableH * 0.44, rot: 1.8 },
+          { x: m + 4, y: topOffset + usableH * 0.48, w: 49, h: usableH * 0.48, rot: 1.2 },
+          { x: 46, y: topOffset + usableH * 0.46, w: 48, h: usableH * 0.50, rot: -1.4 },
+          { x: 25, y: topOffset + usableH * 0.25, w: 48, h: usableH * 0.46, rot: -0.5 },
+          { x: m + 2, y: topOffset + usableH * 0.25, w: 42, h: usableH * 0.42, rot: 1.5 },
+          { x: 51, y: topOffset + usableH * 0.26, w: 42, h: usableH * 0.42, rot: -1.3 },
+          { x: 22, y: topOffset + 2, w: 44, h: usableH * 0.38, rot: 0.9 },
+          { x: 26, y: topOffset + usableH * 0.56, w: 44, h: usableH * 0.38, rot: -0.8 }
         ];
         for (let i = 0; i < count; i++) {
           geometries.push({ ...curated[i % curated.length] });
@@ -4465,9 +4553,11 @@
       }
 
       if (preset === 'gala') {
-        const mainH = usableH * 0.56;
-        const subH = usableH - mainH - g;
-        geometries.push({ x: m + 2.5, y: topOffset, w: usableW - 5, h: mainH, rot: 0 });
+        const sidePad = m + 3;
+        const innerW = 100 - sidePad * 2;
+        const mainH = usableH * 0.57;
+        const subH = usableH - mainH - g * 1.2;
+        geometries.push({ x: sidePad, y: topOffset, w: innerW, h: mainH, rot: 0 });
         const subCount = count - 1;
         const cols = Math.min(3, subCount);
         const rows = Math.ceil(subCount / cols);
@@ -4476,11 +4566,10 @@
           const r = Math.floor(i / cols);
           const c = i % cols;
           const inRow = (r === rows - 1 && subCount % cols !== 0) ? (subCount % cols) : cols;
-          const rowW = usableW - 5;
-          const cellW = (rowW - g * (inRow - 1)) / inRow;
+          const cellW = (innerW - g * (inRow - 1)) / inRow;
           geometries.push({
-            x: m + 2.5 + c * (cellW + g),
-            y: topOffset + mainH + g + r * (cellH + g),
+            x: sidePad + c * (cellW + g),
+            y: topOffset + mainH + g * 1.2 + r * (cellH + g),
             w: cellW,
             h: cellH,
             rot: 0
@@ -4490,22 +4579,24 @@
       }
 
       if (preset === 'museo') {
-        const pad = Math.max(m + 4, 9);
+        const pad = Math.max(m + 5, 10);
         const galW = 100 - pad * 2;
-        const galH = 100 - Math.max(pad, topOffset) - bottomReserve;
+        const galTop = Math.max(pad, topOffset);
+        const galH = 100 - galTop - bottomReserve;
+        const gap = Math.max(g * 1.8, 3);
         const cols = count <= 2 ? 1 : 2;
         const rows = Math.ceil(count / cols);
-        const cellW = (galW - g * 1.6 * (cols - 1)) / cols;
-        const cellH = (galH - g * 1.6 * (rows - 1)) / rows;
+        const cellW = (galW - gap * (cols - 1)) / cols;
+        const cellH = (galH - gap * (rows - 1)) / rows;
         for (let i = 0; i < count; i++) {
           const r = Math.floor(i / cols);
           const c = i % cols;
           const itemsInRow = (r === rows - 1 && count % cols !== 0) ? (count % cols) : cols;
-          const rowW = itemsInRow * cellW + (itemsInRow - 1) * g * 1.6;
+          const rowW = itemsInRow * cellW + (itemsInRow - 1) * gap;
           const offsetX = pad + (galW - rowW) / 2;
           geometries.push({
-            x: offsetX + c * (cellW + g * 1.6),
-            y: Math.max(pad, topOffset) + r * (cellH + g * 1.6),
+            x: offsetX + c * (cellW + gap),
+            y: galTop + r * (cellH + gap),
             w: cellW,
             h: cellH,
             rot: 0
@@ -4515,16 +4606,21 @@
       }
 
       if (preset === 'postal') {
+        if (count === 2) {
+          geometries.push({ x: m + 4, y: topOffset + 3, w: 60, h: usableH * 0.54, rot: -2.2 });
+          geometries.push({ x: 34, y: topOffset + usableH * 0.42, w: 60, h: usableH * 0.54, rot: 2.0 });
+          return geometries;
+        }
         const postalCards = [
-          { x: m + 3, y: topOffset + 3, w: 54, h: usableH * 0.52, rot: -2.0 },
-          { x: 43, y: topOffset + usableH * 0.22, w: 49, h: usableH * 0.50, rot: 1.8 },
-          { x: m + 6, y: topOffset + usableH * 0.48, w: 52, h: usableH * 0.46, rot: -1.1 },
-          { x: 48, y: topOffset + usableH * 0.55, w: 44, h: usableH * 0.38, rot: 1.4 },
-          { x: 24, y: topOffset + usableH * 0.16, w: 48, h: usableH * 0.48, rot: 0.4 },
-          { x: m + 3, y: topOffset + usableH * 0.28, w: 44, h: usableH * 0.44, rot: -1.6 },
-          { x: 46, y: topOffset + usableH * 0.40, w: 45, h: usableH * 0.44, rot: 1.2 },
-          { x: 18, y: topOffset + usableH * 0.52, w: 46, h: usableH * 0.40, rot: -0.9 },
-          { x: 32, y: topOffset + 8, w: 44, h: usableH * 0.40, rot: 1.5 }
+          { x: m + 4, y: topOffset + 2, w: 54, h: usableH * 0.50, rot: -2.0 },
+          { x: 43, y: topOffset + usableH * 0.14, w: 50, h: usableH * 0.48, rot: 1.9 },
+          { x: m + 6, y: topOffset + usableH * 0.48, w: 52, h: usableH * 0.47, rot: 1.1 },
+          { x: 45, y: topOffset + usableH * 0.54, w: 48, h: usableH * 0.42, rot: -1.5 },
+          { x: 24, y: topOffset + usableH * 0.24, w: 48, h: usableH * 0.46, rot: 0.4 },
+          { x: m + 3, y: topOffset + usableH * 0.26, w: 43, h: usableH * 0.42, rot: -1.5 },
+          { x: 48, y: topOffset + usableH * 0.34, w: 44, h: usableH * 0.42, rot: 1.4 },
+          { x: 20, y: topOffset + 3, w: 44, h: usableH * 0.38, rot: -0.8 },
+          { x: 28, y: topOffset + usableH * 0.55, w: 44, h: usableH * 0.38, rot: 1.2 }
         ];
         for (let i = 0; i < count; i++) {
           geometries.push({ ...postalCards[i % postalCards.length] });
@@ -4532,7 +4628,6 @@
         return geometries;
       }
 
-      // rollo35 (hoja de contacto estructurada)
       const cols = count <= 4 ? 2 : 3;
       const rows = Math.ceil(count / cols);
       const cellW = (usableW - g * (cols - 1)) / cols;
@@ -4867,13 +4962,13 @@
         state.collageBg = '#FAF6EE';
         state.collageInk = '#1A1714';
         state.collageBgPhoto = null;
-        state.collageTextHighlight = 'none';
+        state.collageTextHighlight = 'editorial';
         state.collageTextOnTop = true;
-        state.collageTextPos = { x: 50, y: 5, align: 'center', rot: 0, size: 28 };
-        if (sizeEl) sizeEl.value = 28;
+        state.collageTextPos = { x: 50, y: 4, align: 'center', rot: 0, size: 26 };
+        if (sizeEl) sizeEl.value = 26;
         if (rotEl) rotEl.value = 0;
         state.collageStickers = [
-          { type: 'seal', variant: 1, x: 56, y: 90, rot: 0, scale: 0.95 }
+          { type: 'seal', variant: 2, x: 52, y: 90, rot: 0, scale: 0.9 }
         ];
       } else if (preset === 'carta') {
         state.collageFrame = 'washi';
@@ -4887,8 +4982,8 @@
         if (sizeEl) sizeEl.value = 25;
         if (rotEl) rotEl.value = -1;
         state.collageStickers = [
-          { type: 'washi', variant: 0, x: 14, y: 4, rot: -6, scale: 1 },
-          { type: 'star', variant: 0, x: 76, y: 12, rot: 12, scale: 0.95 }
+          { type: 'washi', variant: 0, x: 12, y: 3, rot: -7, scale: 1 },
+          { type: 'seal', variant: 0, x: 74, y: 6, rot: 8, scale: 0.92 }
         ];
       } else if (preset === 'gala') {
         state.collageFrame = 'goldline';
@@ -4902,8 +4997,8 @@
         if (sizeEl) sizeEl.value = 22;
         if (rotEl) rotEl.value = 0;
         state.collageStickers = [
-          { type: 'star', variant: 3, x: 79, y: 5, rot: 8, scale: 1 },
-          { type: 'seal', variant: 2, x: 8, y: 5, rot: 0, scale: 0.9 }
+          { type: 'seal', variant: 3, x: 75, y: 4, rot: 6, scale: 0.95 },
+          { type: 'seal', variant: 2, x: 7, y: 4, rot: 0, scale: 0.88 }
         ];
       } else if (preset === 'museo') {
         state.collageFrame = 'passepartout';
@@ -4913,10 +5008,12 @@
         state.collageBgPhoto = null;
         state.collageTextHighlight = 'none';
         state.collageTextOnTop = true;
-        state.collageTextPos = { x: 50, y: 84, align: 'center', rot: 0, size: 27 };
-        if (sizeEl) sizeEl.value = 27;
+        state.collageTextPos = { x: 50, y: 84, align: 'center', rot: 0, size: 28 };
+        if (sizeEl) sizeEl.value = 28;
         if (rotEl) rotEl.value = 0;
-        state.collageStickers = [];
+        state.collageStickers = [
+          { type: 'seal', variant: 4, x: 64, y: 91, rot: 0, scale: 0.85 }
+        ];
       } else if (preset === 'rollo35') {
         state.collageFrame = 'film';
         state.collageFont = 'dmmono';
@@ -4925,30 +5022,29 @@
         state.collageBgPhoto = null;
         state.collageTextHighlight = 'editorial';
         state.collageTextOnTop = true;
-        state.collageTextPos = { x: 50, y: 84, align: 'center', rot: 0, size: 20 };
+        state.collageTextPos = { x: 50, y: 83, align: 'center', rot: 0, size: 20 };
         if (sizeEl) sizeEl.value = 20;
         if (rotEl) rotEl.value = 0;
         state.collageStickers = [
-          { type: 'stamp', variant: 0, x: 46, y: 90, rot: 0, scale: 0.95 }
+          { type: 'stamp', variant: 0, x: 44, y: 91, rot: 0, scale: 0.92 }
         ];
       } else {
-        // postal / Cristal Blur
         state.collageFrame = 'stamp';
         state.collageFont = 'italiana';
         state.collageBg = '#DEC2B8';
         state.collageInk = '#2B1916';
         state.collageBgPhoto = state.collagePhotos[0] || null;
-        state.collageBgBlur = 20;
-        state.collageBgTint = 0.42;
+        state.collageBgBlur = 22;
+        state.collageBgTint = 0.44;
         state.collageTextHighlight = 'frosted';
         state.collageTextOnTop = true;
         state.collageTextPos = { x: 50, y: 83, align: 'center', rot: 0, size: 26 };
         if (sizeEl) sizeEl.value = 26;
         if (rotEl) rotEl.value = 0;
-        if (document.getElementById('collage-bg-blur-slider')) document.getElementById('collage-bg-blur-slider').value = 20;
-        if (document.getElementById('collage-bg-tint-slider')) document.getElementById('collage-bg-tint-slider').value = 42;
+        if (document.getElementById('collage-bg-blur-slider')) document.getElementById('collage-bg-blur-slider').value = 22;
+        if (document.getElementById('collage-bg-tint-slider')) document.getElementById('collage-bg-tint-slider').value = 44;
         state.collageStickers = [
-          { type: 'seal', variant: 3, x: 73, y: 6, rot: 10, scale: 1 },
+          { type: 'seal', variant: 1, x: 58, y: 4, rot: -6, scale: 0.95 },
           { type: 'washi', variant: 2, x: 10, y: 5, rot: -8, scale: 0.95 }
         ];
       }
@@ -6049,176 +6145,242 @@
     // =========================================================================
     // GENERADOR DE CARRUSELES PARA INSTAGRAM (4:5 · 1080 × 1350 PX)
     // =========================================================================
+    function loadCarouselPhotoSafe(photo, width = 1400) {
+      return new Promise((resolve, reject) => {
+        if (!photo) return reject(new Error('Sin foto'));
+        const candidates = [];
+        if (typeof directCdnUrl === 'function') candidates.push(directCdnUrl(photo, width));
+        if (typeof fastPhotoUrl === 'function') candidates.push(fastPhotoUrl(photo, width));
+        if (typeof fallbackPhotoUrl === 'function') candidates.push(fallbackPhotoUrl(photo, width));
+        if (photo.web) candidates.push(photo.web);
+        if (photo.thumb) candidates.push(photo.thumb);
+        const uniqueUrls = [...new Set(candidates.filter(Boolean))];
+        let i = 0;
+        const next = () => {
+          if (i >= uniqueUrls.length) return reject(new Error('Error cargando imagen'));
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.decoding = 'async';
+          img.onload = () => (img.naturalWidth > 0 ? resolve(img) : next());
+          img.onerror = () => next();
+          img.src = uniqueUrls[i++];
+        };
+        next();
+      });
+    }
+
     function openCarouselStudioModal() {
       playFoley('click');
-      const totalPhotos = state.collagePhotos.length;
-      state.carouselDesiredSlides = Math.max(3, Math.min(6, Math.max(3, totalPhotos)));
+      const poolCountEl = document.getElementById('carousel-photo-pool-count');
+      if (poolCountEl) poolCountEl.textContent = String((state.collagePhotos || []).length);
+      const desired = Math.max(2, Math.min(8, state.carouselDesiredSlides || 4));
+      state.carouselDesiredSlides = desired;
+      const lbl = document.getElementById('carousel-slide-count-label');
+      if (lbl) lbl.textContent = `${desired} láminas`;
       document.getElementById('collage-carousel-modal').classList.remove('hidden');
-      generateInstagramCarouselSlides();
+      renderCarouselSlides();
     }
 
     function adjustCarouselSlideCount(delta) {
       playFoley('click');
-      state.carouselDesiredSlides = Math.max(2, Math.min(8, state.carouselDesiredSlides + delta));
-      generateInstagramCarouselSlides();
+      const next = Math.max(2, Math.min(8, (state.carouselDesiredSlides || 4) + delta));
+      state.carouselDesiredSlides = next;
+      const lbl = document.getElementById('carousel-slide-count-label');
+      if (lbl) lbl.textContent = `${next} láminas`;
+      renderCarouselSlides();
     }
 
-    async function generateInstagramCarouselSlides() {
+    async function renderCarouselSlides() {
       const strip = document.getElementById('carousel-slides-strip');
-      const label = document.getElementById('carousel-slide-count-label');
-      const numSlides = state.carouselDesiredSlides;
-      if (label) label.textContent = `${numSlides} láminas (4:5)`;
-      if (strip) {
-        strip.innerHTML = `<div class="w-full py-12 text-center text-xs opacity-75">Maquetando ${numSlides} láminas en alta resolución...</div>`;
-      }
+      if (!strip) return;
+
+      strip.innerHTML = `<div class="w-full py-12 text-center text-xs opacity-75 font-serif italic">Revelando secuencia de ${state.carouselDesiredSlides} láminas en 4:5...</div>`;
 
       try {
         if (document.fonts && document.fonts.ready) await document.fonts.ready;
       } catch (_) {}
 
-      const pool = [...state.collagePhotos];
-      if (pool.length === 0) return;
-      const imgMap = await preloadCollageImagesMap(1600);
+      let pool = [...(state.collagePhotos || [])];
+      if (pool.length < state.carouselDesiredSlides) {
+        const extra = [
+          ...(state.moments?.mirador || []),
+          ...(state.moments?.iglesia || []),
+          ...(state.moments?.fiesta || [])
+        ].filter(p => !pool.some(existing => existing.id === p.id));
+        pool = [...pool, ...extra.slice(0, Math.max(4, state.carouselDesiredSlides * 2 - pool.length))];
+      }
 
+      if (pool.length === 0) {
+        strip.innerHTML = `<p class="text-xs opacity-70 py-10 text-center w-full">Aún no hay fotos seleccionadas.</p>`;
+        return;
+      }
+
+      const imgMap = new Map();
+      await Promise.all(pool.slice(0, 12).map(async (p) => {
+        try {
+          const im = await loadCarouselPhotoSafe(p, 1200);
+          imgMap.set(p.id, im);
+        } catch (_) {}
+      }));
+
+      const totalSlides = state.carouselDesiredSlides;
       const W = 1080;
       const H = 1350;
-      const uiScale = W / 320;
-      const headline = document.getElementById('collage-input-title')?.value || state.albumTitle;
+      const uiScale = W / 300;
+      const headline = document.getElementById('collage-input-title')?.value || state.albumTitle || 'Dafne & Alan';
       const subline = document.getElementById('collage-input-sub')?.value || '07 · XI · OAXACA';
       const generated = [];
 
-      for (let sIdx = 0; sIdx < numSlides; sIdx++) {
+      for (let s = 0; s < totalSlides; s++) {
         const canvas = document.createElement('canvas');
         canvas.width = W;
         canvas.height = H;
         const ctx = canvas.getContext('2d');
 
-        // Fondo base + Cristal Blur con foto distinta por slide
         ctx.fillStyle = state.collageBg;
         ctx.fillRect(0, 0, W, H);
-        const bgCandidate = state.collageBgPhoto || pool[sIdx % pool.length];
-        if (bgCandidate && imgMap.get(bgCandidate.id)) {
-          drawBlurredBackgroundOnCanvas(
-            ctx,
-            W,
-            H,
-            imgMap.get(bgCandidate.id),
-            (state.collageBgPhoto ? state.collageBgBlur : 24) * uiScale,
-            state.collageBg,
-            state.collageBgPhoto ? state.collageBgTint : 0.68
-          );
+
+        const slideLeadPhoto = pool[s % pool.length];
+        if (state.collageBgPhoto && imgMap.get(state.collageBgPhoto.id)) {
+          drawBlurredBackgroundOnCanvas(ctx, W, H, imgMap.get(state.collageBgPhoto.id), 22 * uiScale, state.collageBg, 0.5);
+        } else if (slideLeadPhoto && imgMap.get(slideLeadPhoto.id) && s === 0) {
+          drawBlurredBackgroundOnCanvas(ctx, W, H, imgMap.get(slideLeadPhoto.id), 26 * uiScale, state.collageBg, 0.76);
         }
         paintCanvasPaperGrain(ctx, W, H, state.collageBg);
 
-        if (sIdx === 0) {
-          // LÁMINA 1: PORTADA EDITORIAL
-          const p0 = pool[0];
-          const p1 = pool[1 % pool.length];
-          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 8, y: 17, w: 66, h: 56, rot: -1.4, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(p0.id), state.collageFrame);
-          if (pool.length > 1) {
-            drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 52, y: 42, w: 41, h: 35, rot: 2.1, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(p1.id), state.collageFrame);
-          }
+        if (s === 0) {
+          drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
+            x: 8, y: 7, w: 84, h: 66, rot: 0, imgScale: 1, imgX: 0, imgY: 0
+          }, imgMap.get(pool[0]?.id), state.collageFrame);
+
           drawCanvasTypographyBlock(ctx, W, H, uiScale, {
             headline,
             subline,
-            headPx: Math.round(28 * uiScale),
-            textRot: 0,
-            tPos: { x: 50, y: 4, align: 'center' },
-            highlight: state.collageTextHighlight === 'none' ? 'frosted' : state.collageTextHighlight,
-            inkHex: state.collageInk,
-            bgHex: state.collageBg,
-            fontKey: state.collageFont
-          });
-        } else if (sIdx === numSlides - 1) {
-          // LÁMINA FINAL: CIERRE + COLOFÓN
-          const pLast = pool[sIdx % pool.length];
-          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 14, y: 10, w: 72, h: 58, rot: 0, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(pLast.id), state.collageFrame);
-          drawCanvasTypographyBlock(ctx, W, H, uiScale, {
-            headline,
-            subline: `${subline} · ARCHIVO VIVO`,
             headPx: Math.round(25 * uiScale),
             textRot: 0,
-            tPos: { x: 50, y: 74, align: 'center' },
-            highlight: state.collageTextHighlight === 'none' ? 'paper' : state.collageTextHighlight,
+            tPos: { x: 50, y: 79, align: 'center' },
+            highlight: state.collageTextHighlight,
             inkHex: state.collageInk,
             bgHex: state.collageBg,
             fontKey: state.collageFont
           });
-        } else if (sIdx % 2 === 1) {
-          // LÁMINA IMPAR: DÍPTICO ASIMÉTRICO CON CONTINUIDAD
-          const pa = pool[(sIdx * 2 - 1) % pool.length];
-          const pb = pool[(sIdx * 2) % pool.length];
-          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 7, y: 11, w: 46, h: 66, rot: -1.1, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(pa.id), state.collageFrame);
-          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 48, y: 21, w: 45, h: 64, rot: 1.3, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(pb.id), state.collageFrame);
+        } else if (s === totalSlides - 1) {
+          const pA = pool[(s * 2) % pool.length];
+          const pB = pool[(s * 2 + 1) % pool.length];
+          drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
+            x: 8, y: 9, w: 48, h: 52, rot: -1.6, imgScale: 1, imgX: 0, imgY: 0
+          }, imgMap.get(pA?.id), state.collageFrame);
+          drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
+            x: 44, y: 20, w: 48, h: 52, rot: 1.8, imgScale: 1, imgX: 0, imgY: 0
+          }, imgMap.get(pB?.id), state.collageFrame);
+
+          drawCanvasTypographyBlock(ctx, W, H, uiScale, {
+            headline: 'Para siempre',
+            subline: `${headline} · El Astro`,
+            headPx: Math.round(23 * uiScale),
+            textRot: 0,
+            tPos: { x: 50, y: 80, align: 'center' },
+            highlight: state.collageTextHighlight,
+            inkHex: state.collageInk,
+            bgHex: state.collageBg,
+            fontKey: state.collageFont
+          });
         } else {
-          // LÁMINA PAR: RETRATO PROTAGÓNICO CENTRADO
-          const pm = pool[sIdx % pool.length];
-          drawSingleSlotOnCanvas(ctx, W, H, uiScale, { x: 10, y: 9, w: 80, h: 78, rot: 0, imgScale: 1, imgX: 0, imgY: 0 }, imgMap.get(pm.id), state.collageFrame);
+          const baseIdx = s * 2;
+          const p1 = pool[baseIdx % pool.length];
+          const p2 = pool[(baseIdx + 1) % pool.length];
+          const p3 = pool[(baseIdx + 2) % pool.length];
+
+          if (s % 2 === 1) {
+            drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
+              x: 7, y: 8, w: 54, h: 56, rot: -1.2, imgScale: 1, imgX: 0, imgY: 0
+            }, imgMap.get(p1?.id), state.collageFrame);
+            drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
+              x: 41, y: 34, w: 52, h: 56, rot: 1.4, imgScale: 1, imgX: 0, imgY: 0
+            }, imgMap.get(p2?.id), state.collageFrame);
+          } else {
+            drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
+              x: 7, y: 7, w: 86, h: 46, rot: 0, imgScale: 1, imgX: 0, imgY: 0
+            }, imgMap.get(p1?.id), state.collageFrame);
+            drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
+              x: 7, y: 55, w: 41.5, h: 35, rot: 0, imgScale: 1, imgX: 0, imgY: 0
+            }, imgMap.get(p2?.id), state.collageFrame);
+            drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
+              x: 51.5, y: 55, w: 41.5, h: 35, rot: 0, imgScale: 1, imgX: 0, imgY: 0
+            }, imgMap.get(p3?.id), state.collageFrame);
+          }
         }
 
-        // Foliado editorial discreto en esquina inferior
         ctx.save();
         ctx.fillStyle = state.collageInk;
-        ctx.globalAlpha = 0.72;
-        ctx.font = `600 ${Math.round(9 * uiScale)}px "DM Mono", monospace`;
+        ctx.globalAlpha = 0.65;
+        ctx.font = `600 ${Math.round(8.5 * uiScale)}px "DM Mono", monospace`;
         ctx.textAlign = 'right';
-        ctx.fillText(`${String(sIdx + 1).padStart(2, '0')} / ${String(numSlides).padStart(2, '0')} · EL ASTRO`, W - 22 * uiScale, H - 16 * uiScale);
+        const arrowHint = s < totalSlides - 1 ? `0${s + 1}/0${totalSlides} →` : `0${s + 1}/0${totalSlides} ✦`;
+        ctx.fillText(arrowHint, W - 14 * uiScale, H - 10 * uiScale);
         ctx.restore();
 
-        const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.93));
+        const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.92));
         if (blob) {
-          const filename = `DafneYAlan_Carrusel_${String(sIdx + 1).padStart(2, '0')}.jpg`;
           const url = URL.createObjectURL(blob);
-          const file = new File([blob], filename, { type: 'image/jpeg' });
-          generated.push({ url, filename, file, index: sIdx + 1 });
+          const filename = `DafneYAlan_Carrusel_0${s + 1}_ElAstro.jpg`;
+          generated.push({
+            index: s + 1,
+            url,
+            filename,
+            file: new File([blob], filename, { type: 'image/jpeg' })
+          });
         }
       }
 
-      // Liberar URLs previas
-      state.carouselGeneratedSlides.forEach(s => { try { URL.revokeObjectURL(s.url); } catch (_) {} });
+      (state.carouselGeneratedSlides || []).forEach(old => {
+        try { URL.revokeObjectURL(old.url); } catch (_) {}
+      });
       state.carouselGeneratedSlides = generated;
 
-      if (strip) {
-        strip.innerHTML = generated.map((sl, i) => `
-          <div class="shrink-0 w-[185px] sm:w-[205px] snap-center flex flex-col gap-1.5 bg-black/[0.04] dark:bg-white/[0.05] p-2 rounded-2xl border border-black/10 dark:border-white/10">
-            <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden shadow-md bg-stone-300">
-              <img src="${sl.url}" alt="Lámina ${sl.index}" class="w-full h-full object-cover" />
-              <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-black/75 text-gold-light text-[9px] font-bold">0${sl.index}</span>
-            </div>
-            <button type="button" onclick="downloadSingleCarouselSlide(${i})" class="w-full py-1.5 rounded-full bg-gold/25 hover:bg-gold/40 text-gold-deep dark:text-gold-light text-[10.5px] font-bold transition">
-              ↓ Guardar 0${sl.index}
-            </button>
+      strip.innerHTML = generated.map((item, i) => `
+        <div class="shrink-0 w-44 sm:w-48 snap-center flex flex-col gap-1.5">
+          <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-black/15 dark:border-white/15 bg-stone-300">
+            <img src="${item.url}" alt="Lámina ${item.index}" class="w-full h-full object-cover" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/70 text-[#F5EFE6] font-mono text-[9px] font-bold">
+              ${item.index} / ${generated.length}
+            </span>
           </div>
-        `).join('');
-      }
+          <button type="button" onclick="downloadSingleCarouselSlide(${i})" class="w-full py-1.5 rounded-full bg-black/10 dark:bg-white/10 hover:bg-gold hover:text-black text-[10.5px] font-bold transition">
+            ↓ Guardar lámina ${item.index}
+          </button>
+        </div>
+      `).join('');
     }
 
     function downloadSingleCarouselSlide(idx) {
-      const sl = state.carouselGeneratedSlides[idx];
-      if (!sl) return;
+      const item = (state.carouselGeneratedSlides || [])[idx];
+      if (!item) return;
       playFoley('click');
-      triggerSafeDownload(sl.url, sl.filename);
-      showToast(`Descargando ${sl.filename}`);
+      triggerSafeDownload(item.url, item.filename);
+      showToast(`Descargando lámina ${item.index}...`);
     }
 
     function downloadAllCarouselSlides() {
-      if (!state.carouselGeneratedSlides.length) return;
+      const list = state.carouselGeneratedSlides || [];
+      if (!list.length) return;
       playFoley('click');
-      state.carouselGeneratedSlides.forEach((sl, i) => {
-        setTimeout(() => triggerSafeDownload(sl.url, sl.filename), i * 380);
+      list.forEach((item, idx) => {
+        setTimeout(() => triggerSafeDownload(item.url, item.filename), idx * 350);
       });
-      showToast(`Descargando ${state.carouselGeneratedSlides.length} láminas del carrusel...`);
+      showToast(`Descargando ${list.length} láminas del carrusel...`);
     }
 
     async function shareAllCarouselSlides() {
-      if (!state.carouselGeneratedSlides.length) return;
+      const list = state.carouselGeneratedSlides || [];
+      if (!list.length) return;
       playFoley('click');
-      const files = state.carouselGeneratedSlides.map(s => s.file);
+      const files = list.map(i => i.file).filter(Boolean);
       if (navigator.canShare && navigator.canShare({ files })) {
         try {
           await navigator.share({
-            title: `${state.albumTitle} · Carrusel IG`,
-            text: 'Carrusel creado en Estudio El Astro',
+            title: `${state.albumTitle} · Carrusel Instagram`,
+            text: 'Secuencia creada en Estudio El Astro',
             files
           });
           return;
