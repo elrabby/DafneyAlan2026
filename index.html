@@ -2054,13 +2054,21 @@
       hydrateUI();
     }
 
+    function directCdnUrl(photo, width) {
+      if (!photo) return '';
+      const raw = width <= 700 ? (photo.thumb || photo.web) : (photo.web || photo.thumb);
+      const id = extractDriveId(raw) || (!isDemoId(photo.id) ? photo.id : null);
+      if (id) return `https://lh3.googleusercontent.com/d/${id}=w${width}`;
+      return raw;
+    }
+
     async function initDriveData() {
+      // Tope máximo de seguridad para nunca bloquear al visitante si su red es lenta
+      const maxVeilTimer = setTimeout(liftIntroVeil, 3400);
+
       const cached = readBestCachedManifest();
       if (cached) {
         applyManifestData(cached);
-        setTimeout(liftIntroVeil, window.__ASTRO_LOW_TIER__ ? 320 : 780);
-      } else {
-        setTimeout(liftIntroVeil, window.__ASTRO_LOW_TIER__ ? 420 : 950);
       }
 
       try {
@@ -2073,7 +2081,6 @@
           localStorage.setItem(CACHE_KEYS[0], JSON.stringify(data));
           if (!cached) {
             applyManifestData(data);
-            liftIntroVeil();
           } else {
             state.fullResReleased = Boolean(data.fullResReleased);
             state.moments = data.moments || state.moments;
@@ -2085,6 +2092,8 @@
         }
       } catch (err) {
         console.warn('Sync background:', err);
+        clearTimeout(maxVeilTimer);
+        liftIntroVeil();
       }
     }
 
@@ -2124,58 +2133,100 @@
       imgEl.style.objectPosition = ratio < 0.92 ? '50% 22%' : '50% 42%';
     }
 
-    function paintHeroImageFast(imgId, photo, fastSize, hdSize = 0) {
-      const el = document.getElementById(imgId);
-      if (!el || !photo) return;
-      if (el.dataset.photoId === photo.id && el.complete && el.naturalWidth > 0) return;
+    const HERO_DATAURI_KEY = 'elastro_hero_datauri_v1';
 
-      el.dataset.photoId = photo.id;
-      try { el.fetchPriority = 'high'; } catch (_) {}
-
-      const fastUrl = fastPhotoUrl(photo, fastSize);
-      const backupUrl = fallbackPhotoUrl(photo, fastSize);
-
-      el.onload = () => {
-        el.classList.remove('photo-loading');
-        applySmartFocalPoint(el);
-
-        // Mejora silenciosa a mayor nitidez sin volver a mostrar skeleton
-        if (hdSize > fastSize && !el.dataset.hdUpgraded) {
-          el.dataset.hdUpgraded = '1';
-          const hdUrl = fastPhotoUrl(photo, hdSize);
-          const pre = new Image();
-          pre.decoding = 'async';
-          pre.onload = () => {
-            if (el.dataset.photoId === photo.id) {
-              el.src = hdUrl;
-            }
-          };
-          pre.src = hdUrl;
-        }
-      };
-
-      el.onerror = () => {
-        el.classList.remove('photo-loading');
-        if (el.src !== backupUrl) el.src = backupUrl;
-      };
-
-      el.src = fastUrl;
+    function saveDataUriCache(slotKey, imgEl) {
+      try {
+        if (!imgEl || !imgEl.naturalWidth || imgEl.src.startsWith('data:')) return;
+        const maxSide = slotKey === 'cover' ? 320 : 140;
+        const scale = Math.min(1, maxSide / Math.max(imgEl.naturalWidth, imgEl.naturalHeight));
+        const c = document.createElement('canvas');
+        c.width = Math.round(imgEl.naturalWidth * scale);
+        c.height = Math.round(imgEl.naturalHeight * scale);
+        const ctx = c.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, c.width, c.height);
+        const dataUrl = c.toDataURL('image/webp', 0.68);
+        const store = JSON.parse(localStorage.getItem(HERO_DATAURI_KEY) || '{}');
+        store[slotKey] = dataUrl;
+        localStorage.setItem(HERO_DATAURI_KEY, JSON.stringify(store));
+      } catch (_) {}
     }
 
-    // Pintado instantáneo (0ms) desde caché local antes de esperar red
+    function paintHeroImageFast(imgId, slotKey, photo, fastSize, hdSize = 0) {
+      return new Promise((resolve) => {
+        const el = document.getElementById(imgId);
+        if (!el || !photo) return resolve();
+        if (el.dataset.photoId === photo.id && el.complete && el.naturalWidth > 0) return resolve();
+
+        el.dataset.photoId = photo.id;
+        el.crossOrigin = 'anonymous';
+        try { el.fetchPriority = 'high'; } catch (_) {}
+
+        // Ir directo a lh3.googleusercontent.com sin salto HTTP 302
+        const fastUrl = directCdnUrl(photo, fastSize) || fastPhotoUrl(photo, fastSize);
+        const backupUrl = fastPhotoUrl(photo, fastSize);
+
+        el.onload = () => {
+          el.classList.remove('photo-loading');
+          applySmartFocalPoint(el);
+          saveDataUriCache(slotKey, el);
+          resolve();
+
+          if (hdSize > fastSize && !el.dataset.hdUpgraded) {
+            el.dataset.hdUpgraded = '1';
+            const hdUrl = directCdnUrl(photo, hdSize) || fastPhotoUrl(photo, hdSize);
+            const pre = new Image();
+            pre.decoding = 'async';
+            pre.onload = () => {
+              if (el.dataset.photoId === photo.id) el.src = hdUrl;
+            };
+            pre.src = hdUrl;
+          }
+        };
+
+        el.onerror = () => {
+          if (el.crossOrigin) {
+            el.removeAttribute('crossorigin');
+            el.src = fastUrl;
+            return;
+          }
+          if (el.src !== backupUrl) {
+            el.src = backupUrl;
+          } else {
+            el.classList.remove('photo-loading');
+            resolve();
+          }
+        };
+
+        el.src = fastUrl;
+      });
+    }
+
+    // 1) Pintado instantáneo en 0 ms desde Data-URI local si existe
     (function hydrateHeroFromCacheImmediately() {
       try {
-        const raw = localStorage.getItem(HERO_CACHE_KEY);
-        if (!raw) return;
-        const cached = JSON.parse(raw);
-        if (cached.cover)   paintHeroImageFast('cover-tipin-img',  cached.cover,   360, 620);
-        if (cached.iglesia) paintHeroImageFast('desk-img-iglesia', cached.iglesia, 160, 0);
-        if (cached.mirador) paintHeroImageFast('desk-img-mirador', cached.mirador, 160, 0);
-        if (cached.fiesta)  paintHeroImageFast('desk-img-fiesta',  cached.fiesta,  160, 0);
+        const uris = JSON.parse(localStorage.getItem(HERO_DATAURI_KEY) || '{}');
+        const map = [
+          ['cover-tipin-img',  uris.cover],
+          ['desk-img-iglesia', uris.iglesia],
+          ['desk-img-mirador', uris.mirador],
+          ['desk-img-fiesta',  uris.fiesta]
+        ];
+        let hit = false;
+        for (const [id, dataUrl] of map) {
+          const el = document.getElementById(id);
+          if (el && dataUrl && dataUrl.startsWith('data:')) {
+            el.src = dataUrl;
+            el.classList.remove('photo-loading');
+            applySmartFocalPoint(el);
+            hit = true;
+          }
+        }
+        if (hit) setTimeout(liftIntroVeil, 280);
       } catch (_) {}
     })();
 
-    function hydrateDeskPrints() {
+    async function hydrateDeskPrints() {
       const pIglesia = pickRandomFrom(state.moments.iglesia);
       const pMirador = pickRandomFrom(state.moments.mirador);
       const pFiesta  = pickRandomFrom(state.moments.fiesta);
@@ -2192,14 +2243,18 @@
         }));
       } catch (_) {}
 
-      paintHeroImageFast('cover-tipin-img',  pCover,   360, 620);
-      paintHeroImageFast('desk-img-iglesia', pIglesia, 160, 0);
-      paintHeroImageFast('desk-img-mirador', pMirador, 160, 0);
-      paintHeroImageFast('desk-img-fiesta',  pFiesta,  160, 0);
+      // Descargar las 4 fotos en paralelo y abrir el velo justo cuando estén listas
+      await Promise.all([
+        paintHeroImageFast('cover-tipin-img',  'cover',   pCover,   320, 580),
+        paintHeroImageFast('desk-img-iglesia', 'iglesia', pIglesia, 150, 0),
+        paintHeroImageFast('desk-img-mirador', 'mirador', pMirador, 150, 0),
+        paintHeroImageFast('desk-img-fiesta',  'fiesta',  pFiesta,  150, 0)
+      ]);
 
-      // Precargar de inmediato la segunda foto del carrusel de portada para que la transición sea instantánea
+      liftIntroVeil();
+
       if (coverPool && coverPool.length > 1) {
-        preloadSingleCoverPhoto(coverPool[1], 560);
+        preloadSingleCoverPhoto(coverPool[1], 540);
       }
     }
 
