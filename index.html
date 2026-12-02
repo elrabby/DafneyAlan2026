@@ -1704,13 +1704,8 @@
     <div class="w-full max-w-md rounded-3xl bg-[#E8DFD0]/88 dark:bg-paper-darkCard/88 backdrop-blur-2xl text-ink-light dark:text-ink-dark p-5 shadow-2xl border border-black/15 dark:border-white/15 flex flex-col gap-3.5 max-h-[88vh]">
       <div class="flex items-center justify-between">
         <div>
-          <div class="flex items-center gap-2">
-            <h3 class="font-display italic text-2xl">Tus Favoritas</h3>
-            <button type="button" onclick="openUserPromptModal(false)" class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/40 text-gold-deep dark:text-gold-light text-[10.5px] font-semibold active:scale-95 transition">
-              👤 <span id="fav-user-badge">Elegir nombre</span> ✎
-            </button>
-          </div>
-          <p class="text-xs opacity-70"><span id="modal-fav-total">0</span> fotos elegidas · Guardadas a nombre de <b id="fav-user-inline">ti</b></p>
+          <h3 class="font-display italic text-2xl">Tus Favoritas</h3>
+          <p class="text-xs opacity-70"><span id="modal-fav-total">0</span> fotos elegidas · Alimentan tu libro en tiempo real</p>
         </div>
         <button onclick="closeModal('favorites-modal')" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 text-sm">✕</button>
       </div>
@@ -1814,31 +1809,6 @@
       <button onclick="closeModal('help-modal')" class="w-full py-2.5 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-gold dark:text-black font-bold text-xs">
         Entendido, comenzar
       </button>
-    </div>
-  </div>
-
-  <div id="user-identity-modal" class="hidden fixed inset-0 z-[55] bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-[#E8DFD0]/95 dark:bg-paper-darkCard/95 backdrop-blur-2xl p-6 text-center shadow-2xl border border-gold/40 flex flex-col gap-3.5">
-      <svg class="w-7 h-7 text-gold mx-auto"><use href="#astro-star"/></svg>
-      <div>
-        <h3 class="font-display italic text-2xl">¿Quién está eligiendo?</h3>
-        <p class="text-xs opacity-75 mt-1">Así Rabby sabrá exactamente de quién es cada lista de favoritas.</p>
-      </div>
-      <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="confirmUserIdentity('Dafne')" class="py-2.5 px-3 rounded-2xl bg-gold/20 hover:bg-gold/30 border border-gold/40 font-display italic text-base font-bold text-gold-deep dark:text-gold-light active:scale-95 transition">
-          Dafne
-        </button>
-        <button type="button" onclick="confirmUserIdentity('Alan')" class="py-2.5 px-3 rounded-2xl bg-gold/20 hover:bg-gold/30 border border-gold/40 font-display italic text-base font-bold text-gold-deep dark:text-gold-light active:scale-95 transition">
-          Alan
-        </button>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <input id="custom-user-name-input" type="text" maxlength="32" placeholder="Otro nombre (ej. Mamá, Invitado)..." class="flex-1 px-3 py-2 rounded-xl bg-white/70 dark:bg-black/35 border border-black/15 dark:border-white/15 text-xs focus:outline-none" />
-        <button type="button" onclick="confirmUserIdentity(document.getElementById('custom-user-name-input').value)" class="px-3.5 py-2 rounded-xl bg-ink-light text-[#EFEAE0] dark:bg-gold dark:text-black text-xs font-bold active:scale-95">
-          Guardar
-        </button>
-      </div>
-      <button type="button" onclick="closeModal('user-identity-modal')" class="text-[11px] opacity-60 hover:opacity-100">Cerrar</button>
     </div>
   </div>
 
@@ -2975,96 +2945,23 @@
       }
     }
 
-    function getOrCreateDeviceId() {
-      let did = localStorage.getItem('astro_wedding_device_id');
-      if (!did) {
-        did = 'dev_' + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem('astro_wedding_device_id', did);
-      }
-      return did;
-    }
-
-    function getCurrentFavUser() {
-      return (localStorage.getItem('astro_wedding_user') || '').trim();
-    }
-
-    let pendingAfterUserSet = false;
-    function openUserPromptModal(autoSendAfter = false) {
-      pendingAfterUserSet = autoSendAfter;
-      const cur = getCurrentFavUser();
-      const inp = document.getElementById('custom-user-name-input');
-      if (inp) inp.value = (cur && cur !== 'Dafne' && cur !== 'Alan') ? cur : '';
-      document.getElementById('user-identity-modal').classList.remove('hidden');
-    }
-
-    function confirmUserIdentity(rawName) {
-      const clean = String(rawName || '').trim().slice(0, 32);
-      if (!clean) {
-        showToast('Escribe o elige un nombre primero');
-        return;
-      }
-      playFoley('click');
-      localStorage.setItem('astro_wedding_user', clean);
-      closeModal('user-identity-modal');
-      updateFavoritesUI();
-      showToast(`Selección guardada como ${clean}`);
-      syncFavoritesCloud(false);
-      if (pendingAfterUserSet) {
-        pendingAfterUserSet = false;
-        sendFavoritesToRabby();
-      }
-    }
-
-    let autoSyncTimer = null;
-    function syncFavoritesCloud(notifyAdmin = false) {
-      const userName = getCurrentFavUser();
-      if (!userName) return;
-      const map = getAllPhotosMap();
-      const favPayload = state.favorites.map(id => {
-        const p = map.get(id);
-        return p ? { id: p.id, moment: p.momentLabel, code: p.code } : { id, moment: '', code: '' };
-      });
-      if (favPayload.length === 0 && !notifyAdmin) return;
-
-      fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          albumTitle: state.albumTitle,
-          userName: userName,
-          deviceId: getOrCreateDeviceId(),
-          notify: notifyAdmin,
-          favorites: favPayload
-        })
-      }).catch(err => console.warn('Sync silencioso:', err));
-    }
-
     function saveFavorites() {
       localStorage.setItem('astro_wedding_favs', JSON.stringify(state.favorites));
       updateFavoritesUI();
       if (document.getElementById('view-book').classList.contains('scene-active')) {
         rebuildBookPages();
       }
-      clearTimeout(autoSyncTimer);
-      autoSyncTimer = setTimeout(() => syncFavoritesCloud(false), 2500);
     }
 
     function updateFavoritesUI() {
       const count = state.favorites.length;
-      const userName = getCurrentFavUser();
       document.getElementById('book-fav-count').textContent = count;
       document.getElementById('darkroom-fav-badge').textContent = count;
       document.getElementById('modal-fav-total').textContent = count;
-      const badgeEl = document.getElementById('fav-user-badge');
-      const inlineEl = document.getElementById('fav-user-inline');
-      if (badgeEl) badgeEl.textContent = userName || 'Elegir nombre';
-      if (inlineEl) inlineEl.textContent = userName || 'ti';
     }
 
     function openFavoritesModal() {
       playFoley('click');
-      updateFavoritesUI();
       const map = getAllPhotosMap();
       const grid = document.getElementById('modal-fav-grid');
       const favItems = state.favorites.map(id => map.get(id)).filter(Boolean);
@@ -3080,9 +2977,6 @@
         `).join('');
       }
       document.getElementById('favorites-modal').classList.remove('hidden');
-      if (!getCurrentFavUser() && favItems.length > 0) {
-        openUserPromptModal(false);
-      }
     }
 
     function removeFavoriteFromModal(id) {
@@ -3104,19 +2998,21 @@
         return;
       }
 
-      const userName = getCurrentFavUser();
-      if (!userName) {
-        openUserPromptModal(true);
-        return;
-      }
-
-      syncFavoritesCloud(true);
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          albumTitle: state.albumTitle,
+          favorites: favPayload
+        })
+      }).catch(err => console.warn('Sync silencioso:', err));
 
       const msg = encodeURIComponent(
-        `¡Hola Rabby! Soy ${userName}. Ya actualicé mi selección de favoritas en la galería de "${state.albumTitle}" (${favPayload.length} fotos en total).`
+        `¡Hola Rabby! Ya actualizamos nuestra selección de favoritas en la galería de "${state.albumTitle}". Elegimos ${favPayload.length} fotos en total para nuestro libro y entrega final.`
       );
       window.open(`https://wa.me/${RABBY_WHATSAPP}?text=${msg}`, '_blank');
-      showToast(`Lista de ${userName} enviada y abriendo WhatsApp...`);
+      showToast('Lista enviada al estudio y abriendo WhatsApp...');
     }
 
     // =========================================================================
