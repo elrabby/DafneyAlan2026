@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Italiana&family=La+Belle+Aurore&family=Lora:ital,wght@0,500;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Caveat:wght@500;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Italiana&family=La+Belle+Aurore&family=Lora:ital,wght@0,500;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&family=Abril+Fatface&family=Fraunces:ital,wght@0,600;1,600&family=Marcellus&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <script>
     (function () {
       try {
@@ -1698,8 +1698,8 @@
           <div class="flex-1 min-h-0 w-full flex flex-col md:grid md:grid-cols-12 gap-2 items-center justify-center overflow-hidden">
 
             <!-- Lienzo principal -->
-            <div class="w-full flex-1 min-h-0 md:col-span-6 md:h-full flex items-center justify-center overflow-hidden">
-              <div id="collage-stage" onpointerdown="handleCollageStageBackgroundTap(event)" class="relative h-full max-h-[430px] sm:max-h-[460px] md:max-h-[500px] w-auto aspect-[9/16] rounded-2xl overflow-hidden shadow-2xl border border-black/15 dark:border-white/15 bg-[#F4EFE6] collage-paper-grain transition-colors duration-300">
+            <div id="collage-lienzo-wrap" class="w-full flex-1 min-h-0 md:col-span-6 md:h-full flex items-center justify-center overflow-hidden"><button type="button" id="collage-simple-float" onclick="toggleCollageSimpleMode()" title="Modo simplificado"><span>⤢</span><span>Lienzo</span></button>
+              <div id="collage-stage" onpointerdown="handleCollageStageBackgroundTap(event)" class="relative h-full max-h-[68dvh] md:max-h-[76dvh] max-w-full w-auto aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border border-black/15 dark:border-white/15 bg-[#F4EFE6] collage-paper-grain transition-colors duration-300">
 
                 <!-- Capa de Fondo Fotográfico + Cristal Blur -->
                 <div id="collage-bg-photo-wrap" class="hidden absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -1734,27 +1734,27 @@
             </div>
 
             <!-- Dock de herramientas visual -->
-            <div class="w-full md:col-span-6 frosted-glass-pill rounded-2xl p-2 sm:p-3 flex flex-col gap-2 text-xs shrink-0 md:max-h-full md:overflow-y-auto">
+            <div id="collage-dock" class="w-full md:col-span-6 frosted-glass-pill rounded-2xl p-2 sm:p-3 flex flex-col gap-2 text-xs shrink-0 md:max-h-full md:overflow-y-auto">
 
               <!-- Pestañas -->
               <div class="grid grid-cols-6 gap-1 p-0.5 rounded-xl bg-black/5 dark:bg-white/5 text-[10px] font-semibold">
                 <button type="button" data-ctab="presets" onclick="switchCollageToolTab('presets')" class="collage-tool-tab collage-tab-active py-1 rounded-lg transition flex flex-col items-center leading-tight">
-                  <span>✦</span><span>Diseños</span>
+                  <span class="tab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span>Diseños</span>
                 </button>
                 <button type="button" data-ctab="layer" onclick="switchCollageToolTab('layer')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight">
-                  <span>⬚</span><span>Capa <b id="active-slot-label">#1</b></span>
+                  <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span>Capa <b id="active-slot-label">#1</b></span>
                 </button>
                 <button type="button" data-ctab="style" onclick="switchCollageToolTab('style')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight">
-                  <span>◈</span><span>Fondo/Sello</span>
+                  <span class="tab-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 15c3-3 6-3 9 0s6 3 9 0"/></svg></span><span>Fondo/Sello</span>
                 </button>
                 <button type="button" data-ctab="text" onclick="switchCollageToolTab('text')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight">
-                  <span>Aa</span><span>Texto</span>
+                  <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/></svg></span><span>Texto</span>
                 </button>
                 <button type="button" data-ctab="animate" onclick="switchCollageToolTab('animate')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight">
-                  <span>▶</span><span>Animar</span>
+                  <span class="tab-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5L10 8.5Z"/></svg></span><span>Animar</span>
                 </button>
                 <button type="button" data-ctab="export" onclick="switchCollageToolTab('export')" class="collage-tool-tab py-1 rounded-lg opacity-75 transition flex flex-col items-center leading-tight text-gold-deep dark:text-gold-light">
-                  <span>↓</span><span>Guardar</span>
+                  <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span><span>Guardar</span>
                 </button>
               </div>
 
@@ -1762,28 +1762,28 @@
               <div id="collage-panel-presets" class="collage-tool-panel flex flex-col gap-1.5">
                 <div class="grid grid-cols-3 gap-1.5">
                   <button onclick="setCollagePreset('vogue')" data-cpreset="vogue" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
-                    <div class="font-bodoni italic text-[11.5px] font-bold leading-tight">Portada Vogue</div>
-                    <div class="text-[9px] opacity-65">Hero + grilla editorial</div>
+                    <div class="font-bodoni italic text-[11.5px] font-bold leading-tight">Portada Oaxaca</div>
+                    
                   </button>
                   <button onclick="setCollagePreset('carta')" data-cpreset="carta" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-gold text-left hover:border-gold transition">
-                    <div class="font-display italic text-[11.5px] font-bold leading-tight">Carta de Amor</div>
-                    <div class="text-[9px] opacity-65">Washi + papel algodón</div>
+                    <div class="font-display italic text-[11.5px] font-bold leading-tight">Carta de Barro</div>
+                    
                   </button>
                   <button onclick="setCollagePreset('gala')" data-cpreset="gala" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
-                    <div class="font-cinzel text-[10.5px] font-bold leading-tight">Noche de Gala</div>
-                    <div class="text-[9px] opacity-65">Obsidiana + filo oro</div>
+                    <div class="font-cinzel text-[10.5px] font-bold leading-tight">Noche de Mezcal</div>
+                    
                   </button>
                   <button onclick="setCollagePreset('museo')" data-cpreset="museo" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
-                    <div class="font-instrument italic text-[12px] font-bold leading-tight">Galería Museo</div>
-                    <div class="text-[9px] opacity-65">Paspartú amplio</div>
+                    <div class="font-instrument italic text-[12px] font-bold leading-tight">Galería Tlacolula</div>
+                    
                   </button>
                   <button onclick="setCollagePreset('rollo35')" data-cpreset="rollo35" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
-                    <div class="font-dmmono text-[10.5px] font-bold leading-tight">Rollo 35mm</div>
-                    <div class="text-[9px] opacity-65">Hoja de contacto</div>
+                    <div class="font-dmmono text-[10.5px] font-bold leading-tight">Rollo Zócalo</div>
+                    
                   </button>
                   <button onclick="setCollagePreset('postal')" data-cpreset="postal" class="collage-preset-btn py-1.5 px-2 rounded-xl bg-black/[0.04] dark:bg-white/[0.07] border border-black/10 dark:border-white/10 text-left hover:border-gold transition">
-                    <div class="font-italiana text-[11.5px] font-bold leading-tight">Cristal Blur</div>
-                    <div class="text-[9px] opacity-65">Foto desenfocada + sello</div>
+                    <div class="font-italiana text-[11.5px] font-bold leading-tight">Cristal Oaxaca</div>
+                    
                   </button>
                 </div>
                 <div class="grid grid-cols-2 gap-2.5 items-center pt-0.5">
@@ -1833,7 +1833,7 @@
               </div>
 
               <!-- TAB 3: FONDOS (PAPEL + CRISTAL BLUR CON FOTO), MARCOS Y SELLOS -->
-              <div id="collage-panel-style" class="collage-tool-panel hidden flex flex-col gap-1.5">
+              <div id="collage-panel-style" class="collage-tool-panel hidden flex flex-col gap-1.5"><div class="flex items-center gap-1.5"><span class="text-[10px] font-semibold opacity-75 shrink-0">Textura</span><div id="collage-texture-picker" class="flex-1 grid grid-cols-3 gap-1"><button type="button" data-tex="algodon" onclick="setCollageTexture('algodon')" class="collage-tex-btn py-1 px-1 rounded-lg border border-black/15 dark:border-white/15 text-[9.5px] font-semibold leading-tight">Algodón</button><button type="button" data-tex="libreta" onclick="setCollageTexture('libreta')" class="collage-tex-btn py-1 px-1 rounded-lg border border-black/15 dark:border-white/15 text-[9.5px] font-semibold leading-tight">Libreta</button><button type="button" data-tex="pelicula" onclick="setCollageTexture('pelicula')" class="collage-tex-btn py-1 px-1 rounded-lg border border-black/15 dark:border-white/15 text-[9.5px] font-semibold leading-tight">Película</button></div></div>
                 <!-- Papeles y tonos de cristal -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                   <span class="text-[10px] opacity-65 shrink-0">Tono:</span>
@@ -1943,7 +1943,7 @@
                     <option value="hand">Caveat Carta</option>
                     <option value="aurore">La Belle Aurore</option>
                     <option value="mono">Courier 35mm</option>
-                    <option value="dmmono">DM Mono</option>
+                    <option value="dmmono">DM Mono</option><option value="abril">Abril Fatface Poster</option><option value="fraunces">Fraunces Editorial</option><option value="marcellus">Marcellus Sobre</option>
                   </select>
                   <label class="flex items-center gap-1 text-[10px] flex-1">
                     <span class="opacity-65">Tam:</span>
@@ -1972,29 +1972,34 @@
               </div>
 
               <!-- TAB 6: GUARDAR FOTO, CARRUSEL IG O VIDEO -->
-              <div id="collage-panel-export" class="collage-tool-panel hidden flex flex-col gap-1.5">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-[10px] opacity-75">Exporta lámina HD, carrusel IG o video:</p>
-                  <button type="button" id="collage-last-preview-btn" onclick="openLastExportPreview()" class="hidden px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-semibold text-[10px] shrink-0">Ver último ↗</button>
-                </div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button onclick="exportCollageHighRes('story', false)" class="py-1.5 px-2 rounded-full bg-gold text-black font-bold text-[10.5px] active:scale-[0.98] transition">
-                    ↓ Foto 9:16 Story
-                  </button>
-                  <button onclick="openCarouselStudioModal()" class="py-1.5 px-2 rounded-full bg-ink-light text-[#EFEAE0] dark:bg-white dark:text-black font-bold text-[10.5px] active:scale-[0.98] transition">
-                    ⧉ Carrusel IG (4:5)
-                  </button>
-                  <button id="collage-export-video-btn" onclick="exportCollageVideo()" class="py-1.5 px-2 rounded-full bg-amber-900/90 text-[#FAF6EE] border border-gold/40 font-bold text-[10.5px] active:scale-[0.98] transition">
-                    🎬 Exportar Video
-                  </button>
-                  <button onclick="exportCollageHighRes(state.collageAspect, true)" class="py-1.5 px-2 rounded-full bg-emerald-800/90 text-white font-bold text-[10.5px] flex items-center justify-center gap-1 active:scale-[0.98] transition">
-                    <svg class="w-3.5 h-3.5"><use href="#ico-share"/></svg>
-                    <span>Compartir</span>
-                  </button>
-                </div>
-              </div>
-
-              <div id="collage-active-photo-bar" class="hidden"></div>
+              <div id="collage-panel-export" class="collage-tool-panel hidden flex flex-col gap-2">
+  <div class="flex items-center justify-between gap-2">
+    <p class="text-[10px] opacity-75">Comparte tu lámina o crea un video</p>
+    <button type="button" id="collage-last-preview-btn" onclick="openLastExportPreview()" class="hidden px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-deep dark:text-gold-light font-semibold text-[10px] shrink-0">Ver último ↗</button>
+  </div>
+  <div class="grid grid-cols-2 gap-2">
+    <button type="button" onclick="exportCollageHighRes(state.collageAspect, true)" class="collage-cta collage-cta-share">
+      <svg class="w-4 h-4"><use href="#ico-share"/></svg><span>Compartir</span>
+    </button>
+    <button type="button" id="collage-video-open-btn" onclick="toggleVideoMenu()" class="collage-cta collage-cta-video">
+      <span>🎬 Exportar video</span>
+    </button>
+  </div>
+  <div id="collage-video-menu" class="hidden flex flex-col gap-2 rounded-2xl p-2 bg-black/5 dark:bg-white/5">
+    <span class="text-[10px] font-semibold opacity-75">Duración</span>
+    <div class="grid grid-cols-5 gap-1">
+      <button type="button" data-sec="4" onclick="setVideoDuration(4)" class="collage-dur-opt">4 s</button>
+      <button type="button" data-sec="6" onclick="setVideoDuration(6)" class="collage-dur-opt">6 s</button>
+      <button type="button" data-sec="8" onclick="setVideoDuration(8)" class="collage-dur-opt is-on">8 s</button>
+      <button type="button" data-sec="10" onclick="setVideoDuration(10)" class="collage-dur-opt">10 s</button>
+      <button type="button" data-sec="15" onclick="setVideoDuration(15)" class="collage-dur-opt">15 s</button>
+    </div>
+    <button type="button" id="collage-export-video-btn" onclick="exportCollageVideo()" class="collage-cta collage-cta-video">
+      <span>Grabar video · <span id="collage-video-dur-label">8 s</span></span>
+    </button>
+  </div>
+</div>
+<div id="collage-active-photo-bar" class="hidden"></div>
             </div>
           </div>
         </div>
@@ -3671,7 +3676,7 @@
         // =========================================================================
     // ESTUDIO PÓSTER & COLLAGE (CURADO + 2 DEDOS TOTAL + CRISTAL BLUR + CARRUSEL)
     // =========================================================================
-    state.collageAspect = 'story'; // Inicia en 9:16 por defecto
+    state.collageAspect = 'carousel'; // Inicia en 4:5 por defecto
     state.collagePreset = 'carta';
     state.collageBg = '#F4EFE6';
     state.collageInk = '#1F1C18';
@@ -3716,11 +3721,11 @@
         { id: 'super8', label: 'SUPER 8 · 24FPS OAXACA' }
       ],
       seal: [
-        { id: 'lacre', label: 'Lacre Carmesí · D & A', style: 'wax' },
-        { id: 'postal', label: 'Matasellos Oaxaca · 07.11', style: 'postmark' },
-        { id: 'archivo', label: 'Placa Archivo · El Astro', style: 'plate' },
-        { id: 'lacredorado', label: 'Lacre Dorado · Estrella', style: 'goldwax' },
-        { id: 'sello35', label: 'Sello Tinta · Edición 01', style: 'inkstamp' }
+        { id: 'anillo', label: 'Anillo · D & A', style: 'minimal-ring' }, { id: 'postal', label: 'Matasellos Oaxaca · 07.11', style: 'postmark' }, { id: 'linea', label: 'Línea · El Astro', style: 'minimal-rule' }, { id: 'horizonte', label: 'Horizonte', style: 'minimal-arc' }, { id: 'sello35', label: 'Sello Tinta · Edición 01', style: 'inkstamp' },
+        
+        
+        
+        
       ]
     };
 
@@ -3738,7 +3743,10 @@
       hand: 'font-hand font-bold',
       aurore: 'font-aurore font-normal',
       mono: 'font-mono font-bold tracking-wider',
-      dmmono: 'font-dmmono font-medium tracking-wider'
+      dmmono: 'font-dmmono font-medium tracking-wider',
+      abril: 'font-abril font-normal',
+      fraunces: 'font-fraunces font-semibold italic',
+      marcellus: 'font-marcellus font-medium tracking-wide'
     };
 
     const CANVAS_FONT_MAP = {
@@ -3755,8 +3763,717 @@
       hand: (px) => `700 ${Math.round(px * 1.16)}px "Caveat", cursive`,
       aurore: (px) => `400 ${Math.round(px * 1.12)}px "La Belle Aurore", cursive`,
       mono: (px) => `700 ${Math.round(px * 0.78)}px "Courier Prime", monospace`,
+      abril: (px) => `400 ${Math.round(px * 1.05)}px "Abril Fatface", Georgia, serif`,
+      fraunces: (px) => `italic 600 ${Math.round(px * 0.98)}px "Fraunces", Georgia, serif`,
+      marcellus: (px) => `400 ${Math.round(px * 0.9)}px "Marcellus", Georgia, serif`,
       dmmono: (px) => `500 ${Math.round(px * 0.78)}px "DM Mono", monospace`
     };
+
+    function texBlurWrap(src, S, r) {
+      const tmp = new Float32Array(S * S);
+      const out = new Float32Array(S * S);
+      for (let y = 0; y < S; y++) {
+        let acc = 0;
+        for (let k = -r; k <= r; k++) acc += src[y * S + ((k + S) % S)];
+        for (let x = 0; x < S; x++) {
+          tmp[y * S + x] = acc / (2 * r + 1);
+          acc += src[y * S + ((x + r + 1) % S)] - src[y * S + ((x - r + S) % S)];
+        }
+      }
+      for (let x = 0; x < S; x++) {
+        let acc = 0;
+        for (let k = -r; k <= r; k++) acc += tmp[((k + S) % S) * S + x];
+        for (let y = 0; y < S; y++) {
+          out[y * S + x] = acc / (2 * r + 1);
+          acc += tmp[((y + r + 1) % S) * S + x] - tmp[((y - r + S) % S) * S + x];
+        }
+      }
+      return out;
+    }
+
+    function texRelief(h, S, amp, shadowRgb, base, baseRgb, baseMax) {
+      const t = document.createElement('canvas');
+      t.width = S;
+      t.height = S;
+      const c = t.getContext('2d');
+      const img = c.createImageData(S, S);
+      const d = img.data;
+      for (let y = 0; y < S; y++) {
+        for (let x = 0; x < S; x++) {
+          const k = y * S + x;
+          const i4 = k * 4;
+          const sh = (h[((y - 1 + S) % S) * S + ((x - 1 + S) % S)] - h[((y + 1) % S) * S + ((x + 1) % S)]) * amp;
+          const ea = Math.min(1, Math.abs(sh)) * 0.22;
+          const ba = base ? base[k] * baseMax : 0;
+          if (ea >= ba) {
+            const hi = sh >= 0;
+            d[i4] = hi ? 255 : shadowRgb[0];
+            d[i4 + 1] = hi ? 248 : shadowRgb[1];
+            d[i4 + 2] = hi ? 235 : shadowRgb[2];
+            d[i4 + 3] = ea * 255;
+          } else {
+            d[i4] = baseRgb[0];
+            d[i4 + 1] = baseRgb[1];
+            d[i4 + 2] = baseRgb[2];
+            d[i4 + 3] = ba * 255;
+          }
+        }
+      }
+      c.putImageData(img, 0, 0);
+      return t;
+    }
+
+    function texPaperCotton(S, dark) {
+      const h = new Float32Array(S * S);
+      for (let k = 0; k < S * S; k++) h[k] = Math.random();
+      const b = texBlurWrap(h, S, 2);
+      for (let f = 0; f < 260; f++) {
+        let x = Math.random() * S;
+        let y = Math.random() * S;
+        const ang = Math.random() * Math.PI * 2;
+        const len = 4 + Math.random() * 7;
+        for (let s = 0; s < len; s++) {
+          const xi = ((Math.floor(x) % S) + S) % S;
+          const yi = ((Math.floor(y) % S) + S) % S;
+          b[yi * S + xi] += 0.12;
+          x += Math.cos(ang);
+          y += Math.sin(ang);
+        }
+      }
+      return texRelief(b, S, 2.2, dark ? [0, 0, 0] : [90, 75, 58], null, null, 0);
+    }
+
+    function texLibreta(S, dark) {
+      const N = S * S;
+      const h = new Float32Array(N);
+      for (let k = 0; k < N; k++) h[k] = Math.random();
+      const tooth = texBlurWrap(h, S, 1);
+      const soft = texBlurWrap(h, S, 10);
+      for (let k = 0; k < N; k++) tooth[k] = tooth[k] * 0.8 + (soft[k] - 0.5) * 0.5 + 0.5;
+      return texRelief(tooth, S, 0.9, dark ? [0, 0, 0] : [120, 98, 66], null, null, 0);
+    }
+    function texLetterpress(S, dark) {
+      const N = S * S;
+      const h = new Float32Array(N);
+      for (let k = 0; k < N; k++) h[k] = Math.random();
+      const blot = texBlurWrap(h, S, 2);
+      let mn = Infinity;
+      let mx = -Infinity;
+      for (let k = 0; k < N; k++) {
+        if (blot[k] < mn) mn = blot[k];
+        if (blot[k] > mx) mx = blot[k];
+      }
+      const ink = new Float32Array(N);
+      for (let k = 0; k < N; k++) {
+        const v = (blot[k] - mn) / (mx - mn || 1);
+        ink[k] = v > 0.82 ? (v - 0.82) / 0.18 : 0;
+      }
+      const edge = texBlurWrap(ink, S, 1);
+      return texRelief(edge, S, 5, [28, 20, 14], ink, dark ? [255, 245, 225] : [40, 30, 22], 0.09);
+    }
+
+    function texFilmGrain(S, dark) {
+      const N = S * S;
+      const h = new Float32Array(N);
+      for (let k = 0; k < N; k++) h[k] = Math.random();
+      const t = texRelief(h, S, 0.35, [8, 8, 8], null, null, 0);
+      const c = t.getContext('2d');
+      for (let s = 0; s < 10; s++) {
+        c.fillStyle = dark ? 'rgba(255, 255, 255, 0.10)' : 'rgba(20, 16, 12, 0.08)';
+        c.beginPath();
+        c.arc(Math.random() * S, Math.random() * S, 0.5 + Math.random() * 0.7, 0, Math.PI * 2);
+        c.fill();
+      }
+      return t;
+    }
+
+    function texPaperCottonOld(S, dark) {
+      const h = new Float32Array(S * S);
+      for (let k = 0; k < S * S; k++) h[k] = Math.random();
+      const b = texBlurWrap(h, S, 1);
+      for (let f = 0; f < 420; f++) {
+        let x = Math.random() * S;
+        let y = Math.random() * S;
+        const ang = Math.random() * Math.PI * 2;
+        const len = 6 + Math.random() * 12;
+        for (let s = 0; s < len; s++) {
+          const xi = ((Math.floor(x) % S) + S) % S;
+          const yi = ((Math.floor(y) % S) + S) % S;
+          b[yi * S + xi] += 0.35;
+          x += Math.cos(ang);
+          y += Math.sin(ang);
+        }
+      }
+      return texRelief(b, S, 6, dark ? [0, 0, 0] : [70, 55, 38], null, null, 0);
+    }
+
+    function texLetterpress(S, dark) {
+      const N = S * S;
+      const h = new Float32Array(N);
+      for (let k = 0; k < N; k++) h[k] = Math.random();
+      const blot = texBlurWrap(h, S, 6);
+      let mn = Infinity;
+      let mx = -Infinity;
+      for (let k = 0; k < N; k++) {
+        if (blot[k] < mn) mn = blot[k];
+        if (blot[k] > mx) mx = blot[k];
+      }
+      const ink = new Float32Array(N);
+      for (let k = 0; k < N; k++) {
+        const v = (blot[k] - mn) / (mx - mn || 1);
+        ink[k] = v > 0.58 ? (v - 0.58) / 0.42 : 0;
+      }
+      const edge = texBlurWrap(ink, S, 1);
+      return texRelief(edge, S, 12, [30, 22, 16], ink, dark ? [255, 245, 225] : [36, 26, 18], 0.18);
+    }
+
+    function texFilmGrain(S, dark) {
+      const N = S * S;
+      const h = new Float32Array(N);
+      for (let k = 0; k < N; k++) h[k] = Math.random();
+      const t = texRelief(h, S, 1.4, [10, 10, 10], null, null, 0);
+      const c = t.getContext('2d');
+      for (let s = 0; s < 46; s++) {
+        c.fillStyle = dark
+          ? `rgba(255, 255, 255, ${(0.15 + Math.random() * 0.25).toFixed(2)})`
+          : `rgba(20, 16, 12, ${(0.12 + Math.random() * 0.25).toFixed(2)})`;
+        c.beginPath();
+        c.arc(Math.random() * S, Math.random() * S, 0.6 + Math.random() * 1.4, 0, Math.PI * 2);
+        c.fill();
+      }
+      return t;
+    }
+
+    function makeCollageTextureTile(key, bgHex) {
+      if (!['algodon', 'libreta', 'pelicula'].includes(key)) return null;
+      const dark = isDarkHex(bgHex);
+      const cacheKey = `${key}|${dark ? 'd' : 'c'}`;
+      window.__COLLAGE_TEX__ = window.__COLLAGE_TEX__ || {};
+      if (!window.__COLLAGE_TEX__[cacheKey]) {
+        const S = 256;
+        window.__COLLAGE_TEX__[cacheKey] = key === 'algodon'
+          ? texPaperCotton(S, dark)
+          : (key === 'libreta' ? texLibreta(S, dark) : texFilmGrain(S, dark));
+      }
+      return window.__COLLAGE_TEX__[cacheKey];
+    }
+
+    function makeCollageTextureTileOld4a(key, bgHex) {
+      if (!key || key === 'grano' || key === 'ninguna') return null;
+      const size = 240;
+      const t = document.createElement('canvas');
+      t.width = size;
+      t.height = size;
+      const c = t.getContext('2d');
+      const dark = isDarkHex(bgHex);
+      const ink = dark ? '255, 250, 240' : '40, 30, 20';
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const rgba = (a) => `rgba(${ink}, ${a.toFixed(3)})`;
+      if (key === 'lino') {
+        for (let y = 0; y < size; y += 2) { c.fillStyle = rgba(rnd(0.02, 0.07)); c.fillRect(0, y, size, rnd(0.6, 1.2)); }
+        for (let x = 0; x < size; x += 2) { c.fillStyle = rgba(rnd(0.02, 0.06)); c.fillRect(x, 0, rnd(0.6, 1.1), size); }
+        for (let k = 0; k < 40; k++) { c.fillStyle = rgba(rnd(0.05, 0.12)); c.fillRect(rnd(0, size), rnd(0, size), rnd(1, 3), rnd(0.6, 1.5)); }
+      } else if (key === 'kraft') {
+        c.fillStyle = dark ? 'rgba(120, 90, 50, 0.10)' : 'rgba(170, 120, 60, 0.16)';
+        c.fillRect(0, 0, size, size);
+        for (let k = 0; k < 1400; k++) { c.fillStyle = rgba(rnd(0.02, 0.12)); c.fillRect(rnd(0, size), rnd(0, size), rnd(1, 5), rnd(0.4, 0.9)); }
+        for (let k = 0; k < 220; k++) { c.fillStyle = dark ? 'rgba(255, 240, 210, 0.10)' : 'rgba(255, 255, 255, 0.18)'; c.fillRect(rnd(0, size), rnd(0, size), rnd(1, 3), rnd(0.4, 0.8)); }
+      } else if (key === 'acuarela') {
+        for (let k = 0; k < 26; k++) {
+          const x = rnd(0, size), y = rnd(0, size), r = rnd(30, 95);
+          const g = c.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, rgba(rnd(0.05, 0.12)));
+          g.addColorStop(0.7, rgba(0.03));
+          g.addColorStop(1, rgba(0));
+          c.fillStyle = g;
+          c.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+      } else if (key === 'cuaderno') {
+        for (let x = 0; x < size; x += 24) { c.fillStyle = rgba(0.09); c.fillRect(x, 0, 0.8, size); }
+        for (let y = 0; y < size; y += 24) { c.fillStyle = rgba(0.09); c.fillRect(0, y, size, 0.8); }
+      } else if (key === 'puntos') {
+        for (let row = 0; row < size / 12; row++) {
+          for (let x = (row % 2 ? 6 : 0); x < size; x += 12) {
+            c.fillStyle = rgba(rnd(0.08, 0.18));
+            c.beginPath();
+            c.arc(x + 3, row * 12 + 3, rnd(1.0, 1.9), 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+      } else if (key === 'ruido') {
+        for (let k = 0; k < 2600; k++) { c.fillStyle = rgba(rnd(0.05, 0.35)); c.fillRect(rnd(0, size), rnd(0, size), rnd(0.6, 1.4), rnd(0.6, 1.4)); }
+      }
+      return t;
+    }
+
+    function makeCollageTextureTileLegacy(key, bgHex) {
+      if (!key || key === 'grano' || key === 'ninguna') return null;
+      const size = 120;
+      const t = document.createElement('canvas');
+      t.width = size;
+      t.height = size;
+      const c = t.getContext('2d');
+      const ink = isDarkHex(bgHex) ? '255,255,255' : '31,28,24';
+      if (key === 'lino') {
+        for (let y = 0; y < size; y += 3) {
+          c.fillStyle = `rgba(${ink},${(0.02 + Math.random() * 0.04).toFixed(3)})`;
+          c.fillRect(0, y, size, 1);
+        }
+        for (let x = 0; x < size; x += 5) {
+          c.fillStyle = `rgba(${ink},0.03)`;
+          c.fillRect(x, 0, 1, size);
+        }
+      } else if (key === 'kraft') {
+        for (let k = 0; k < 900; k++) {
+          c.fillStyle = `rgba(${ink},${(Math.random() * 0.1).toFixed(3)})`;
+          c.fillRect(Math.random() * size, Math.random() * size, 1 + Math.random() * 3, 0.6);
+        }
+      } else if (key === 'puntos') {
+        c.fillStyle = `rgba(${ink},0.14)`;
+        for (let row = 0; row < size / 12; row++) {
+          const off = row % 2 ? 6 : 0;
+          for (let x = off; x < size; x += 12) {
+            c.beginPath();
+            c.arc(x + 3, row * 12 + 3, 1.4, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+      }
+      return t;
+    }
+
+    function paintCanvasTexture(ctx, W, H, key, bgHex) {
+      const tile = makeCollageTextureTile(key, bgHex);
+      if (!tile) return;
+      const pat = ctx.createPattern(tile, 'repeat');
+      if (!pat) return;
+      ctx.save();
+      ctx.fillStyle = scaleCanvasPattern(pat, W, 256, 256);
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    function renderCollageTextureLayer() {
+      const stage = document.getElementById('collage-stage');
+      if (!stage) return;
+      let layer = document.getElementById('collage-texture-layer');
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.id = 'collage-texture-layer';
+        layer.className = 'absolute inset-0 pointer-events-none';
+        layer.style.zIndex = '0';
+        layer.style.mixBlendMode = 'multiply';
+        stage.appendChild(layer);
+      }
+      const tile = makeCollageTextureTile(state.collageTexture || 'grano', state.collageBg);
+      layer.style.backgroundImage = tile ? `url(${tile.toDataURL('image/png')})` : 'none';
+      layer.style.backgroundSize = '256px 256px';
+    }
+
+    function setCollageTexture(key) {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageTexture = state.collageTexture === key ? null : key;
+      document.querySelectorAll('.collage-tex-btn').forEach((b) => {
+        const on = b.dataset.tex === state.collageTexture;
+        b.classList.toggle('bg-gold', on);
+        b.classList.toggle('text-black', on);
+      });
+      renderCollageTextureLayer();
+    }
+
+    function setCollageTextureOld(key) {
+      pushCollageUndoState();
+      playFoley('click');
+      state.collageTexture = key;
+      renderCollageTextureLayer();
+    }
+
+    function minimalRingHTML(i) {
+      const ink = state.collageInk || '#1F1C18';
+      return `<div class="relative w-14 h-14 flex items-center justify-center" style="color:${ink}"><svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="46" stroke-width="0.7"/></svg><div class="relative flex flex-col items-center leading-none"><span class="font-marcellus text-[11px]">D</span><span class="block w-3 h-px my-[3px]" style="background:currentColor;opacity:.7"></span><span class="font-marcellus text-[11px]">A</span></div></div>`;
+    }
+
+    function minimalRuleHTML(i) {
+      const ink = state.collageInk || '#1F1C18';
+      return `<div class="relative flex flex-col items-center gap-[3px] px-1 leading-none" style="color:${ink}"><span class="block w-full h-px" style="background:currentColor;opacity:.75"></span><span class="font-marcellus text-[8.5px] tracking-[0.42em] uppercase whitespace-nowrap">El Astro</span><span class="block w-full h-px" style="background:currentColor;opacity:.75"></span></div>`;
+    }
+
+    function minimalArcHTML(i) {
+      const ink = state.collageInk || '#1F1C18';
+      return `<div class="relative w-12 h-12" style="color:${ink}"><svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" fill="none" stroke="currentColor"><path d="M14 66 A36 36 0 0 1 86 66" stroke-width="0.9"/><path d="M6 66 H94" stroke-width="0.6"/><circle cx="50" cy="66" r="3.6" fill="currentColor" stroke="none"/></svg></div>`;
+    }
+
+    function drawSealMatchCanvas(ctx, stX, stY, st, u, stScale, vObj) {
+      const ink = state.collageInk || '#1F1C18';
+      const P = (v) => v * u;
+      const style = vObj.style;
+      const DIM = { 'minimal-ring': [44, 44], 'minimal-arc': [44, 44], inkstamp: [150, 32], postmark: [96, 56] };
+      let w;
+      let h;
+      if (style === 'minimal-rule') {
+        ctx.save();
+        ctx.font = `400 ${P(8.5)}px "Marcellus", Georgia, serif`;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = `${P(3.57)}px`;
+        w = ctx.measureText('EL ASTRO').width / u + 4;
+        ctx.restore();
+        h = 16;
+      } else {
+        [w, h] = DIM[style] || [44, 44];
+      }
+      ctx.translate(stX + P(w) / 2, stY + P(h) / 2);
+      ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+      ctx.scale(stScale, stScale);
+      ctx.strokeStyle = ink;
+      ctx.fillStyle = ink;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const setLS = (px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = `${px}px`; };
+
+      if (style === 'minimal-ring') {
+        ctx.lineWidth = P(0.4);
+        ctx.beginPath(); ctx.arc(0, 0, P(20.2), 0, Math.PI * 2); ctx.stroke();
+        ctx.font = `400 ${P(11)}px "Marcellus", Georgia, serif`;
+        ctx.fillText('D', 0, P(-10));
+        ctx.fillText('A', 0, P(10));
+        ctx.globalAlpha = 0.7;
+        ctx.fillRect(P(-6), P(-0.5), P(12), P(1));
+        ctx.globalAlpha = 1;
+      } else if (style === 'minimal-rule') {
+        const tw = w - 4;
+        ctx.globalAlpha = 0.75;
+        ctx.fillRect(P(-tw / 2), P(-7.5), P(tw), P(1));
+        ctx.fillRect(P(-tw / 2), P(7.2), P(tw), P(1));
+        ctx.globalAlpha = 1;
+        ctx.font = `400 ${P(8.5)}px "Marcellus", Georgia, serif`;
+        setLS(P(3.57));
+        ctx.fillText('EL ASTRO', 0, P(1.1));
+        setLS(0);
+      } else if (style === 'minimal-arc') {
+        const cy = 7.04;
+        ctx.lineWidth = P(0.4);
+        ctx.beginPath(); ctx.arc(0, P(cy), P(15.84), Math.PI, Math.PI * 2, false); ctx.stroke();
+        ctx.lineWidth = P(0.26);
+        ctx.beginPath(); ctx.moveTo(P(-19.36), P(cy)); ctx.lineTo(P(19.36), P(cy)); ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, P(cy), P(1.58), 0, Math.PI * 2); ctx.fill();
+      } else if (style === 'inkstamp') {
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = P(2);
+        ctx.strokeRect(P(-74), P(-15), P(148), P(30));
+        ctx.lineWidth = P(1);
+        ctx.strokeRect(P(-70), P(-12), P(140), P(24));
+        ctx.font = `700 ${P(7)}px "Cinzel", Georgia, serif`;
+        setLS(P(1.68));
+        ctx.fillText('REVELADO A MANO', 0, P(-4));
+        ctx.font = `400 ${P(7.5)}px "DM Mono", monospace`;
+        setLS(P(1.05));
+        ctx.fillText('OAXACA · 35MM', 0, P(5));
+        setLS(0);
+        ctx.globalAlpha = 1;
+      } else if (style === 'postmark') {
+        ctx.globalAlpha = 0.85;
+        const cx = -20;
+        ctx.lineWidth = P(1.5);
+        ctx.beginPath(); ctx.arc(P(cx), 0, P(27.25), 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = P(1);
+        ctx.setLineDash([P(2), P(2)]);
+        ctx.beginPath(); ctx.arc(P(cx), 0, P(21.5), 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = `700 ${P(6.5)}px "Cinzel", Georgia, serif`;
+        setLS(P(1.17));
+        ctx.fillText('OAXACA', P(cx), P(-10));
+        ctx.fillRect(P(cx - 16), P(-5.5), P(32), P(1));
+        ctx.font = `500 ${P(7)}px "DM Mono", monospace`;
+        setLS(0);
+        ctx.fillText('07·11·26', P(cx), P(0.5));
+        ctx.globalAlpha = 0.85 * 0.8;
+        ctx.font = `400 ${P(5.5)}px "Cinzel", Georgia, serif`;
+        setLS(P(0.88));
+        ctx.fillText('MÉXICO', P(cx), P(7.5));
+        setLS(0);
+        ctx.globalAlpha = 0.85 * 0.75;
+        const mx = (x) => 12 + x * 0.818;
+        const my = (y) => -12 + y * 0.857;
+        ctx.lineWidth = P(1.1);
+        for (const y of [5, 11, 17, 23]) {
+          ctx.beginPath();
+          ctx.moveTo(P(mx(0)), P(my(y)));
+          for (let seg = 0; seg < 3; seg++) {
+            const x1 = seg * 14 + 7;
+            const x2 = (seg + 1) * 14;
+            const c = seg % 2 === 0 ? y - 4 : y + 4;
+            ctx.quadraticCurveTo(P(mx(x1)), P(my(c)), P(mx(x2)), P(my(y)));
+          }
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function drawMinimalSealCanvas(ctx, stX, stY, st, uiScale, stScale, vObj) {
+      const ink = state.collageInk || '#1F1C18';
+      const u = uiScale;
+      const size = 44 * u;
+      ctx.translate(stX + size / 2, stY + size / 2);
+      ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+      ctx.scale(stScale, stScale);
+      ctx.strokeStyle = ink;
+      ctx.fillStyle = ink;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (vObj.style === 'minimal-ring') {
+        ctx.lineWidth = Math.max(0.8, 0.7 * u);
+        ctx.beginPath();
+        ctx.arc(0, 0, size / 2 - 1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.font = `400 ${Math.round(11 * u)}px "Marcellus", Georgia, serif`;
+        ctx.fillText('D', 0, -6 * u);
+        ctx.fillText('A', 0, 7 * u);
+        ctx.lineWidth = Math.max(0.6, 0.6 * u);
+        ctx.beginPath();
+        ctx.moveTo(-3 * u, 0.5 * u);
+        ctx.lineTo(3 * u, 0.5 * u);
+        ctx.stroke();
+      } else if (vObj.style === 'minimal-rule') {
+        const w = 84 * u;
+        ctx.lineWidth = Math.max(0.6, 0.6 * u);
+        ctx.beginPath();
+        ctx.moveTo(-w / 2, -8 * u);
+        ctx.lineTo(w / 2, -8 * u);
+        ctx.moveTo(-w / 2, 8 * u);
+        ctx.lineTo(w / 2, 8 * u);
+        ctx.stroke();
+        ctx.font = `400 ${Math.round(8.5 * u)}px "Marcellus", Georgia, serif`;
+        ctx.fillText('E L   A S T R O', 0, 0);
+      } else {
+        const r = size * 0.36;
+        ctx.lineWidth = Math.max(0.8, 0.9 * u);
+        ctx.beginPath();
+        ctx.arc(0, 0, r, Math.PI, 0);
+        ctx.stroke();
+        ctx.lineWidth = Math.max(0.6, 0.6 * u);
+        ctx.beginPath();
+        ctx.moveTo(-size / 2 + 2 * u, 0);
+        ctx.lineTo(size / 2 - 2 * u, 0);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 2.2 * u, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    function waxSealFlatHTML(i) {
+      const pts = [];
+      for (let k = 0; k < 40; k++) {
+        const a = (k / 40) * Math.PI * 2;
+        const rr = 40 + 3.2 * Math.sin(3 * a + 0.6) + 2.1 * Math.sin(7 * a + 1.9) + 1.2 * Math.sin(13 * a + 0.3);
+        pts.push(`${(50 + rr * Math.cos(a)).toFixed(2)},${(50 + rr * Math.sin(a)).toFixed(2)}`);
+      }
+      return `<div class="relative w-14 h-14 flex items-center justify-center">${roughFilterSVG(i, 2.6)}<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" style="filter:url(#ink-rough-${i})"><polygon points="${pts.join(' ')}" fill="#7A2118"/><circle cx="50" cy="50" r="30" fill="none" stroke="#4A120C" stroke-width="1" stroke-opacity=".55"/><text x="50" y="55" text-anchor="middle" font-family="Marcellus, Georgia, serif" font-size="13" letter-spacing="1" fill="#D9A58F" fill-opacity=".8">D&amp;A</text></svg></div>`;
+    }
+
+    function analogGoldWaxHTML(i) {
+      return `<div class="relative w-14 h-14 flex items-center justify-center">${roughFilterSVG(i, 1.8)}<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" style="filter:url(#ink-rough-${i})"><defs><linearGradient id="foil-${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DA9A"/><stop offset=".45" stop-color="#B8893F"/><stop offset=".6" stop-color="#E9C982"/><stop offset="1" stop-color="#8A6128"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="url(#foil-${i})"/><circle cx="50" cy="50" r="38" fill="none" stroke="#6B4A1C" stroke-width="0.8" stroke-opacity=".6"/><circle cx="50" cy="50" r="34" fill="none" stroke="#FFF1C8" stroke-width="0.6" stroke-opacity=".7" stroke-dasharray="1 2"/><path d="M50 30 L55 45 L70 45 L58 54 L63 69 L50 60 L37 69 L42 54 L30 45 L45 45 Z" fill="#7A5420" fill-opacity=".55"/></svg></div>`;
+    }
+
+    function analogPlateHTML(i) {
+      const screw = (x, y) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#8E8579"/><path d="M${x - 1.5} ${y - 0.6} L${x + 1.5} ${y + 0.6}" stroke="#4A4540" stroke-width=".7"/>`;
+      return `<div class="relative px-4 py-2" style="background:linear-gradient(180deg,#2A2722,#17150F);border-radius:2px">${roughFilterSVG(i, 0.7)}<svg class="absolute inset-0 w-full h-full" viewBox="0 0 160 54" preserveAspectRatio="none" style="pointer-events:none">${screw(6, 6)}${screw(154, 6)}${screw(6, 48)}${screw(154, 48)}<rect x="1" y="1" width="158" height="52" fill="none" stroke="#B7A071" stroke-width=".8" stroke-opacity=".6"/></svg><div class="relative flex flex-col items-center" style="filter:url(#ink-rough-${i})"><span class="font-cinzel text-[7px] tracking-[0.28em] uppercase" style="color:#D0B47A">ARCHIVO EL ASTRO</span><span class="font-serif italic text-[10.5px] leading-tight" style="color:#EDE3CC">Edición Privada · N° 01</span></div></div>`;
+    }
+
+    function drawWaxSealFlat(ctx, stX, stY, st, uiScale, stScale) {
+      const r = 22 * uiScale;
+      ctx.translate(stX + r, stY + r);
+      ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+      ctx.scale(stScale, stScale);
+      ctx.beginPath();
+      for (let k = 0; k <= 80; k++) {
+        const a = (k / 80) * Math.PI * 2;
+        const rr = r * (1 + 0.05 * Math.sin(3 * a + 0.6) + 0.035 * Math.sin(7 * a + 1.9) + 0.02 * Math.sin(13 * a + 0.3));
+        const x = rr * Math.cos(a);
+        const y = rr * Math.sin(a);
+        if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#7A2118';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(74, 18, 12, 0.55)';
+      ctx.lineWidth = Math.max(1, uiScale);
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(217, 165, 143, 0.85)';
+      ctx.font = `400 ${Math.round(9 * uiScale)}px "Marcellus", Georgia, serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('D & A', 0, 0.5 * uiScale);
+    }
+
+    function drawAnalogSealCanvas(ctx, stX, stY, st, uiScale, stScale, vObj) {
+      const u = uiScale;
+      if (vObj.style === 'goldwax') {
+        const r = 22 * u;
+        ctx.translate(stX + r, stY + r);
+        ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+        ctx.scale(stScale, stScale);
+        const g = ctx.createLinearGradient(-r, -r, r, r);
+        g.addColorStop(0, '#F3DA9A');
+        g.addColorStop(0.45, '#B8893F');
+        g.addColorStop(0.6, '#E9C982');
+        g.addColorStop(1, '#8A6128');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(107, 74, 28, 0.6)';
+        ctx.lineWidth = Math.max(1, u * 0.8);
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.86, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(122, 84, 32, 0.55)';
+        ctx.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const ang = -Math.PI / 2 + (k * Math.PI) / 5;
+          const rad = k % 2 ? r * 0.36 : r * 0.62;
+          if (k === 0) ctx.moveTo(rad * Math.cos(ang), rad * Math.sin(ang));
+          else ctx.lineTo(rad * Math.cos(ang), rad * Math.sin(ang));
+        }
+        ctx.closePath();
+        ctx.fill();
+        return;
+      }
+      const bw = 150 * u;
+      const bh = 32 * u;
+      ctx.translate(stX + bw / 2, stY + bh / 2);
+      ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+      ctx.scale(stScale, stScale);
+      ctx.fillStyle = '#1F1C17';
+      ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+      ctx.strokeStyle = 'rgba(183, 160, 113, 0.6)';
+      ctx.lineWidth = Math.max(1, u);
+      ctx.strokeRect(-bw / 2 + 1, -bh / 2 + 1, bw - 2, bh - 2);
+      ctx.fillStyle = '#8E8579';
+      for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        ctx.beginPath();
+        ctx.arc(sx * (bw / 2 - 6 * u), sy * (bh / 2 - 6 * u), 2.2 * u, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#D0B47A';
+      ctx.font = `500 ${Math.round(7 * u)}px "Cinzel", Georgia, serif`;
+      ctx.fillText('ARCHIVO EL ASTRO', 0, -6 * u);
+      ctx.fillStyle = '#EDE3CC';
+      ctx.font = `italic 400 ${Math.round(10.5 * u)}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText('Edición Privada · N° 01', 0, 7 * u);
+    }
+    function roughFilterSVG(i, s) {
+      return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink-rough-${i}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${i + 3}" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="${s}" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>`;
+    }
+
+    function analogPlateHTMLOld(i) {
+      return `<div class="relative px-3 py-1.5" style="background:#1A1815;border:1px solid rgba(198,164,104,.75)">${roughFilterSVG(i, 0.5)}<div style="position:absolute;inset:3px;border:1px solid rgba(198,164,104,.32);pointer-events:none"></div><div class="relative flex flex-col items-center py-0.5" style="filter:url(#ink-rough-${i})"><span class="font-cinzel text-[7px] tracking-[0.28em] uppercase" style="color:#C6A468">ARCHIVO EL ASTRO</span><span class="font-serif italic text-[10.5px] leading-tight" style="color:#EDE3CC">Edición Privada · N° 01</span></div></div>`;
+    }
+
+    function analogGoldWaxHTMLOld(i) {
+      return `<div class="relative w-14 h-14 flex items-center justify-center">${roughFilterSVG(i, 2.2)}<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full" style="filter:url(#ink-rough-${i})"><path d="M50 5 C63 4,74 9,83 18 C91 27,96 38,95 51 C94 64,89 75,80 84 C71 92,59 96,46 95 C33 94,22 89,14 80 C6 71,3 59,5 46 C7 33,12 21,21 13 C30 6,39 6,50 5 Z" fill="#B8924A"/><circle cx="50" cy="50" r="34" fill="none" stroke="#F4E3B5" stroke-width="1.2" stroke-opacity="0.7"/><circle cx="50" cy="50" r="30" fill="none" stroke="#7A5A22" stroke-width="0.7" stroke-opacity="0.5"/></svg><svg class="absolute w-5 h-5" style="color:#FBEFD0"><use href="#astro-star"/></svg></div>`;
+    }
+
+    function analogInkStampHTML(i, vObj) {
+      const ink = state.collageInk || '#1F1C18';
+      return `<div class="relative px-2.5 py-1" style="color:${ink}">${roughFilterSVG(i, 3.2)}<div style="filter:url(#ink-rough-${i});mix-blend-mode:multiply;opacity:.9;border:2px solid currentColor;border-radius:3px;padding:2px 4px"><div style="border:1px solid currentColor;padding:2px 6px;text-align:center"><span class="block font-cinzel text-[7px] font-bold tracking-[0.24em]">REVELADO A MANO</span><span class="block font-dmmono text-[7.5px] tracking-[0.14em]">OAXACA · 35MM</span></div></div></div>`;
+    }
+
+    function drawAnalogSealCanvasOld(ctx, stX, stY, st, uiScale, stScale, vObj) {
+      const ink = state.collageInk || '#1F1C18';
+      const bg = state.collageBg || '#F4EFE6';
+      const u = uiScale;
+      if (vObj.style === 'goldwax') {
+        const r = 22 * u;
+        ctx.translate(stX + r, stY + r);
+        ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+        ctx.scale(stScale, stScale);
+        ctx.fillStyle = '#B8924A';
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(244, 227, 181, 0.75)';
+        ctx.lineWidth = Math.max(1, u);
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.86, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#FBEFD0';
+        ctx.font = `400 ${Math.round(9 * u)}px "Cinzel", Georgia, serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('D & A', 0, 0);
+        return;
+      }
+      const bw = 150 * u;
+      const bh = 32 * u;
+      ctx.translate(stX + bw / 2, stY + bh / 2);
+      ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+      ctx.scale(stScale, stScale);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      if (vObj.style === 'plate') {
+        ctx.fillStyle = '#1A1815';
+        ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+        ctx.strokeStyle = 'rgba(198, 164, 104, 0.75)';
+        ctx.lineWidth = Math.max(1, u);
+        ctx.strokeRect(-bw / 2 + 1, -bh / 2 + 1, bw - 2, bh - 2);
+        ctx.strokeStyle = 'rgba(198, 164, 104, 0.32)';
+        ctx.strokeRect(-bw / 2 + 4 * u, -bh / 2 + 4 * u, bw - 8 * u, bh - 8 * u);
+        ctx.fillStyle = '#C6A468';
+        ctx.font = `500 ${Math.round(7 * u)}px "Cinzel", Georgia, serif`;
+        ctx.fillText('ARCHIVO EL ASTRO', 0, -6 * u);
+        ctx.fillStyle = '#EDE3CC';
+        ctx.font = `italic 400 ${Math.round(10.5 * u)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillText('Edición Privada · N° 01', 0, 7 * u);
+      } else {
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = Math.max(1.5, 2 * u);
+        ctx.strokeRect(-bw / 2 + 2 * u, -bh / 2 + 2 * u, bw - 4 * u, bh - 4 * u);
+        ctx.lineWidth = Math.max(1, u);
+        ctx.strokeRect(-bw / 2 + 6 * u, -bh / 2 + 6 * u, bw - 12 * u, bh - 12 * u);
+        ctx.fillStyle = ink;
+        ctx.font = `700 ${Math.round(7 * u)}px "Cinzel", Georgia, serif`;
+        ctx.fillText('REVELADO A MANO', 0, -5 * u);
+        ctx.font = `400 ${Math.round(7.5 * u)}px "DM Mono", monospace`;
+        ctx.fillText('OAXACA · 35MM', 0, 6 * u);
+        ctx.fillStyle = bg;
+        ctx.globalAlpha = 0.45;
+        for (let k = 0; k < 90; k++) {
+          const x = (Math.random() - 0.5) * bw;
+          const y = (Math.random() - 0.5) * bh;
+          ctx.fillRect(x, y, Math.random() * 2.2 * u + 0.6, Math.random() * 1.6 * u + 0.5);
+        }
+      }
+    }
+    function waxSealFlatHTMLOld(i) {
+      return `<div class="relative w-14 h-14 flex items-center justify-center"><svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full"><path d="M50 4 C61 3,72 8,81 15 C90 22,96 34,96 46 C97 58,92 71,84 80 C76 89,64 95,51 96 C38 97,25 92,16 83 C7 74,3 61,4 48 C5 35,10 22,19 14 C28 6,39 5,50 4 Z" fill="#7E2A22"/><circle cx="50" cy="50" r="35" fill="none" stroke="#D9B878" stroke-width="1.2" stroke-opacity="0.85"/><circle cx="50" cy="50" r="30" fill="none" stroke="#D9B878" stroke-width="0.6" stroke-opacity="0.6" stroke-dasharray="2 2.5"/></svg><span class="relative font-marcellus text-[9px] tracking-[0.1em] leading-none" style="color:#F3E2BC">D&amp;A</span></div>`;
+    }
+
+    function drawWaxSealFlatOld(ctx, stX, stY, st, uiScale, stScale) {
+      const r = 22 * uiScale;
+      ctx.translate(stX + r, stY + r);
+      ctx.rotate(((st.rot || 0) * Math.PI) / 180);
+      ctx.scale(stScale, stScale);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fillStyle = '#7E2A22';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(217, 184, 120, 0.85)';
+      ctx.lineWidth = Math.max(1, 1.1 * uiScale);
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.84, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#F3E2BC';
+      ctx.font = `400 ${Math.round(8 * uiScale)}px "Marcellus", Georgia, serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('D & A', 0, 0);
+    }
 
     function isDarkHex(hex) {
       if (!hex || !hex.startsWith('#') || hex.length < 7) return false;
@@ -3951,10 +4668,98 @@
         ...(state.moments.fiesta || []).slice(0, 2)
       ];
       state.collagePhotos = (favs.length >= 2 ? favs : fallback).slice(0, 4);
-      state.collageAspect = 'story';
+      state.collageAspect = 'carousel';
       syncCollageAspectUI();
       setCollagePreset('carta', true);
       startCollageAnimationLoop();
+    }
+
+    function toggleCollageSimpleMode() {
+      playFoley('click');
+      const v = document.getElementById('view-collage');
+      if (!v) return;
+      v.classList.toggle('simple-mode');
+      const on = v.classList.contains('simple-mode');
+      const label = document.querySelector('#collage-simple-float span:last-child');
+      const icon = document.querySelector('#collage-simple-float span:first-child');
+      if (label) label.textContent = on ? 'Completo' : 'Lienzo';
+      if (icon) icon.textContent = on ? '⤡' : '⤢'; if (on) initCollageSimpleSections();
+      requestAnimationFrame(() => { if (typeof updateCollageText === 'function') updateCollageText(); });
+    }
+
+    const SIMPLE_SECTIONS = {
+      'collage-panel-style': [
+        ['textura', '<svg viewBox="0 0 24 24"><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>', 'Textura', 'Textura'],
+        ['papel', '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg>', 'Papel', 'Papel'],
+        ['cristal', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3"/></svg>', 'Cristal', 'Cristal'],
+        ['marco', '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>', 'Marco', 'Marco'],
+        ['sello', '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 12.5h6M10 9.5l2 2.5 2-2.5"/></svg>', 'Sello', 'Sello']
+      ],
+      'collage-panel-text': [
+        ['contenido', '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>', 'Contenido', 'Texto'],
+        ['etiqueta', '<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>', 'Etiqueta', 'Etiqueta'],
+        ['tinta', '<svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"/></svg>', 'Tinta', 'Tinta'],
+        ['capa', '<svg viewBox="0 0 24 24"><path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4"/></svg>', 'Capa', 'Capa'],
+        ['tipo', '<svg viewBox="0 0 24 24"><path d="M4 18 9 6l5 12M6 14h6"/><path d="M16 18l3-8 3 8M17 16h4"/></svg>', 'Tipografía', 'Tipo']
+      ]
+    };
+
+    function setSimpleSection(pid, key) {
+      const panel = document.getElementById(pid);
+      if (!panel) return;
+      Array.from(panel.children).forEach((el) => {
+        if (el.classList.contains('simple-nav')) return;
+        el.classList.toggle('hidden-simple', el.dataset.sec !== key);
+      });
+      panel.querySelectorAll('.simple-nav-btn').forEach((b) => b.classList.toggle('is-on', b.dataset.target === key));
+    }
+
+    function initCollageSimpleSections() {
+      Object.keys(SIMPLE_SECTIONS).forEach((pid) => {
+        const panel = document.getElementById(pid);
+        if (!panel) return;
+        const defs = SIMPLE_SECTIONS[pid];
+        if (!panel.querySelector('.simple-nav')) {
+          const kids = Array.from(panel.children);
+          kids.forEach((el, i) => { el.dataset.sec = defs[i] ? defs[i][0] : `extra${i}`; });
+          const nav = document.createElement('div');
+          nav.className = 'simple-nav';
+          nav.innerHTML = defs.map((d) => `<button type="button" class="simple-nav-btn" data-target="${d[0]}" title="${d[2]}" onclick="setSimpleSection('${pid}','${d[0]}')"><span class="sn-ico">${d[1]}</span><small>${d[3]}</small></button>`).join('');
+          panel.insertBefore(nav, panel.firstChild);
+          setSimpleSection(pid, defs[0][0]);
+        }
+      });
+    }
+
+    function applyCollageMode(mode) {
+      const v = document.getElementById('view-collage');
+      if (!v) return;
+      v.classList.toggle('simple-mode', mode === 'simple');
+      document.querySelectorAll('#collage-mode-switch .cms-opt').forEach((b) => b.classList.toggle('is-on', b.dataset.mode === mode));
+      if (mode === 'simple') initCollageSimpleSections();
+      requestAnimationFrame(() => { if (typeof updateCollageText === 'function') updateCollageText(); });
+    }
+
+    function setCollageMode(mode) {
+      playFoley('click');
+      applyCollageMode(mode);
+    }
+
+    function initCollageModeSwitch() {
+      const wrap = document.getElementById('collage-lienzo-wrap');
+      if (!wrap) return;
+      const old = document.getElementById('collage-simple-float');
+      if (old) old.remove();
+      if (!document.getElementById('collage-mode-switch')) {
+        const sw = document.createElement('div');
+        sw.id = 'collage-mode-switch';
+        sw.innerHTML = '<span class="cms-thumb"></span>' +
+          '<button type="button" class="cms-opt" data-mode="simple"><span>▣</span><span>Lienzo</span></button>' +
+          '<button type="button" class="cms-opt" data-mode="full"><span>☰</span><span>Completo</span></button>';
+        sw.querySelectorAll('.cms-opt').forEach((b) => b.addEventListener('click', () => setCollageMode(b.dataset.mode)));
+        wrap.appendChild(sw);
+      }
+      applyCollageMode('simple');
     }
 
     function switchCollageToolTab(tabKey) {
@@ -3974,7 +4779,7 @@
       buildCollageSlots();
     }
 
-    function toggleCollageAspect() {
+    function toggleCollageAspectBase() {
       pushCollageUndoState();
       playFoley('click');
       const cycle = ['story', 'carousel', 'post'];
@@ -4246,7 +5051,7 @@
             content = `<svg class="w-9 h-9 drop-shadow" style="color:${col}"><use href="#astro-star"/></svg>`;
           }
         } else if (st.type === 'seal') {
-          if (vObj.style === 'wax') {
+          if (vObj.style === 'inkstamp') { content = analogInkStampHTML(i, vObj); } else if (vObj.style === 'minimal-ring') { content = minimalRingHTML(i); } else if (vObj.style === 'minimal-rule') { content = minimalRuleHTML(i); } else if (vObj.style === 'minimal-arc') { content = minimalArcHTML(i); } else if (vObj.style === 'wax') { content = waxSealFlatHTML(i); } else if (vObj.style === 'wax-legacy') {
             content = `
               <div class="relative w-14 h-14 flex items-center justify-center drop-shadow-[0_6px_12px_rgba(38,10,8,0.45)]">
                 <svg viewBox="0 0 100 100" class="w-full h-full">
@@ -4263,7 +5068,7 @@
                 </svg>
                 <span class="absolute font-cinzel text-[10px] font-bold tracking-[0.14em] text-[#F8E7C8] drop-shadow">D&amp;A</span>
               </div>`;
-          } else if (vObj.style === 'goldwax') {
+          } else if (vObj.style === 'goldwax') { content = analogGoldWaxHTML(i); } else if (vObj.style === 'goldwax-legacy') {
             content = `
               <div class="relative w-14 h-14 flex items-center justify-center drop-shadow-[0_6px_12px_rgba(48,34,10,0.42)]">
                 <svg viewBox="0 0 100 100" class="w-full h-full">
@@ -4297,7 +5102,7 @@
                   <path d="M0 23 Q 7 19, 14 23 T 28 23 T 42 23"/>
                 </svg>
               </div>`;
-          } else if (vObj.style === 'plate') {
+          } else if (vObj.style === 'plate') { content = analogPlateHTML(i); } else if (vObj.style === 'plate-legacy') {
             content = `
               <div class="px-3 py-1.5 bg-[#151412] text-[#E6C78E] border border-[#C6A468]/75 shadow-lg relative">
                 <div class="border border-[#C6A468]/30 px-2 py-0.5 flex flex-col items-center">
@@ -4946,7 +5751,133 @@
       applySlotTransformDOM(idx);
     }
 
+    const PRESET_DECOR = {
+      vogue: { stickers: [{ type: 'seal', variant: 1, rot: 0 }] },
+      carta: { stickers: [{ type: 'washi', variant: 0, rot: -7 }, { type: 'seal', variant: 0, rot: 8 }] },
+      gala: { stickers: [{ type: 'seal', variant: 3, rot: 6 }, { type: 'seal', variant: 2, rot: 0 }] },
+      museo: { stickers: [{ type: 'seal', variant: 4, rot: 0 }] },
+      rollo35: { stickers: [{ type: 'stamp', variant: 0, rot: 0 }] },
+      stamp: { stickers: [{ type: 'seal', variant: 1, rot: -6 }, { type: 'washi', variant: 2, rot: -8 }] }
+    };
+
+        const PRESET_LAYOUTS = {
+      vogue: {
+        story: { highlight: 'none', text: { x: 50, y: 3, size: 30, rot: 0 }, stickers: [{ x: 74, y: 88, scale: 0.9 }] },
+        carousel: { highlight: 'none', text: { x: 50, y: 3, size: 28, rot: 0 }, stickers: [{ x: 74, y: 86, scale: 0.9 }] },
+        post: { highlight: 'none', text: { x: 50, y: 3, size: 28, rot: 0 }, stickers: [{ x: 74, y: 87, scale: 0.9 }] }
+      },
+      carta: {
+        story: { highlight: 'none', text: { x: 50, y: 84, size: 24, rot: -1 }, stickers: [{ x: 8, y: 3, scale: 1 }, { x: 78, y: 4, scale: 0.92 }] },
+        carousel: { highlight: 'none', text: { x: 50, y: 85, size: 23, rot: -1 }, stickers: [{ x: 8, y: 3, scale: 1 }, { x: 78, y: 4, scale: 0.92 }] },
+        post: { highlight: 'none', text: { x: 50, y: 85, size: 24, rot: -1 }, stickers: [{ x: 8, y: 3, scale: 1 }, { x: 78, y: 4, scale: 0.92 }] }
+      },
+      gala: {
+        story: { highlight: 'none', text: { x: 50, y: 84, size: 22, rot: 0 }, stickers: [{ x: 76, y: 4, scale: 0.95 }, { x: 6, y: 4, scale: 0.88 }] },
+        carousel: { highlight: 'none', text: { x: 50, y: 85, size: 21, rot: 0 }, stickers: [{ x: 76, y: 4, scale: 0.95 }, { x: 6, y: 4, scale: 0.88 }] },
+        post: { highlight: 'none', text: { x: 50, y: 85, size: 21, rot: 0 }, stickers: [{ x: 76, y: 4, scale: 0.95 }, { x: 6, y: 4, scale: 0.88 }] }
+      },
+      museo: {
+        story: { highlight: 'none', text: { x: 50, y: 86, size: 26, rot: 0 }, stickers: [{ x: 68, y: 92, scale: 0.85 }] },
+        carousel: { highlight: 'none', text: { x: 50, y: 86, size: 25, rot: 0 }, stickers: [{ x: 68, y: 90, scale: 0.85 }] },
+        post: { highlight: 'none', text: { x: 50, y: 86, size: 25, rot: 0 }, stickers: [{ x: 68, y: 91, scale: 0.85 }] }
+      },
+      rollo35: {
+        story: { highlight: 'none', text: { x: 50, y: 85, size: 19, rot: 0 }, stickers: [{ x: 40, y: 92, scale: 0.92 }] },
+        carousel: { highlight: 'none', text: { x: 50, y: 86, size: 18, rot: 0 }, stickers: [{ x: 40, y: 91, scale: 0.92 }] },
+        post: { highlight: 'none', text: { x: 50, y: 86, size: 18, rot: 0 }, stickers: [{ x: 40, y: 92, scale: 0.92 }] }
+      },
+      stamp: {
+        story: { highlight: 'frosted', text: { x: 50, y: 83, size: 26, rot: 0 }, stickers: [{ x: 60, y: 4, scale: 0.95 }, { x: 8, y: 5, scale: 0.95 }] },
+        carousel: { highlight: 'frosted', text: { x: 50, y: 84, size: 25, rot: 0 }, stickers: [{ x: 60, y: 4, scale: 0.95 }, { x: 8, y: 5, scale: 0.95 }] },
+        post: { highlight: 'frosted', text: { x: 50, y: 84, size: 25, rot: 0 }, stickers: [{ x: 60, y: 4, scale: 0.95 }, { x: 8, y: 5, scale: 0.95 }] }
+      }
+    };
+
+    function applyPresetLayout(preset) {
+      const key = preset === 'postal' ? 'stamp' : preset;
+      const decor = PRESET_DECOR[key];
+      const aspectKey = state.collageAspect === 'carousel' ? 'carousel' : (state.collageAspect === 'post' ? 'post' : 'story');
+      const lay = PRESET_LAYOUTS[key] && PRESET_LAYOUTS[key][aspectKey];
+      if (!decor || !lay) return;
+      state.collageTextHighlight = lay.highlight || 'none';
+      state.collageTextPos = { x: lay.text.x, y: lay.text.y, align: 'center', rot: lay.text.rot, size: lay.text.size };
+      const sizeEl = document.getElementById('collage-text-size');
+      if (sizeEl) sizeEl.value = lay.text.size;
+      const rotEl = document.getElementById('collage-text-rot');
+      if (rotEl) rotEl.value = lay.text.rot;
+      state.collageStickers = decor.stickers.map((s, k) => {
+        const p = lay.stickers[k] || { x: 50, y: 50, scale: 1 };
+        return { type: s.type, variant: s.variant, rot: s.rot, x: p.x, y: p.y, scale: p.scale };
+      });
+      state.activeStickerIdx = -1;
+      syncCollageStyleBadges();
+      renderCollageStickers();
+      updateCollageText();
+    }
+const PRESET_LAYOUTS_OLD = {
+      vogue: {
+        story: { text: { x: 50, y: 4, size: 26, rot: 0 }, stickers: [{ x: 72, y: 90, scale: 0.9 }] },
+        carousel: { text: { x: 50, y: 4, size: 24, rot: 0 }, stickers: [{ x: 72, y: 88, scale: 0.9 }] },
+        post: { text: { x: 50, y: 4, size: 25, rot: 0 }, stickers: [{ x: 72, y: 89, scale: 0.9 }] }
+      },
+      carta: {
+        story: { text: { x: 50, y: 84, size: 25, rot: -1 }, stickers: [{ x: 10, y: 3, scale: 1 }, { x: 76, y: 5, scale: 0.92 }] },
+        carousel: { text: { x: 50, y: 85, size: 24, rot: -1 }, stickers: [{ x: 10, y: 4, scale: 1 }, { x: 76, y: 5, scale: 0.92 }] },
+        post: { text: { x: 50, y: 85, size: 25, rot: -1 }, stickers: [{ x: 10, y: 3, scale: 1 }, { x: 76, y: 4, scale: 0.92 }] }
+      },
+      gala: {
+        story: { text: { x: 50, y: 85, size: 22, rot: 0 }, stickers: [{ x: 75, y: 4, scale: 0.95 }, { x: 7, y: 4, scale: 0.88 }] },
+        carousel: { text: { x: 50, y: 86, size: 21, rot: 0 }, stickers: [{ x: 75, y: 4, scale: 0.95 }, { x: 7, y: 4, scale: 0.88 }] },
+        post: { text: { x: 50, y: 86, size: 21, rot: 0 }, stickers: [{ x: 75, y: 4, scale: 0.95 }, { x: 7, y: 4, scale: 0.88 }] }
+      },
+      museo: {
+        story: { text: { x: 50, y: 86, size: 28, rot: 0 }, stickers: [{ x: 70, y: 92, scale: 0.85 }] },
+        carousel: { text: { x: 50, y: 87, size: 26, rot: 0 }, stickers: [{ x: 70, y: 91, scale: 0.85 }] },
+        post: { text: { x: 50, y: 87, size: 27, rot: 0 }, stickers: [{ x: 70, y: 92, scale: 0.85 }] }
+      },
+      rollo35: {
+        story: { text: { x: 50, y: 85, size: 20, rot: 0 }, stickers: [{ x: 44, y: 92, scale: 0.92 }] },
+        carousel: { text: { x: 50, y: 86, size: 19, rot: 0 }, stickers: [{ x: 44, y: 91, scale: 0.92 }] },
+        post: { text: { x: 50, y: 86, size: 19, rot: 0 }, stickers: [{ x: 44, y: 92, scale: 0.92 }] }
+      },
+      stamp: {
+        story: { text: { x: 50, y: 84, size: 26, rot: 0 }, stickers: [{ x: 58, y: 4, scale: 0.95 }, { x: 10, y: 5, scale: 0.95 }] },
+        carousel: { text: { x: 50, y: 85, size: 25, rot: 0 }, stickers: [{ x: 58, y: 4, scale: 0.95 }, { x: 10, y: 5, scale: 0.95 }] },
+        post: { text: { x: 50, y: 85, size: 25, rot: 0 }, stickers: [{ x: 58, y: 4, scale: 0.95 }, { x: 10, y: 5, scale: 0.95 }] }
+      }
+    };
+
+    function applyPresetLayout(preset) {
+      const decor = PRESET_DECOR[preset];
+      const aspectKey = state.collageAspect === 'carousel' ? 'carousel' : (state.collageAspect === 'post' ? 'post' : 'story');
+      const lay = PRESET_LAYOUTS[preset] && PRESET_LAYOUTS[preset][aspectKey];
+      if (!decor || !lay) return;
+      state.collageTextHighlight = 'none';
+      state.collageTextPos = { x: lay.text.x, y: lay.text.y, align: 'center', rot: lay.text.rot, size: lay.text.size };
+      const sizeEl = document.getElementById('collage-text-size');
+      if (sizeEl) sizeEl.value = lay.text.size;
+      const rotEl = document.getElementById('collage-text-rot');
+      if (rotEl) rotEl.value = lay.text.rot;
+      state.collageStickers = decor.stickers.map((s, k) => {
+        const p = lay.stickers[k] || { x: 50, y: 50, scale: 1 };
+        return { type: s.type, variant: s.variant, rot: s.rot, x: p.x, y: p.y, scale: p.scale };
+      });
+      state.activeStickerIdx = -1;
+      syncCollageStyleBadges();
+      renderCollageStickers();
+      updateCollageText();
+    }
+
     function setCollagePreset(preset, silentInit = false) {
+      setCollagePresetBase(preset, silentInit);
+      applyPresetLayout(preset);
+    }
+
+    function toggleCollageAspect() {
+      toggleCollageAspectBase();
+      if (state.collagePreset) applyPresetLayout(state.collagePreset);
+    }
+    function setCollagePresetBase(preset, silentInit = false) {
       if (!silentInit) {
         pushCollageUndoState();
         playFoley('click');
@@ -5264,6 +6195,32 @@
       }
     }
 
+    function clampCollageTextVisual() {
+      const stage = document.getElementById('collage-stage');
+      const box = document.getElementById('collage-text-overlay');
+      if (!stage || !box) return;
+      const sw = stage.clientWidth;
+      const sh = stage.clientHeight;
+      const ow = box.offsetWidth;
+      const oh = box.offsetHeight;
+      if (!sw || !sh || !ow || !oh) return;
+      const pos = state.collageTextPos || { x: 50, y: 83, align: 'center' };
+      const rot = parseFloat(document.getElementById('collage-text-rot').value) || 0;
+      const pad = 6;
+      const cx = (pos.x / 100) * sw;
+      const cy = (pos.y / 100) * sh;
+      let left;
+      if (pos.align === 'center') {
+        const c = ow + pad * 2 >= sw ? sw / 2 : Math.min(Math.max(cx, ow / 2 + pad), sw - ow / 2 - pad);
+        left = c - ow / 2;
+      } else {
+        left = Math.min(Math.max(cx, pad), Math.max(pad, sw - ow - pad));
+      }
+      const top = Math.min(Math.max(cy, pad), Math.max(pad, sh - oh - pad));
+      state.collageTextPos = { ...state.collageTextPos, x: ((left + (pos.align === 'center' ? ow / 2 : 0)) / sw) * 100, y: (top / sh) * 100 }; box.style.transform = `rotate(${rot}deg)`;
+      box.style.left = `${left}px`;
+      box.style.top = `${top}px`;
+    }
     function updateCollageText() {
       const headEl = document.getElementById('collage-headline-render');
       const subEl = document.getElementById('collage-subline-render');
@@ -5300,7 +6257,7 @@
       overlayBox.style.top = `${pos.y}%`;
       overlayBox.style.textAlign = pos.align || 'center';
       const centerShift = pos.align === 'center' ? 'translateX(-50%) ' : '';
-      overlayBox.style.transform = `${centerShift}rotate(${rotVal}deg)`;
+      overlayBox.style.transform = `${centerShift}rotate(${rotVal}deg)`; requestAnimationFrame(clampCollageTextVisual);
     }
 
     function openCollagePhotoPicker() {
@@ -5524,6 +6481,16 @@
       return offsetY;
     }
 
+    function scaleCanvasPattern(pat, W, cssTile, tileW) {
+      try {
+        const stage = document.getElementById('collage-stage');
+        const sw = stage && stage.clientWidth ? stage.clientWidth : 360;
+        const s = (cssTile * W) / (sw * tileW);
+        if (pat && pat.setTransform && typeof DOMMatrix !== 'undefined') pat.setTransform(new DOMMatrix().scale(s, s));
+      } catch (_) {}
+      return pat;
+    }
+
     function paintCanvasPaperGrain(ctx, W, H, bgHex) {
       try {
         const tile = document.createElement('canvas');
@@ -5544,7 +6511,7 @@
         const pat = ctx.createPattern(tile, 'repeat');
         if (pat) {
           ctx.save();
-          ctx.fillStyle = pat;
+          ctx.fillStyle = scaleCanvasPattern(pat, W, 140, 96);
           ctx.fillRect(0, 0, W, H);
           ctx.restore();
         }
@@ -5584,6 +6551,9 @@
       ctx.restore();
     }
 
+    const HEAD_TRACK = { italiana: 0.025, cinzel: 0.05, brutal: -0.05, mono: 0.05, dmmono: 0.05, bebas: 0.06 };
+    const FONT_UPPER = { brutal: true, bebas: true };
+
     function drawCanvasTypographyBlock(ctx, W, H, uiScale, opts) {
       const {
         headline,
@@ -5602,8 +6572,8 @@
       const darkPaper = isDarkHex(bgHex);
 
       ctx.save();
-      ctx.translate((tPos.x / 100) * W, (tPos.y / 100) * H + headPx * 0.85);
-      ctx.rotate((textRot * Math.PI) / 180);
+      ctx.font = (CANVAS_FONT_MAP[fontKey] || CANVAS_FONT_MAP.display)(headPx); const _mt = ctx.measureText('Hg'); const _asc = _mt.fontBoundingBoxAscent || headPx * 0.8; const _desc = _mt.fontBoundingBoxDescent || headPx * 0.2; const BASE = (headPx - (_asc + _desc)) / 2 + _asc + 4 * uiScale; ctx.translate((tPos.x / 100) * W, (tPos.y / 100) * H + BASE);
+      const PV = -BASE + (headPx * 1.04 + (subline && subline.trim() ? subPx * 2.2 + headPx * 0.2 : 0)) / 2; ctx.translate(0, PV); ctx.rotate((textRot * Math.PI) / 180); ctx.translate(0, -PV);
       ctx.textAlign = tPos.align === 'center' ? 'center' : 'left';
 
       const fontBuilder = CANVAS_FONT_MAP[fontKey] || CANVAS_FONT_MAP.display;
@@ -5613,7 +6583,7 @@
       const boxX = tPos.align === 'center' ? -measuredW / 2 : -16 * uiScale;
       const boxY = -headPx * 0.94;
 
-      if (highlight === 'frosted') {
+      if (highlight === 'frosted') { ctx.shadowColor = darkPaper ? 'rgba(18, 17, 16, 0.9)' : 'rgba(250, 246, 238, 0.92)'; ctx.shadowBlur = Math.round(16 * uiScale); } else if (highlight === 'frosted-legacy') {
         ctx.fillStyle = darkPaper ? 'rgba(18, 17, 16, 0.72)' : 'rgba(250, 246, 238, 0.76)';
         ctx.fillRect(boxX, boxY, measuredW, boxH);
         ctx.strokeStyle = 'rgba(158, 123, 65, 0.45)';
@@ -5646,18 +6616,35 @@
         ? (darkPaper ? '#1C1915' : '#FAF6EE')
         : inkHex;
 
-      ctx.fillStyle = activeInk;
+      ctx.fillStyle = activeInk; if ("letterSpacing" in ctx) ctx.letterSpacing = `${(HEAD_TRACK[fontKey] || 0) * headPx}px`;
       ctx.font = fontBuilder(headPx);
-      const usedHeadH = drawWrappedCanvasText(ctx, headline, 0, 0, maxTextW, Math.round(headPx * 1.04));
+      const usedHeadH = drawWrappedCanvasText(ctx, FONT_UPPER[fontKey] ? String(headline).toUpperCase() : headline, 0, 0, maxTextW, Math.round(headPx * 1.04));
 
       if (subline && subline.trim()) {
         ctx.globalAlpha = 0.85;
         ctx.font = `600 ${subPx}px "Plus Jakarta Sans", sans-serif`;
-        if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(subPx * 0.22)}px`;
+        if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(subPx * 0.26)}px`;
         const subStartY = usedHeadH > 0 ? usedHeadH - Math.round(headPx * 0.72) : 0;
         drawWrappedCanvasText(ctx, subline.toUpperCase(), tPos.align === 'center' ? 0 : 2, subStartY, maxTextW, Math.round(subPx * 1.35));
       }
       ctx.restore();
+    }
+
+    const SLOT_SHADOWS = {
+      clean: { blur: 26, offY: 12, color: 'rgba(18, 15, 11, 0.22)' },
+      instant: { blur: 26, offY: 12, color: 'rgba(18, 15, 11, 0.24)' },
+      passepartout: { blur: 26, offY: 12, color: 'rgba(18, 15, 11, 0.20)' },
+      washi: { blur: 24, offY: 12, color: 'rgba(18, 15, 11, 0.20)' },
+      goldline: { blur: 28, offY: 14, color: 'rgba(0, 0, 0, 0.34)' }
+    };
+
+    function getStarPaths() {
+      if (window.__STAR_PATHS__ && window.__STAR_PATHS__.length) return window.__STAR_PATHS__;
+      const ps = Array.from(document.querySelectorAll('#astro-star path'))
+        .map((p) => { try { return new Path2D(p.getAttribute('d')); } catch (_) { return null; } })
+        .filter(Boolean);
+      if (ps.length) window.__STAR_PATHS__ = ps;
+      return ps;
     }
 
     function drawSingleSlotOnCanvas(ctx, W, H, uiScale, slot, img, frameStyle, anim = { dxPct: 0, dyPct: 0, dRot: 0, zoomMul: 1, alpha: 1 }) {
@@ -5671,9 +6658,20 @@
       ctx.translate(sx + sw / 2, sy + sh / 2);
       ctx.rotate((((slot.rot || 0) + anim.dRot) * Math.PI) / 180);
 
-      ctx.shadowColor = 'rgba(0,0,0,0.22)';
-      ctx.shadowBlur = Math.round(6 * uiScale);
-      ctx.shadowOffsetY = Math.round(3 * uiScale);
+      const shCfg = SLOT_SHADOWS[frameStyle] || SLOT_SHADOWS.clean; ctx.shadowColor = shCfg.color;
+      ctx.shadowBlur = Math.round(shCfg.blur * uiScale);
+      ctx.shadowOffsetY = Math.round(shCfg.offY * uiScale);
+
+      if (frameStyle === 'clean' || !SLOT_SHADOWS[frameStyle]) {
+        ctx.save();
+        ctx.shadowColor = shCfg.color;
+        ctx.shadowBlur = Math.round(shCfg.blur * uiScale);
+        ctx.shadowOffsetX = 10000;
+        ctx.shadowOffsetY = Math.round(shCfg.offY * uiScale);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(-sw / 2 - 10000, -sh / 2, sw, sh);
+        ctx.restore();
+      }
 
       let pad = 0;
       let bottomPad = 0;
@@ -5732,13 +6730,18 @@
         ctx.restore();
       }
 
+            if (frameStyle === 'instant' || frameStyle === 'washi') {
+        ctx.strokeStyle = frameStyle === 'instant' ? 'rgba(35, 29, 22, 0.12)' : 'rgba(0, 0, 0, 0.08)';
+        ctx.lineWidth = Math.max(1, uiScale);
+        ctx.strokeRect(-sw / 2 + uiScale / 2, -sh / 2 + uiScale / 2, sw - uiScale, sh - uiScale);
+      }
       ctx.shadowColor = 'transparent';
-      const innerW = Math.max(10, sw - pad * 2);
-      const innerH = Math.max(10, sh - pad - bottomPad);
-      const innerCenterY = (pad - bottomPad) / 2;
+      const padX = frameStyle === 'film' ? Math.round(5 * uiScale) : pad; const innerW = Math.max(10, sw - padX * 2);
+      const padY = frameStyle === 'film' ? Math.round(7 * uiScale) : pad; const bottomY = frameStyle === 'film' ? padY : bottomPad; const innerH = Math.max(10, sh - padY - bottomY);
+      const innerCenterY = (padY - bottomY) / 2;
 
       ctx.beginPath();
-      ctx.rect(-sw / 2 + pad, -sh / 2 + pad, innerW, innerH);
+      ctx.rect(-sw / 2 + padX, -sh / 2 + padY, innerW, innerH);
       ctx.clip();
 
       if (img) {
@@ -5772,7 +6775,7 @@
           state.collageBgTint
         );
       }
-      paintCanvasPaperGrain(ctx, W, H, state.collageBg);
+      paintCanvasPaperGrain(ctx, W, H, state.collageBg); paintCanvasTexture(ctx, W, H, state.collageTexture || 'grano', state.collageBg);
 
       const headline = document.getElementById('collage-input-title').value;
       const subline = document.getElementById('collage-input-sub').value;
@@ -5839,7 +6842,7 @@
             ctx.textBaseline = 'middle';
             ctx.fillText(vObj.label || 'D & A', 0, 0);
           } else {
-            const bw = 138 * uiScale;
+            if (['minimal-ring', 'minimal-rule', 'minimal-arc', 'inkstamp', 'postmark'].includes(vObj.style)) { drawSealMatchCanvas(ctx, stX, stY, st, uiScale, stScale, vObj); ctx.restore(); continue; } const bw = 138 * uiScale;
             const bh = 26 * uiScale;
             ctx.translate(stX + bw / 2, stY + bh / 2);
             ctx.rotate(((st.rot || 0) * Math.PI) / 180);
@@ -5874,7 +6877,7 @@
           ctx.translate(-50, -50);
           ctx.fillStyle = vObj.color || '#9E7B41';
           ctx.beginPath();
-          ctx.moveTo(48, 10); ctx.lineTo(58, 36); ctx.lineTo(80, 30);
+          const _sp = getStarPaths(); if (_sp.length) { _sp.forEach((p) => ctx.fill(p)); ctx.restore(); continue; } ctx.moveTo(48, 10); ctx.lineTo(58, 36); ctx.lineTo(80, 30);
           ctx.lineTo(72, 51); ctx.lineTo(83, 60); ctx.lineTo(63, 65);
           ctx.lineTo(61, 87); ctx.lineTo(45, 68); ctx.lineTo(16, 86);
           ctx.lineTo(35, 52); ctx.lineTo(3, 35); ctx.lineTo(47, 35);
@@ -5953,7 +6956,32 @@
       document.getElementById('collage-export-modal').classList.remove('hidden');
     }
 
+    async function ensureCanvasFonts() {
+      if (!document.fonts || !document.fonts.load) return;
+      const specs = [
+        'italic 700 40px "Playfair Display"', 'italic 700 40px "Bodoni Moda"', '400 40px "Italiana"',
+        'italic 400 40px "Instrument Serif"', '400 40px "Cinzel"', '600 40px "Cinzel"', '700 40px "Cinzel"',
+        'italic 600 40px "Cormorant Garamond"', 'italic 400 40px "Cormorant Garamond"', 'italic 600 40px "Lora"',
+        '700 40px "Space Grotesk"', '400 40px "Bebas Neue"', '800 40px "Syne"', '700 40px "Caveat"',
+        '400 40px "La Belle Aurore"', '700 40px "Courier Prime"', '400 40px "DM Mono"', '500 40px "DM Mono"',
+        '400 40px "Abril Fatface"', 'italic 600 40px "Fraunces"', '400 40px "Marcellus"',
+        '400 40px "Plus Jakarta Sans"', '600 40px "Plus Jakarta Sans"'
+      ];
+      try {
+        await Promise.race([
+          Promise.all(specs.map((s) => document.fonts.load(s).catch(() => null))),
+          new Promise((r) => setTimeout(r, 5000))
+        ]);
+        await document.fonts.ready;
+      } catch (_) {}
+    }
+
     async function preloadCollageImagesMap(widthPx = 1800) {
+      await ensureCanvasFonts();
+      return preloadCollageImagesMapBase(widthPx);
+    }
+
+    async function preloadCollageImagesMapBase(widthPx = 1800) {
       const imgMap = new Map();
       const allToLoad = [...state.collageSlots.map(s => s.photo)];
       if (state.collageBgPhoto) allToLoad.push(state.collageBgPhoto);
@@ -5961,7 +6989,7 @@
       await Promise.all(allToLoad.map(async (photo) => {
         if (!photo || imgMap.has(photo.id)) return;
         try {
-          const im = await loadExportPhoto(photo, widthPx);
+          const im = await loadCarouselPhotoSafe(photo, widthPx);
           imgMap.set(photo.id, im);
         } catch (_) {}
       }));
@@ -6037,6 +7065,38 @@
       }, 'image/jpeg', 0.94);
     }
 
+    function toggleVideoDurationMenu() {
+      playFoley('click');
+      const m = document.getElementById('collage-video-dur-menu');
+      if (m) m.classList.toggle('hidden');
+    }
+
+    function setVideoDuration(sec) {
+      state.videoSeconds = sec;
+      const lbl = document.getElementById('collage-video-dur-label');
+      if (lbl) lbl.textContent = `${sec} s`;
+      document.querySelectorAll('.collage-dur-opt').forEach((b) => {
+        b.classList.toggle('is-on', Number(b.dataset.sec) === sec);
+      });
+      const m = document.getElementById('collage-video-dur-menu');
+      if (m) m.classList.add('hidden');
+    }
+
+    function toggleVideoMenu() {
+      playFoley('click');
+      const m = document.getElementById('collage-video-menu');
+      if (m) m.classList.toggle('hidden');
+    }
+
+    function setVideoDuration(sec) {
+      state.videoSeconds = sec;
+      const lbl = document.getElementById('collage-video-dur-label');
+      if (lbl) lbl.textContent = `${sec} s`;
+      document.querySelectorAll('.collage-dur-opt').forEach((b) => {
+        b.classList.toggle('is-on', Number(b.dataset.sec) === sec);
+      });
+    }
+
     async function exportCollageVideo() {
       playFoley('click');
       if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) {
@@ -6086,16 +7146,16 @@
           if (e.data && e.data.size > 0) chunks.push(e.data);
         };
 
-        const totalFrames = 120;
+        const seconds = state.videoSeconds || 8; const totalFrames = seconds * 30;
         let frame = 0;
         recorder.start();
 
         await new Promise((resolve) => {
           const step = () => {
-            const tNorm = frame / totalFrames;
+            const tNorm = (frame % 120) / 120;
             renderCollageSceneToCanvas(ctx, W, H, uiScale, imgMap, animMode, tNorm);
             if (btn && frame % 15 === 0) {
-              btn.textContent = `🎬 Render ${Math.round(tNorm * 100)}%`;
+              btn.textContent = `🎬 Render ${Math.round((frame / totalFrames) * 100)}%`;
             }
             frame++;
             if (frame <= totalFrames) {
@@ -6128,7 +7188,7 @@
         const lastBtn = document.getElementById('collage-last-preview-btn');
         if (lastBtn) lastBtn.classList.remove('hidden');
 
-        triggerSafeDownload(url, filename);
+        /* sin descarga automática: se descarga desde la vista previa */
         openLastExportPreview();
         showToast('¡Video animado listo!');
       } catch (err) {
@@ -6246,7 +7306,7 @@
         } else if (slideLeadPhoto && imgMap.get(slideLeadPhoto.id) && s === 0) {
           drawBlurredBackgroundOnCanvas(ctx, W, H, imgMap.get(slideLeadPhoto.id), 26 * uiScale, state.collageBg, 0.76);
         }
-        paintCanvasPaperGrain(ctx, W, H, state.collageBg);
+        paintCanvasPaperGrain(ctx, W, H, state.collageBg); paintCanvasTexture(ctx, W, H, state.collageTexture || 'grano', state.collageBg);
 
         if (s === 0) {
           drawSingleSlotOnCanvas(ctx, W, H, uiScale, {
@@ -6600,6 +7660,7 @@
 
     // (observer de mutaciones desactivado para no saturar el hilo principal)
     window.addEventListener('DOMContentLoaded', initDriveData);
+window.addEventListener('DOMContentLoaded', () => { initCollageModeSwitch(); });
   </script>
 
 <style id="ios-collage-picker-fix">
@@ -6662,6 +7723,380 @@
     height: 100% !important;
     object-fit: cover !important;
   }
+</style>
+<style id="fase2-collage-compacto">
+  #view-collage .collage-tool-tab { padding-top: 2px !important; padding-bottom: 2px !important; font-size: 9.5px !important; }
+  #view-collage .collage-tool-tab > span:first-child { font-size: 11px; line-height: 1.1; }
+  #view-collage .collage-tool-panel { gap: 4px !important; }
+  #view-collage .collage-tool-panel > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  #view-collage .frosted-glass-pill.rounded-2xl { padding: 6px !important; gap: 6px !important; }
+  #view-collage h2 { font-size: 1.1rem !important; }
+</style>
+<style id="fase2-collage-compacto">
+  #view-collage .collage-tool-tab { padding-top: 2px !important; padding-bottom: 2px !important; font-size: 9.5px !important; }
+  #view-collage .collage-tool-tab > span:first-child { font-size: 11px; line-height: 1.1; }
+  #view-collage .collage-tool-panel { gap: 4px !important; }
+  #view-collage .collage-tool-panel > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  #view-collage .frosted-glass-pill.rounded-2xl { padding: 6px !important; gap: 6px !important; }
+  #view-collage h2 { font-size: 1.1rem !important; }
+</style>
+<style id="fase3-tipos-texturas">
+  .font-abril { font-family: 'Abril Fatface', Georgia, serif; }
+  .font-fraunces { font-family: 'Fraunces', Georgia, serif; }
+  .font-marcellus { font-family: 'Marcellus', Georgia, serif; }
+</style>
+<style id="fase5-ajustes">
+  .text-hl-frosted {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    filter: drop-shadow(0 0 10px rgba(250, 246, 238, 0.92)) drop-shadow(0 0 3px rgba(250, 246, 238, 0.9));
+  }
+  .text-hl-frosted.hl-dark {
+    filter: drop-shadow(0 0 10px rgba(18, 17, 16, 0.92)) drop-shadow(0 0 3px rgba(18, 17, 16, 0.9));
+  }
+  #collage-text-overlay { max-width: 86% !important; }
+  #collage-headline-render, #collage-subline-render {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-wrap: balance;
+  }
+  #collage-stickers-layer .relative.w-14.h-14:not(.rounded-full) { width: 44px !important; height: 44px !important; }
+  #collage-stickers-layer .relative.w-12.h-12 { width: 44px !important; height: 44px !important; }
+  #collage-stickers-layer .relative.px-4.py-2 {
+    width: 150px !important; height: 32px !important; box-sizing: border-box !important;
+    padding: 0 !important; display: flex; align-items: center; justify-content: center;
+  }
+  #collage-stickers-layer .relative.px-2\.5.py-1 {
+    width: 150px !important; height: 32px !important; box-sizing: border-box !important;
+    padding: 0 !important; display: flex; align-items: center; justify-content: center;
+  }
+  @media (max-width: 767px) {
+    #collage-lienzo-wrap { flex: 0 0 auto !important; height: auto !important; padding: 2px 0; }
+    #collage-stage {
+      height: min(60dvh, calc((100vw - 32px) * 1.25)) !important;
+      max-height: none !important;
+      width: auto !important;
+      max-width: calc(100vw - 32px) !important;
+    }
+    #collage-stage.aspect-\[9\/16\] { height: min(66dvh, calc((100vw - 32px) * 1.7778)) !important; }
+    #collage-stage.aspect-\[3\/4\] { height: min(62dvh, calc((100vw - 32px) * 1.3333)) !important; }
+    #collage-dock {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    #collage-panel-presets > .grid.grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+</style>
+<style id="fase6-panel">
+  @media (max-width: 767px) {
+    #collage-lienzo-wrap { flex: 1 1 0% !important; min-height: 0 !important; height: auto !important; padding: 0 !important; }
+    #collage-stage { height: 100% !important; max-height: 100% !important; width: auto !important; max-width: 100% !important; }
+    #collage-dock { flex: 0 0 auto !important; overflow: visible !important; max-height: none !important; min-height: 0 !important; }
+  }
+</style>
+<style id="fase9-estampas">
+  #collage-stickers-layer .px-2\.5.py-1.border:not(.relative) {
+    width: 148px !important; height: 23px !important; box-sizing: border-box !important;
+    padding: 0 !important; display: flex; align-items: center; justify-content: center;
+    white-space: nowrap; overflow: hidden;
+  }
+</style>
+<style id="fase10-altura-fija">
+  @media (max-width: 767px) {
+    #collage-dock {
+      flex: 0 0 auto !important;
+      height: clamp(270px, 38dvh, 330px) !important;
+      max-height: none !important;
+      overflow: hidden !important;
+    }
+    #collage-lienzo-wrap { flex: 1 1 0% !important; min-height: 0 !important; }
+  }
+</style>
+<style id="fase11-guardar">
+  .collage-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 44px; border-radius: 16px; font-weight: 700; font-size: 11.5px; letter-spacing: 0.01em;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .collage-cta:active { transform: scale(0.97); }
+  .collage-cta-share { background: linear-gradient(180deg, #23875f, #15563f); color: #fff; }
+  .collage-cta-video { background: linear-gradient(180deg, #A0612D, #6E3D18); color: #FAF6EE; }
+  .collage-dur-pill {
+    display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+    border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(0, 0, 0, 0.06); border: 1px solid rgba(0, 0, 0, 0.14);
+  }
+  .dark .collage-dur-pill { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+  .collage-dur-opt {
+    height: 30px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    background: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  .dark .collage-dur-opt { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+  .collage-dur-opt.is-on { background: #9E7B41; color: #fff; border-color: #9E7B41; }
+  @media (max-width: 767px) {
+    #collage-dock { height: clamp(230px, 31dvh, 270px) !important; }
+  }
+</style>
+<style id="fase12-guardar-compacto">
+  .collage-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 42px; border-radius: 16px; font-weight: 700; font-size: 11.5px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.15s ease;
+  }
+  .collage-cta:active { transform: scale(0.97); }
+  .collage-cta-share { background: linear-gradient(180deg, #23875f, #15563f); color: #fff; }
+  .collage-cta-video { background: linear-gradient(180deg, #A0612D, #6E3D18); color: #FAF6EE; }
+  .collage-dur-opt {
+    height: 28px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
+    background: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.12);
+  }
+  .dark .collage-dur-opt { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+  .collage-dur-opt.is-on { background: #9E7B41; color: #fff; border-color: #9E7B41; }
+  @media (max-width: 767px) {
+    #collage-dock { height: clamp(200px, 28dvh, 250px) !important; padding: 6px !important; gap: 6px !important; }
+    #collage-dock input[type="text"], #collage-dock select {
+      height: 30px !important; padding-top: 3px !important; padding-bottom: 3px !important;
+    }
+  }
+</style>
+<style id="fase13-modo-simple">
+  #collage-lienzo-wrap { position: relative; }
+  #collage-simple-float {
+    position: absolute; top: 6px; right: 6px; z-index: 50;
+    height: 28px; padding: 0 10px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(250, 246, 238, 0.82); color: #1F1C18;
+    border: 1px solid rgba(158, 123, 65, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .dark #collage-simple-float { background: rgba(18, 17, 16, 0.8); color: #F2F1EE; }
+
+  #collage-dock button:not(.collage-tool-tab):not(.collage-cta):not(.collage-dur-opt) {
+    border-radius: 12px !important;
+    min-height: 30px;
+    padding: 4px 9px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 10.5px;
+  }
+  #collage-dock input[type="text"], #collage-dock select {
+    border-radius: 12px !important; min-height: 30px;
+  }
+  #collage-panel-presets button { min-height: 40px; }
+
+  #view-collage.simple-mode #collage-dock {
+    height: clamp(150px, 22dvh, 190px) !important;
+    padding: 4px !important; gap: 4px !important;
+  }
+  #view-collage.simple-mode .collage-tool-tab { padding-top: 6px !important; padding-bottom: 6px !important; }
+  #view-collage.simple-mode .collage-tool-tab > span:last-child { display: none; }
+  #view-collage.simple-mode .collage-tool-panel { gap: 4px !important; }
+  #view-collage.simple-mode .collage-tool-panel > p { display: none !important; }
+</style>
+<style id="fase14-secciones">
+  .simple-nav { display: none; }
+  #view-collage.simple-mode .simple-nav {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  }
+  #view-collage.simple-mode .hidden-simple { display: none !important; }
+  .simple-nav-btn {
+    height: 34px; border-radius: 12px; font-size: 14px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, 0.05); border: 1px solid rgba(0, 0, 0, 0.12);
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .dark .simple-nav-btn { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.14); }
+  .simple-nav-btn:active { transform: scale(0.96); }
+  .simple-nav-btn.is-on {
+    background: linear-gradient(180deg, #B88F52, #7E5C28); color: #FFF8EA;
+    border-color: #9E7B41; box-shadow: 0 4px 12px rgba(110, 81, 34, 0.35);
+  }
+</style>
+<style id="fase15-modo-switch">
+  #collage-mode-switch {
+    position: absolute; top: 6px; right: 6px; z-index: 50;
+    display: grid; grid-template-columns: 1fr 1fr;
+    width: 184px; height: 30px; padding: 3px; box-sizing: border-box;
+    border-radius: 999px;
+    background: rgba(250, 246, 238, 0.78);
+    border: 1px solid rgba(158, 123, 65, 0.4);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .dark #collage-mode-switch {
+    background: rgba(18, 17, 16, 0.78);
+    border-color: rgba(212, 182, 132, 0.35);
+    color: #F2F1EE;
+  }
+  #collage-mode-switch .cms-thumb {
+    position: absolute; top: 3px; left: 3px;
+    width: calc(50% - 3px); height: calc(100% - 6px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #C9A463, #8E6A30);
+    box-shadow: 0 3px 10px rgba(110, 81, 34, 0.4);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #view-collage:not(.simple-mode) #collage-mode-switch .cms-thumb { transform: translateX(100%); }
+  #collage-mode-switch .cms-opt {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+    font-size: 10.5px; font-weight: 700; color: inherit; opacity: 0.7;
+    transition: opacity 0.3s ease, color 0.3s ease;
+  }
+  #collage-mode-switch .cms-opt.is-on { opacity: 1; color: #FFF8EA; }
+  @media (max-width: 767px) {
+    #view-collage:not(.simple-mode) #collage-dock {
+      height: clamp(260px, 36dvh, 340px) !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+</style>
+<style id="fase17-iconos-alturas">
+  .tab-ico svg, .sn-ico svg {
+    width: 18px; height: 18px; fill: none; stroke: currentColor;
+    stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .tab-ico { display: flex; align-items: center; justify-content: center; height: 18px; }
+  .sn-ico { display: flex; align-items: center; justify-content: center; height: 16px; }
+  .sn-ico svg { width: 16px; height: 16px; }
+  .simple-nav-btn { flex-direction: column; gap: 1px; height: 42px !important; }
+  .simple-nav-btn small {
+    font-size: 8px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1;
+  }
+
+  @media (max-width: 767px) {
+    #view-collage.simple-mode #collage-dock {
+      height: clamp(130px, 19dvh, 165px) !important;
+    }
+    #view-collage:not(.simple-mode) #collage-dock {
+      height: clamp(220px, 30dvh, 280px) !important;
+    }
+  }
+
+  #collage-mode-switch {
+    top: auto !important;
+    bottom: 6px !important;
+    right: 6px !important;
+    width: 128px !important;
+    height: 24px !important;
+    padding: 2px !important;
+    opacity: 0.9;
+  }
+  #collage-mode-switch .cms-opt { font-size: 9.5px !important; gap: 3px !important; }
+</style>
+<style id="fase18-scroll-switch">
+  @media (max-width: 767px) {
+    #view-collage.simple-mode #collage-dock {
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+  }
+
+  #collage-mode-switch {
+    width: 96px !important;
+    height: 22px !important;
+    padding: 2px !important;
+    border-radius: 999px !important;
+    background: rgba(0, 0, 0, 0.18) !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    opacity: 0.85;
+  }
+  .dark #collage-mode-switch {
+    background: rgba(255, 255, 255, 0.14) !important;
+  }
+  #collage-mode-switch .cms-thumb {
+    box-shadow: none !important;
+    background: #9E7B41 !important;
+  }
+  #collage-mode-switch .cms-opt {
+    font-size: 0 !important;
+    gap: 0 !important;
+  }
+  #collage-mode-switch .cms-opt > span {
+    font-size: 11px !important;
+    line-height: 1;
+  }
+  #collage-mode-switch .cms-opt > span:last-child {
+    display: none;
+  }
+</style>
+<style id="fase19-switch-minimal">
+  #collage-mode-switch {
+    position: absolute !important;
+    top: 6px !important;
+    left: 6px !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    display: block !important;
+    overflow: hidden !important;
+    background: rgba(250, 246, 238, 0.85) !important;
+    border: 1px solid rgba(158, 123, 65, 0.45) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0.9;
+  }
+  .dark #collage-mode-switch {
+    background: rgba(18, 17, 16, 0.85) !important;
+    border-color: rgba(212, 182, 132, 0.4) !important;
+    color: #F2F1EE;
+  }
+  #collage-mode-switch .cms-thumb { display: none !important; }
+  #collage-mode-switch .cms-opt {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: flex !important; align-items: center; justify-content: center;
+    padding: 0 !important; gap: 0 !important;
+    font-size: 0 !important;
+    opacity: 1 !important;
+    color: inherit;
+  }
+  #collage-mode-switch .cms-opt > span { font-size: 12px !important; line-height: 1; }
+  #collage-mode-switch .cms-opt > span:last-child { display: none !important; }
+  #view-collage.simple-mode #collage-mode-switch .cms-opt[data-mode="simple"] { display: none !important; }
+  #view-collage:not(.simple-mode) #collage-mode-switch .cms-opt[data-mode="full"] { display: none !important; }
+  #collage-mode-switch:hover, #collage-mode-switch:focus-within { opacity: 1; }
+</style>
+<style id="fase20-switch-inferior">
+  #collage-mode-switch {
+    top: auto !important;
+    bottom: 6px !important;
+    left: 6px !important;
+    right: auto !important;
+    background: linear-gradient(180deg, #C9A463, #8E6A30) !important;
+    border: 1px solid rgba(255, 244, 214, 0.55) !important;
+    box-shadow: 0 3px 10px rgba(110, 81, 34, 0.4) !important;
+    color: #FFF8EA !important;
+  }
+  .dark #collage-mode-switch {
+    background: linear-gradient(180deg, #C9A463, #8E6A30) !important;
+    border-color: rgba(255, 244, 214, 0.45) !important;
+    color: #FFF8EA !important;
+  }
+  #collage-mode-switch .cms-opt { color: #FFF8EA !important; }
+  #collage-mode-switch .cms-opt > span { color: #FFF8EA !important; }
 </style>
 </body>
 </html>
