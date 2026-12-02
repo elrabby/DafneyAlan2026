@@ -4478,5 +4478,67 @@
     // (observer de mutaciones desactivado para no saturar el hilo principal)
     window.addEventListener('DOMContentLoaded', initDriveData);
   </script>
+
+<style id="ios-collage-picker-fix">
+  #collage-picker-modal {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+
+  #collage-picker-modal.hidden {
+    display: none !important;
+  }
+
+  #collage-picker-modal > div:first-child {
+    flex: 0 0 auto !important;
+  }
+
+  #collage-picker-grid {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-rows: 112px !important;
+    gap: 6px !important;
+    padding: 8px !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    align-content: start !important;
+  }
+
+  @media (min-width: 640px) {
+    #collage-picker-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+      grid-auto-rows: 130px !important;
+    }
+  }
+
+  @media (min-width: 768px) {
+    #collage-picker-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      grid-auto-rows: 140px !important;
+    }
+  }
+
+  #collage-picker-grid > div {
+    padding-bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 105px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border-radius: 8px !important;
+  }
+
+  #collage-picker-grid > div > img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+</style>
 </body>
 </html>
