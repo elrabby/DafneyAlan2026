@@ -1177,6 +1177,126 @@
     outline-offset: 4px;
   }
 </style>
+<style id="cinema-high-end-and-zoom-fix">
+  /* --- MODO CINE HIGH-END & ESCALA ADAPTATIVA --- */
+  #view-cinema {
+    background:
+      radial-gradient(ellipse at 50% 14%, rgba(209, 179, 126, 0.11) 0%, rgba(18, 15, 13, 0.45) 42%, #060606 88%),
+      #060606 !important;
+    transition: filter 0.4s ease;
+  }
+  #view-cinema.cinema-lights-out .cinema-chrome-dim {
+    opacity: 0.24 !important;
+    transition: opacity 0.45s ease;
+  }
+  #view-cinema.cinema-lights-out .cinema-chrome-dim:hover,
+  #view-cinema.cinema-lights-out .cinema-chrome-dim:focus-within {
+    opacity: 1 !important;
+  }
+  #cinema-player-box {
+    box-shadow:
+      0 26px 70px -10px rgba(0, 0, 0, 0.98),
+      0 0 42px -8px rgba(209, 179, 126, 0.18),
+      inset 0 0 0 1px rgba(209, 179, 126, 0.28) !important;
+    transition: box-shadow 0.45s ease, border-color 0.45s ease;
+  }
+  #view-cinema.cinema-lights-out #cinema-player-box {
+    box-shadow:
+      0 32px 90px rgba(0, 0, 0, 1),
+      0 0 64px -6px rgba(209, 179, 126, 0.26),
+      inset 0 0 0 1px rgba(209, 179, 126, 0.42) !important;
+  }
+  #cinema-iframe-scaler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .cinema-reel-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+  .cinema-reel-card:hover {
+    border-color: rgba(209, 179, 126, 0.48);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .cinema-reel-card.is-playing {
+    border-color: #D1B37E;
+    background: linear-gradient(135deg, rgba(209, 179, 126, 0.22) 0%, rgba(24, 20, 16, 0.85) 100%);
+    box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(209, 179, 126, 0.35);
+  }
+
+  /* --- ANTI-DEFORMACIÓN EN PREVIEW DE COLLAGE BAJO CUALQUIER ZOOM --- */
+  #collage-lienzo-wrap {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+  }
+  #collage-stage {
+    flex-shrink: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    box-sizing: border-box;
+  }
+
+  /* --- LIBRO: PROTECCIÓN DE FOTO SUPERIOR Y TÍTULO EN ZOOM ALTO --- */
+  #book-cover-title {
+    font-size: clamp(1.75rem, 6.2dvh, 3.35rem) !important;
+    line-height: 0.96 !important;
+  }
+  #book-cover-body {
+    min-height: 0 !important;
+    overflow: hidden;
+  }
+  #book-cover-photo-card {
+    flex: 1 1 auto;
+    min-height: 64px;
+    max-height: 196px;
+    width: 94%;
+    aspect-ratio: auto !important;
+  }
+  @media (min-height: 680px) {
+    #book-cover-photo-card {
+      aspect-ratio: 4 / 3 !important;
+    }
+  }
+  @media (max-height: 620px) {
+    #book-container {
+      max-height: min(485px, 72dvh) !important;
+    }
+    #book-cover {
+      padding-top: 0.55rem !important;
+      padding-bottom: 0.55rem !important;
+    }
+    #book-cover-header-block {
+      padding-top: 0.25rem !important;
+      padding-bottom: 0.1rem !important;
+    }
+    #book-cover-subtitle-row {
+      margin-top: 0.25rem !important;
+    }
+  }
+  @media (max-height: 500px) {
+    #book-object,
+    .book-object {
+      transform: rotateX(2deg) rotateY(-2deg) scale(1) !important;
+    }
+    #book-cover-edition-tag {
+      display: none !important;
+    }
+    #book-cover-photo-card {
+      min-height: 48px;
+      padding: 3px !important;
+    }
+  }
+</style>
 </head>
 
 <body class="studio-desk text-ink-light dark:text-ink-dark font-sans">
@@ -1400,23 +1520,23 @@
                   </button>
                 </div>
 
-                <div class="relative z-10 flex-1 min-h-0 flex flex-col justify-between my-1.5 gap-1.5">
+                <div id="book-cover-body" class="relative z-10 flex-1 min-h-0 flex flex-col justify-between my-1 sm:my-1.5 gap-1.5">
 
-                  <div class="text-center pt-6 sm:pt-4 pb-1 px-1">
-                    <span class="block font-['Cinzel'] text-[8px] sm:text-[8.5px] uppercase tracking-[0.34em] text-gold-deep dark:text-gold-light font-bold mb-1 opacity-90">
+                  <div id="book-cover-header-block" class="text-center pt-3 sm:pt-4 pb-0.5 px-1 shrink-0">
+                    <span id="book-cover-edition-tag" class="block font-['Cinzel'] text-[8px] sm:text-[8.5px] uppercase tracking-[0.34em] text-gold-deep dark:text-gold-light font-bold mb-1 opacity-90">
                       ✦ Edición de Colección ✦
                     </span>
                     <h1 id="book-cover-title" class="font-display italic font-bold text-[2.85rem] sm:text-[3.45rem] tracking-[-0.015em] deboss-title leading-[0.95] drop-shadow-[0_2px_10px_rgba(158,123,65,0.22)]">
                       Dafne y Alan
                     </h1>
-                    <div class="flex items-center justify-center gap-2 mt-2.5">
+                    <div id="book-cover-subtitle-row" class="flex items-center justify-center gap-2 mt-2">
                       <span class="w-6 sm:w-9 h-[1px] bg-gradient-to-r from-transparent to-gold-deep dark:to-gold-light"></span>
-                      <p class="font-serif italic text-[12.5px] sm:text-[14px] font-semibold opacity-95 tracking-[0.03em] truncate">Memoria Fotográfica &amp; Cine</p>
+                      <p class="font-serif italic text-[12px] sm:text-[14px] font-semibold opacity-95 tracking-[0.03em] truncate">Memoria Fotográfica &amp; Cine</p>
                       <span class="w-6 sm:w-9 h-[1px] bg-gradient-to-l from-transparent to-gold-deep dark:to-gold-light"></span>
                     </div>
                   </div>
 
-                  <div class="cover-photo-floating relative w-[95%] aspect-[4/3] max-h-[192px] mx-auto my-auto p-1.5 rounded-[4px] bg-[#F5F0E6] dark:bg-[#141312] border border-black/20 dark:border-white/15 overflow-visible">
+                  <div id="book-cover-photo-card" class="cover-photo-floating relative w-[94%] aspect-[4/3] max-h-[192px] mx-auto my-auto p-1.5 rounded-[4px] bg-[#F5F0E6] dark:bg-[#141312] border border-black/20 dark:border-white/15 overflow-visible">
                     <!-- Detalles editoriales finos encima del marco -->
                     <span aria-hidden="true" class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 w-14 h-3.5 bg-[#E6D6B8]/85 border-x border-dashed border-stone-600/35 rotate-[-1.5deg] shadow-sm z-20"></span>
                     <span aria-hidden="true" class="pointer-events-none absolute -top-1 -left-1 w-3.5 h-3.5 border-t-[1.5px] border-l-[1.5px] border-gold-deep/85 dark:border-gold-light/85 z-20"></span>
@@ -1578,57 +1698,86 @@
 
       </section>
 
-      <!-- ESCENA 3: SALA DE CINE -->
-      <section id="view-cinema" data-scene-idx="2" class="scene-view scene-right bg-[#080707] text-[#EFEAE0] flex flex-col justify-between h-full pb-[calc(var(--safe-bottom)+72px)] pt-0.5 px-3 md:px-8 overflow-hidden">
+      <!-- ESCENA 3: SALA DE CINE HIGH-END -->
+      <section id="view-cinema" data-scene-idx="2" class="scene-view scene-right bg-[#060606] text-[#EFEAE0] flex flex-col justify-between h-full pb-[calc(var(--safe-bottom)+72px)] pt-0.5 px-3 md:px-8 overflow-hidden">
         <div class="projector-beam absolute inset-0 z-0"></div>
-        <div class="cinema-curtain-left fixed inset-y-0 left-0 w-8 md:w-20 pointer-events-none z-0"></div>
-        <div class="cinema-curtain-right fixed inset-y-0 right-0 w-8 md:w-20 pointer-events-none z-0"></div>
+        <div class="cinema-curtain-left fixed inset-y-0 left-0 w-8 md:w-24 pointer-events-none z-0 opacity-75"></div>
+        <div class="cinema-curtain-right fixed inset-y-0 right-0 w-8 md:w-24 pointer-events-none z-0 opacity-75"></div>
 
-        <div class="relative z-10 w-full max-w-4xl mx-auto h-full flex flex-col justify-between gap-2.5 py-1 overflow-hidden">
+        <div class="relative z-10 w-full max-w-5xl mx-auto h-full flex flex-col justify-between gap-2 py-1 overflow-hidden">
 
-          <div class="flex items-center justify-between border-b border-white/10 pb-1.5 shrink-0">
-            <div class="min-w-0 pr-2">
-              <span class="text-[8.5px] uppercase tracking-[0.3em] text-gold-light block">Sala Privada · Cine</span>
-              <h2 id="cinema-current-title" class="font-display italic text-lg sm:text-2xl text-white leading-tight truncate">Rollo 01 · Proyección de Boda</h2>
+          <!-- Cabecera Editorial de Proyección -->
+          <div class="cinema-chrome-dim flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white/[0.035] border border-white/10 backdrop-blur-xl shrink-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light shrink-0 shadow-inner">
+                <svg class="w-4 h-4"><use href="#ico-cinema"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold-light animate-pulse"></span>
+                  <span class="font-['Cinzel'] text-[8px] uppercase tracking-[0.28em] text-gold-light/90 font-semibold">Sala Privada · 24fps</span>
+                  <span id="cinema-reel-counter" class="text-[8.5px] font-mono px-1.5 py-[1px] rounded bg-white/10 text-white/75">01/01</span>
+                </div>
+                <h2 id="cinema-current-title" class="font-display italic text-base sm:text-xl text-white leading-tight truncate mt-0.5">Rollo 01 · Proyección de Boda</h2>
+              </div>
             </div>
+
             <div class="flex items-center gap-1.5 shrink-0">
-              <span id="cinema-current-badge" class="hidden sm:inline-block text-[10px] px-2.5 py-1 rounded-full border border-white/15 text-white/75">HD Master</span>
-              <button onclick="fullscreenCinemaVideo()" class="px-3 py-1.5 rounded-full border border-gold/50 bg-gold/15 backdrop-blur-md text-gold-light text-[11px] font-serif italic active:scale-95 transition whitespace-nowrap">
-                ⛶ Pantalla Completa
+              <span id="cinema-current-badge" class="hidden md:inline-flex items-center gap-1 text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/15 text-gold-light/90">HD Master</span>
+              <button id="cinema-ambient-btn" type="button" onclick="toggleCinemaLights()" title="Atenuar luces de sala" class="px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/12 border border-white/15 text-white/85 text-[10.5px] font-medium active:scale-95 transition whitespace-nowrap">
+                ◐ Luz
+              </button>
+              <button type="button" onclick="fullscreenCinemaVideo()" class="px-3 py-1.5 rounded-full border border-gold/55 bg-gold/20 hover:bg-gold/30 backdrop-blur-md text-gold-light text-[11px] font-serif italic font-semibold active:scale-95 transition whitespace-nowrap shadow">
+                ⛶ Expandir
               </button>
             </div>
           </div>
 
-          <div id="cinema-player-box" class="relative w-full flex-1 min-h-[245px] max-h-[58dvh] mx-auto rounded-2xl bg-black border border-gold/35 shadow-[0_24px_60px_rgba(0,0,0,0.98)] overflow-hidden flex items-center justify-center">
-            <div id="cinema-fallback-wrap" class="absolute -inset-[3px] bg-black overflow-hidden">
-              <iframe
-                id="cinema-fallback-iframe"
-                src=""
-                class="w-full h-full border-0 block scale-[1.015] origin-center"
-                allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-                allowfullscreen
-              ></iframe>
+          <!-- Pantalla Principal con Escalado Inteligente de Botonería -->
+          <div id="cinema-player-box" class="relative w-full flex-1 min-h-[210px] max-h-[58dvh] mx-auto rounded-2xl bg-black border border-gold/40 overflow-hidden flex items-center justify-center">
+            <div id="cinema-fallback-wrap" class="absolute inset-0 bg-black overflow-hidden">
+              <div id="cinema-iframe-scaler">
+                <iframe
+                  id="cinema-fallback-iframe"
+                  src=""
+                  class="w-full h-full border-0 block"
+                  allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+                  allowfullscreen
+                ></iframe>
+              </div>
             </div>
-            <div class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-gold/25 shadow-[inset_0_0_24px_rgba(0,0,0,0.65)] z-20"></div>
 
-            <!-- Botón salir en pantalla completa inmersiva iOS -->
-            <button id="cinema-exit-fs-btn" type="button" onclick="exitCinemaPseudoFs()" class="hidden fixed top-4 right-4 z-[10000] px-3.5 py-1.5 rounded-full bg-black/80 text-gold-light border border-gold/50 text-xs font-serif italic backdrop-blur-md">
+            <!-- Visor cinematográfico sutil en esquinas (no bloquea toques) -->
+            <div class="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-gold/25 shadow-[inset_0_0_28px_rgba(0,0,0,0.72)] z-20">
+              <span class="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-gold/45"></span>
+              <span class="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-gold/45"></span>
+              <span class="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-gold/45"></span>
+              <span class="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-gold/45"></span>
+            </div>
+
+            <!-- Botón salir en pantalla completa inmersiva -->
+            <button id="cinema-exit-fs-btn" type="button" onclick="exitCinemaPseudoFs()" class="hidden fixed top-4 right-4 z-[10000] px-4 py-2 rounded-full bg-black/85 text-gold-light border border-gold/60 text-xs font-serif italic backdrop-blur-xl shadow-2xl">
               ✕ Salir de pantalla completa
             </button>
 
-            <!-- Velo de bienvenida antes de la primera reproducción -->
-            <div id="cinema-welcome-veil" onclick="dismissCinemaVeil()" class="absolute inset-0 z-25 bg-black/78 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center cursor-pointer transition-opacity duration-500">
-              <div class="w-11 h-11 rounded-full border border-gold/50 bg-gold/15 flex items-center justify-center text-gold-light mb-2.5 shadow-lg">
-                <svg class="w-5 h-5"><use href="#ico-cinema"/></svg>
+            <!-- Velo de bienvenida con póster difuminado de fondo -->
+            <div id="cinema-welcome-veil" onclick="dismissCinemaVeil()" class="absolute inset-0 z-25 bg-black/82 backdrop-blur-md flex flex-col items-center justify-center p-5 text-center cursor-pointer transition-opacity duration-500 overflow-hidden">
+              <img id="cinema-veil-poster" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25 scale-105 blur-sm pointer-events-none" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/65 to-black/80 pointer-events-none"></div>
+
+              <div class="relative z-10 flex flex-col items-center">
+                <div class="w-12 h-12 rounded-full border border-gold/60 bg-gold/20 flex items-center justify-center text-gold-light mb-2.5 shadow-[0_0_28px_rgba(209,179,126,0.35)]">
+                  <svg class="w-5 h-5"><use href="#ico-cinema"/></svg>
+                </div>
+                <span class="font-['Cinzel'] text-[8.5px] uppercase tracking-[0.34em] text-gold-light font-semibold">Cápsula del Tiempo · El Astro</span>
+                <h3 class="font-display italic text-xl sm:text-2xl text-white mt-1">Momentos Encapsulados</h3>
+                <p class="font-serif italic text-xs sm:text-sm text-white/80 max-w-xs mt-1 leading-relaxed">
+                  Toca para descubrir la pantalla y reproducir la película en alta definición.
+                </p>
+                <span class="mt-3 px-5 py-2 rounded-full bg-gold text-black font-serif italic text-xs font-bold shadow-lg ring-2 ring-gold/40">
+                  Ver proyección ▶
+                </span>
               </div>
-              <span class="text-[9px] uppercase tracking-[0.32em] text-gold-light font-semibold">Cápsula del Tiempo · 24fps</span>
-              <h3 class="font-display italic text-xl sm:text-2xl text-white mt-1">Momentos Encapsulados</h3>
-              <p class="font-serif italic text-xs sm:text-sm text-white/80 max-w-xs mt-1.5 leading-relaxed">
-                Cada carrete guarda el latido vivo de este día. Elige una película de la lista inferior para iniciar la proyección.
-              </p>
-              <span class="mt-3.5 px-4 py-1.5 rounded-full bg-gold text-black font-serif italic text-xs font-bold shadow-md">
-                Iniciar proyección ▶
-              </span>
             </div>
 
             <div id="cinema-empty-overlay" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center p-4 text-center bg-black/90 backdrop-blur-md">
@@ -1638,28 +1787,22 @@
             </div>
           </div>
 
-          <div class="flex flex-col gap-2 shrink-0">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[9px] uppercase tracking-[0.24em] text-white/50">Carretes disponibles</span>
-              <div class="relative">
-                <button type="button" onclick="document.getElementById('cinema-dl-menu').classList.toggle('hidden')" class="px-3 py-1 rounded-full bg-gold text-black text-[11px] font-bold flex items-center gap-1.5 active:scale-95 transition shadow-md">
-                  <span>↓ Descargar rollo</span>
-                  <span class="text-[9px]">▾</span>
+          <!-- Consola Inferior: Carretes Visuales + Descargas Directas -->
+          <div class="cinema-chrome-dim flex flex-col gap-1.5 shrink-0 bg-white/[0.03] border border-white/10 rounded-2xl p-2 sm:p-2.5 backdrop-blur-xl">
+            <div class="flex items-center justify-between gap-2 px-0.5">
+              <span class="font-['Cinzel'] text-[8.5px] uppercase tracking-[0.24em] text-white/60 font-semibold">Carretes en archivo</span>
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="downloadCinemaVideo('lite')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-gold-light text-[10px] font-semibold active:scale-95 transition whitespace-nowrap">
+                  ↓ Ligera
                 </button>
-                <div id="cinema-dl-menu" class="hidden absolute right-0 bottom-9 z-40 w-52 p-1.5 rounded-2xl bg-[#181615]/95 backdrop-blur-xl border border-gold/35 shadow-2xl flex flex-col gap-1">
-                  <button onclick="document.getElementById('cinema-dl-menu').classList.add('hidden'); downloadCinemaVideo('lite')" class="w-full p-2 rounded-xl hover:bg-white/10 text-left transition">
-                    <div class="text-xs font-semibold text-gold-light">↓ Copia Ligera</div>
-                    <div class="text-[9.5px] text-white/60">Optimizada para WhatsApp</div>
-                  </button>
-                  <button onclick="document.getElementById('cinema-dl-menu').classList.add('hidden'); downloadCinemaVideo('original')" class="w-full p-2 rounded-xl bg-gold/15 hover:bg-gold/25 text-left transition">
-                    <div class="text-xs font-bold text-white">↓ Master Original</div>
-                    <div class="text-[9.5px] text-gold-light/85">Máxima resolución</div>
-                  </button>
-                </div>
+                <button type="button" onclick="downloadCinemaVideo('original')" class="px-3 py-1 rounded-full bg-gold text-black text-[10px] font-bold active:scale-95 transition shadow whitespace-nowrap">
+                  ↓ Master HD
+                </button>
               </div>
             </div>
 
-            <div id="cinema-playlist" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+            <div id="cinema-playlist" class="flex items-stretch gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
           </div>
 
         </div>
@@ -1698,8 +1841,8 @@
           <div class="flex-1 min-h-0 w-full flex flex-col md:grid md:grid-cols-12 gap-2 items-center justify-center overflow-hidden">
 
             <!-- Lienzo principal -->
-            <div id="collage-lienzo-wrap" class="w-full flex-1 min-h-0 md:col-span-6 md:h-full flex items-center justify-center overflow-hidden"><button type="button" id="collage-simple-float" onclick="toggleCollageSimpleMode()" title="Modo simplificado"><span>⤢</span><span>Lienzo</span></button>
-              <div id="collage-stage" onpointerdown="handleCollageStageBackgroundTap(event)" class="relative h-full max-h-[68dvh] md:max-h-[76dvh] max-w-full w-auto aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border border-black/15 dark:border-white/15 bg-[#F4EFE6] collage-paper-grain transition-colors duration-300">
+            <div id="collage-lienzo-wrap" class="w-full flex-1 min-h-0 md:col-span-6 md:h-full flex items-center justify-center overflow-hidden p-1"><button type="button" id="collage-simple-float" onclick="toggleCollageSimpleMode()" title="Modo simplificado"><span>⤢</span><span>Lienzo</span></button>
+              <div id="collage-stage" onpointerdown="handleCollageStageBackgroundTap(event)" class="relative shrink-0 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border border-black/15 dark:border-white/15 bg-[#F4EFE6] collage-paper-grain transition-colors duration-300">
 
                 <!-- Capa de Fondo Fotográfico + Cristal Blur -->
                 <div id="collage-bg-photo-wrap" class="hidden absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -2972,7 +3115,13 @@
       }
 
       if (sceneKey === 'book') rebuildBookPages();
+      if (sceneKey === 'collage') {
+        requestAnimationFrame(fitCollageStageToWrap);
+        setTimeout(fitCollageStageToWrap, 120);
+      }
       if (sceneKey === 'cinema') {
+        requestAnimationFrame(syncCinemaIframeScale);
+        setTimeout(syncCinemaIframeScale, 120);
         const frame = document.getElementById('cinema-fallback-iframe');
         const vid = state.videos[state.currentVideoIndex];
         if (frame && vid && !frame.getAttribute('src')) {
@@ -3722,7 +3871,7 @@
     }
 
     // =========================================================================
-    // MODO CINE
+    // MODO CINE HIGH-END (ESCALA RESPONSIVE DRIVE + TARJETAS DE CARRETE)
     // =========================================================================
     function getDrivePreviewUrl(vid) {
       if (!vid) return '';
@@ -3730,6 +3879,51 @@
       const id = extractDriveId(vid.embedUrl) || extractDriveId(vid.downloadOriginal) || extractDriveId(vid.streamLite) || (!isDemoId(vid.id) ? vid.id : null);
       if (id) return `https://drive.google.com/file/d/${id}/preview`;
       return vid.embedUrl || '';
+    }
+
+    function getCinemaPosterUrl(vid, width = 640) {
+      if (!vid) return '';
+      const id = extractDriveId(vid.poster) || extractDriveId(vid.embedUrl) || (!isDemoId(vid.id) ? vid.id : null);
+      if (id) return `https://lh3.googleusercontent.com/d/${id}=w${adaptiveWidth(width)}`;
+      return vid.poster || '';
+    }
+
+    function syncCinemaIframeScale() {
+      const box = document.getElementById('cinema-player-box');
+      const scaler = document.getElementById('cinema-iframe-scaler');
+      if (!box || !scaler) return;
+      const boxW = box.clientWidth || window.innerWidth;
+      if (boxW <= 0) return;
+
+      // Ajusta proporcionalmente los controles nativos de Google Drive según el ancho del dispositivo
+      let scale = 1;
+      if (boxW < 760) {
+        scale = Math.max(0.56, Math.min(0.92, boxW / 780));
+      }
+
+      if (scale < 0.99) {
+        const invPct = (100 / scale).toFixed(3);
+        scaler.style.width = `${invPct}%`;
+        scaler.style.height = `${invPct}%`;
+        scaler.style.transform = `scale(${scale.toFixed(4)})`;
+      } else {
+        scaler.style.width = '100%';
+        scaler.style.height = '100%';
+        scaler.style.transform = 'none';
+      }
+    }
+
+    function toggleCinemaLights() {
+      const view = document.getElementById('view-cinema');
+      const btn = document.getElementById('cinema-ambient-btn');
+      if (!view) return;
+      playFoley('click');
+      const dim = view.classList.toggle('cinema-lights-out');
+      if (btn) {
+        btn.textContent = dim ? '◑ Sala' : '◐ Luz';
+        btn.classList.toggle('border-gold/50', dim);
+        btn.classList.toggle('text-gold-light', dim);
+      }
     }
 
     function renderCinema() {
@@ -3743,16 +3937,37 @@
       emptyOverlay.classList.add('hidden');
       const safeIdx = Math.max(0, Math.min(state.currentVideoIndex, state.videos.length - 1));
       selectCinemaVideo(safeIdx);
+      syncCinemaIframeScale();
     }
 
     function renderCinemaPlaylist() {
       const playlistEl = document.getElementById('cinema-playlist');
+      const single = state.videos.length === 1;
       playlistEl.innerHTML = state.videos.map((v, idx) => {
         const active = idx === state.currentVideoIndex;
+        const poster = getCinemaPosterUrl(v, 420);
+        const fallback = v.poster || '';
+        const reelNum = String(idx + 1).padStart(2, '0');
+        const title = v.title || `Rollo ${reelNum}`;
+        const meta = v.durationLabel || 'HD Master';
+        const widthCls = single ? 'w-full' : 'w-[225px] sm:w-[255px] shrink-0';
+
         return `
-          <button onclick="selectCinemaVideo(${idx})" class="shrink-0 flex items-center gap-2 px-3 py-2 rounded-full border text-left transition ${active ? 'bg-gold text-black border-gold font-bold shadow-md' : 'bg-white/[0.06] hover:bg-white/12 border-white/15 text-white'}">
-            <span class="w-5 h-5 rounded-full ${active ? 'bg-black text-gold' : 'bg-gold/25 text-gold-light'} flex items-center justify-center text-[10px] font-bold shrink-0">▶</span>
-            <span class="text-xs whitespace-nowrap max-w-[170px] truncate">${v.title || `Rollo ${String(idx + 1).padStart(2, '0')}`}</span>
+          <button type="button" onclick="selectCinemaVideo(${idx})" class="cinema-reel-card ${widthCls} ${active ? 'is-playing' : ''} p-1.5 flex items-center gap-2.5 text-left active:scale-[0.98]">
+            <div class="relative w-16 sm:w-20 aspect-video rounded-lg overflow-hidden bg-black shrink-0 border border-white/15">
+              ${poster ? `<img src="${poster}" data-fb="${fallback}" onerror="if(this.dataset.fb && this.src!==this.dataset.fb){this.src=this.dataset.fb;}" alt="" class="w-full h-full object-cover ${active ? 'opacity-100' : 'opacity-75'}" />` : ''}
+              <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                <span class="w-6 h-6 rounded-full ${active ? 'bg-gold text-black shadow-md' : 'bg-black/65 text-gold-light border border-gold/40'} flex items-center justify-center text-[9px] font-bold">▶</span>
+              </div>
+            </div>
+            <div class="min-w-0 flex-1 pr-1">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono text-[8.5px] uppercase tracking-wider ${active ? 'text-gold-light font-bold' : 'text-white/50'}">ROLLO ${reelNum}</span>
+                ${active ? '<span class="text-[8px] px-1.5 py-[1px] rounded-full bg-gold/25 text-gold-light font-semibold">Activo</span>' : ''}
+              </div>
+              <div class="font-display italic text-xs sm:text-sm text-white truncate mt-0.5">${title}</div>
+              <div class="text-[9.5px] text-white/60 truncate mt-0.5">${meta}</div>
+            </div>
           </button>
         `;
       }).join('');
@@ -3765,6 +3980,17 @@
 
       document.getElementById('cinema-current-title').textContent = vid.title || `Rollo ${String(idx + 1).padStart(2, '0')}`;
       document.getElementById('cinema-current-badge').textContent = vid.durationLabel || 'HD Master';
+
+      const counterEl = document.getElementById('cinema-reel-counter');
+      if (counterEl) {
+        counterEl.textContent = `${String(idx + 1).padStart(2, '0')}/${String(state.videos.length).padStart(2, '0')}`;
+      }
+
+      const veilPoster = document.getElementById('cinema-veil-poster');
+      if (veilPoster) {
+        const pUrl = getCinemaPosterUrl(vid, 800);
+        if (pUrl) veilPoster.src = pUrl;
+      }
 
       const fallbackWrap = document.getElementById('cinema-fallback-wrap');
       const fallbackFrame = document.getElementById('cinema-fallback-iframe');
@@ -3783,6 +4009,7 @@
         }
       }
       renderCinemaPlaylist();
+      syncCinemaIframeScale();
     }
 
     function dismissCinemaVeil() {
@@ -3797,6 +4024,7 @@
       const exitBtn = document.getElementById('cinema-exit-fs-btn');
       if (box) box.classList.remove('cinema-pseudo-fs');
       if (exitBtn) exitBtn.classList.add('hidden');
+      requestAnimationFrame(syncCinemaIframeScale);
     }
 
     function fullscreenCinemaVideo() {
@@ -3809,9 +4037,9 @@
         if (!box) return;
         const active = box.classList.toggle('cinema-pseudo-fs');
         if (exitBtn) exitBtn.classList.toggle('hidden', !active);
+        requestAnimationFrame(syncCinemaIframeScale);
       };
 
-      // Intentar detonar primero el fullscreen del propio reproductor iframe (Google Drive)
       if (frame && frame.requestFullscreen) {
         frame.requestFullscreen().catch(() => {
           if (box && box.requestFullscreen) box.requestFullscreen().catch(enterPseudo);
@@ -4684,6 +4912,30 @@
       if (state.collageHistory.length > 25) state.collageHistory.shift();
     }
 
+    function fitCollageStageToWrap() {
+      const wrap = document.getElementById('collage-lienzo-wrap');
+      const stage = document.getElementById('collage-stage');
+      if (!wrap || !stage) return;
+
+      const availW = Math.max(120, wrap.clientWidth - 8);
+      const availH = Math.max(140, wrap.clientHeight - 8);
+      if (availW <= 120 || availH <= 140) return;
+
+      let ratio = 4 / 5;
+      if (state.collageAspect === 'story') ratio = 9 / 16;
+      else if (state.collageAspect === 'post') ratio = 3 / 4;
+
+      let targetW = availW;
+      let targetH = targetW / ratio;
+      if (targetH > availH) {
+        targetH = availH;
+        targetW = targetH * ratio;
+      }
+
+      stage.style.width = `${Math.floor(targetW)}px`;
+      stage.style.height = `${Math.floor(targetH)}px`;
+    }
+
     function syncCollageAspectUI() {
       const stage = document.getElementById('collage-stage');
       const btn = document.getElementById('collage-aspect-btn');
@@ -4699,7 +4951,24 @@
         stage.classList.add('aspect-[3/4]');
         btn.textContent = '3:4 Post';
       }
+      fitCollageStageToWrap();
     }
+
+    (function initResponsiveStageObservers() {
+      const runAllFits = () => {
+        fitCollageStageToWrap();
+        syncCinemaIframeScale();
+      };
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(runAllFits);
+        const cWrap = document.getElementById('collage-lienzo-wrap');
+        const pBox = document.getElementById('cinema-player-box');
+        if (cWrap) ro.observe(cWrap);
+        if (pBox) ro.observe(pBox);
+      }
+      window.addEventListener('resize', runAllFits, { passive: true });
+      document.addEventListener('fullscreenchange', runAllFits);
+    })();
 
     function syncCollageStyleBadges() {
       document.querySelectorAll('.collage-preset-btn').forEach(btn => {
